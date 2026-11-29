@@ -130,6 +130,16 @@
     "secciones": 7
   },
   {
+    "slug": "biologia-celular-y-tisular-t14-tema-14-tejido-adiposo",
+    "titulo": "Tema 14 · Tejido adiposo",
+    "subtitulo": "Un tejido conjuntivo especializado en almacenar grasa: características, diferenciación del adipocito, tejido adiposo blanco (unilocular), pardo (multilocular), beige y función endocrina (leptina).",
+    "curso": "Biología celular y tisular",
+    "tema": 14,
+    "fecha": "2026-11-29",
+    "preguntas": 15,
+    "secciones": 6
+  },
+  {
     "slug": "drenaje-linfatico-t1-tema-1-introduccion-al-drenaje-linfatico-manual",
     "titulo": "Tema 1: Introducción al drenaje linfático manual",
     "subtitulo": "Historia, escuelas, principios técnicos, efectos, indicaciones y contraindicaciones del DLM, y el mapa de líneas divisorias, cuadrantes y anastomosis linfáticas.",
@@ -216,6 +226,16 @@
     "curso": "Drenaje linfático",
     "tema": 6,
     "fecha": "2026-11-12",
+    "preguntas": 15,
+    "secciones": 8
+  },
+  {
+    "slug": "drenaje-linfatico-t7-tema-7-historia-clinica-en-drenaje-linfatico-manual",
+    "titulo": "Tema 7 · Historia clínica en Drenaje Linfático Manual",
+    "subtitulo": "De la anamnesis a la planificación del DLM: exploración, signos, palpación, estadiaje, mediciones circométricas y secuencias en edemas linfodinámicos y linfoestáticos.",
+    "curso": "Drenaje linfático",
+    "tema": 7,
+    "fecha": "2026-11-29",
     "preguntas": 15,
     "secciones": 8
   },
@@ -588,5 +608,15 @@
     "fecha": "2026-11-13",
     "preguntas": 15,
     "secciones": 8
+  },
+  {
+    "slug": "patologia-quirurgica-i-t14-tema-14-articulacion-temporomandibular-atm-i",
+    "titulo": "Tema 14 · Articulación temporomandibular (ATM) I",
+    "subtitulo": "Anatomía, disco y zona bilaminar, inervación y vascularización, musculatura, biomecánica de apertura, cierre, protracción y diducción, y valoración clínica e imagen de la ATM.",
+    "curso": "Patología quirúrgica I",
+    "tema": 14,
+    "fecha": "2026-11-29",
+    "preguntas": 15,
+    "secciones": 7
   }
 ]
