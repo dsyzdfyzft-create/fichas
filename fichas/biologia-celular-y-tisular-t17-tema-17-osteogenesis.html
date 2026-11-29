@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tema 17. Osteogénesis · Ficha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..900,100&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --h:262; /* tono de la asignatura, se ajusta por JS */
+  --papel:#fbfaf7; --hoja:#ffffff; --tinta:#1d1b26; --suave:#63606f; --linea:#ebe8f0;
+  --acento:hsl(var(--h) 62% 52%); --acento-2:hsl(calc(var(--h) + 40) 75% 60%);
+  --acento-suave:hsl(var(--h) 80% 96%); --acento-tinta:hsl(var(--h) 55% 34%);
+  --def:#2f6fed; --def-s:#eaf1ff; --cli:#1f9d61; --cli-s:#e5f6ec; --ojo:#e0453a; --ojo-s:#fdecea; --dato:#c7850f; --dato-s:#fdf3df;
+  --sombra:0 1px 2px rgba(29,27,38,.04),0 8px 24px -12px rgba(29,27,38,.12);
+  --display:"Fraunces",Georgia,serif; --texto:"Figtree",-apple-system,system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --papel:#14131a; --hoja:#1c1b24; --tinta:#ecebf2; --suave:#a3a0b2; --linea:#2c2a37;
+  --acento:hsl(var(--h) 75% 70%); --acento-2:hsl(calc(var(--h) + 40) 75% 66%); --acento-suave:hsl(var(--h) 30% 20%); --acento-tinta:hsl(var(--h) 80% 82%);
+  --def:#7aa6ff; --def-s:#1b2640; --cli:#5fd396; --cli-s:#16301f; --ojo:#ff8a80; --ojo-s:#3a1d1b; --dato:#f2bd55; --dato-s:#372a12;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}}
+:root[data-theme="dark"]{--papel:#14131a; --hoja:#1c1b24; --tinta:#ecebf2; --suave:#a3a0b2; --linea:#2c2a37;
+  --acento:hsl(var(--h) 75% 70%); --acento-2:hsl(calc(var(--h) + 40) 75% 66%); --acento-suave:hsl(var(--h) 30% 20%); --acento-tinta:hsl(var(--h) 80% 82%);
+  --def:#7aa6ff; --def-s:#1b2640; --cli:#5fd396; --cli-s:#16301f; --ojo:#ff8a80; --ojo-s:#3a1d1b; --dato:#f2bd55; --dato-s:#372a12;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17.5px/1.65 var(--texto);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;font-variation-settings:"SOFT" 100}
+a{color:var(--acento-tinta)}
+b,strong{font-weight:700}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.env{max-width:860px;margin:0 auto;padding:0 22px}
+#lectura{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acento),var(--acento-2));z-index:30}
+/* portada */
+.portada{position:relative;overflow:hidden;padding:72px 0 46px;background:radial-gradient(ellipse 60% 80% at 85% 0%,hsl(var(--h) 90% 88% / .9),transparent 70%),radial-gradient(ellipse 50% 70% at 0% 100%,hsl(calc(var(--h) + 40) 90% 88% / .7),transparent 70%),var(--papel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .portada{background:radial-gradient(ellipse 60% 80% at 85% 0%,hsl(var(--h) 60% 30% / .55),transparent 70%),radial-gradient(ellipse 50% 70% at 0% 100%,hsl(calc(var(--h) + 40) 60% 28% / .45),transparent 70%),var(--papel)}}
+.portada .numero{position:absolute;right:-10px;top:10px;font:900 clamp(9rem,28vw,17rem)/1 var(--display);color:hsl(var(--h) 70% 60% / .13);pointer-events:none;letter-spacing:-.05em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 .78rem/1 var(--texto);padding:8px 12px;border-radius:999px;background:var(--hoja);box-shadow:var(--sombra);color:var(--acento-tinta)}
+.portada h1{font-size:clamp(2.2rem,5.4vw,3.7rem);font-weight:800;letter-spacing:-.03em;max-width:20ch;position:relative}
+.portada .sub{font-size:1.2rem;color:var(--suave);margin:16px 0 0;max-width:58ch;position:relative}
+.cifras{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;position:relative}
+.cifra{background:var(--hoja);border-radius:14px;padding:10px 16px;box-shadow:var(--sombra);min-width:96px}
+.cifra b{display:block;font:800 1.6rem/1.1 var(--display)}
+.cifra span{font-size:.8rem;color:var(--suave)}
+.herram{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;position:relative}
+.bot{font:700 .9rem var(--texto);padding:10px 16px;border-radius:12px;border:0;cursor:pointer;background:var(--tinta);color:var(--papel);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.bot.sec{background:var(--hoja);color:var(--tinta);box-shadow:var(--sombra)}
+.bot[disabled]{opacity:.35;cursor:default}
+/* navegación */
+nav.indice{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papel) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:color-mix(in srgb,var(--papel) 85%,transparent);backdrop-filter:blur(14px)}
+nav.indice .env{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+nav.indice .env::-webkit-scrollbar{display:none}
+nav.indice a{white-space:nowrap;text-decoration:none;color:var(--suave);font:600 .86rem var(--texto);padding:7px 12px;border-radius:10px}
+nav.indice a:hover{background:var(--hoja);color:var(--tinta)}
+nav.indice a.fuerte{background:var(--acento);color:#fff}
+main section{padding:52px 0 6px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 .78rem var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--acento-tinta);margin-bottom:10px}
+.kicker i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--acento-suave);font-size:.95rem;letter-spacing:0}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+p{margin:0 0 16px;max-width:70ch}
+mark,.md b{background:linear-gradient(transparent 58%,hsl(var(--h) 90% 80% / .55) 58%);color:inherit;padding:0 1px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .md b{background:linear-gradient(transparent 58%,hsl(var(--h) 60% 45% / .45) 58%)}}
+/* código de colores */
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.82rem;color:var(--suave);margin:18px 0 0}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:3px;display:block}
+/* resumen 30 s */
+.flash{margin-top:34px;border-radius:22px;padding:24px 26px;background:linear-gradient(135deg,var(--acento),var(--acento-2));color:#fff;box-shadow:var(--sombra)}
+.flash h3{font-size:1.35rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.flash ol{margin:0;padding-left:1.3em}
+.flash li{margin:6px 0;font-weight:500}
+.flash .md b{text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:16px;margin-top:18px;align-items:start}
+.tarjeta{background:var(--hoja);border-radius:18px;padding:20px 22px;box-shadow:var(--sombra)}
+.tarjeta h3{font-size:1.15rem;margin-bottom:10px}
+.tarjeta ul{margin:0;padding-left:1.15em}
+.tarjeta li{margin:5px 0}
+.claves{list-style:none;padding:0!important;counter-reset:k}
+.claves li{counter-increment:k;padding-left:36px;position:relative;margin:9px 0}
+.claves li::before{content:counter(k);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:8px;background:var(--acento-suave);color:var(--acento-tinta);font:800 .8rem/25px var(--texto);text-align:center}
+/* bloques */
+ul.lista{padding-left:1.2em;margin:0 0 18px}
+ul.lista li{margin:6px 0}
+ul.lista li::marker{color:var(--acento)}
+.tw{overflow-x:auto;margin:6px 0 24px;border-radius:16px;background:var(--hoja);box-shadow:var(--sombra)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font:800 1rem var(--display);padding:16px 18px 6px}
+th,td{padding:11px 16px;text-align:left;vertical-align:top}
+thead th{background:var(--acento-suave);color:var(--acento-tinta);font:700 .8rem var(--texto);letter-spacing:.03em;text-transform:uppercase}
+tbody tr+tr td{border-top:1px solid var(--linea)}
+tbody td:first-child{font-weight:600}
+.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:6px 0 24px}
+.carta{background:var(--hoja);border-radius:16px;padding:16px 18px;box-shadow:var(--sombra);font-size:.95rem;line-height:1.5;border-top:4px solid var(--acento)}
+.carta:nth-child(3n+2){border-top-color:var(--acento-2)}
+.carta:nth-child(3n+3){border-top-color:hsl(calc(var(--h) - 40) 70% 60%)}
+.carta .et{font:700 .7rem var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);display:block;margin-bottom:4px}
+.carta h3{font-size:1.05rem;margin-bottom:6px}
+.nota{border-radius:16px;padding:14px 18px 14px 54px;margin:0 0 20px;position:relative;font-size:.97rem}
+.nota::before{position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:.95rem}
+.nota .t{font:800 .74rem var(--texto);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.nota .md b,.flash .md b{background:none}
+.n-def{background:var(--def-s)}.n-def::before{content:"📘";background:#fff8}.n-def .t{color:var(--def)}
+.n-cli{background:var(--cli-s)}.n-cli::before{content:"🩺";background:#fff8}.n-cli .t{color:var(--cli)}
+.n-ojo{background:var(--ojo-s)}.n-ojo::before{content:"⚠️";background:#fff8}.n-ojo .t{color:var(--ojo)}
+.n-dato{background:var(--dato-s)}.n-dato::before{content:"🔢";background:#fff8}.n-dato .t{color:var(--dato)}
+.n-dato .v{font:800 1.5rem/1.1 var(--display);color:var(--dato);display:block;margin:2px 0 4px}
+figure{margin:8px 0 26px;background:var(--hoja);border-radius:18px;overflow:hidden;box-shadow:var(--sombra)}
+figure img{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;background:#fff}
+figure.esq .lienzo{padding:22px 16px 10px;overflow-x:auto}
+figure.esq .lienzo svg{max-width:100%;height:auto;display:block;margin:0 auto}
+figure.esq pre.mermaid{margin:0;font-size:.8rem;color:var(--suave);white-space:pre-wrap}
+figcaption{padding:12px 18px 14px;font-size:.92rem;color:var(--suave);border-top:1px solid var(--linea)}
+figcaption b{color:var(--tinta)}
+/* pregúntate */
+.preg-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.marcador{font:700 .85rem var(--texto);color:var(--suave)}
+.marcador b{color:var(--cli)}
+.pregs{display:grid;gap:12px}
+.preg{background:var(--hoja);border-radius:16px;box-shadow:var(--sombra);overflow:hidden}
+.preg button.q{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;padding:16px 18px;cursor:pointer;font-weight:600;align-items:flex-start}
+.preg button.q:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+.preg .num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--acento-suave);color:var(--acento-tinta);font:800 .8rem/26px var(--texto);text-align:center}
+.preg .ojo{margin-left:auto;font-size:.8rem;color:var(--suave);white-space:nowrap;font-weight:500}
+.preg .r{display:none;padding:0 18px 16px 56px}
+.preg.abierta .r{display:block}
+.preg.abierta .ojo{display:none}
+.preg .auto{display:flex;gap:8px;margin-top:10px}
+.preg .auto button{border:0;border-radius:10px;padding:6px 12px;font:700 .8rem var(--texto);cursor:pointer;background:var(--papel);color:var(--tinta)}
+.preg.si{box-shadow:inset 4px 0 0 var(--cli),var(--sombra)}
+.preg.no{box-shadow:inset 4px 0 0 var(--ojo),var(--sombra)}
+/* caso clínico */
+.caso{border-radius:24px;padding:30px 30px 18px;background:linear-gradient(160deg,hsl(var(--h) 40% 22%),hsl(calc(var(--h) + 30) 45% 18%));color:#f4f2fa;box-shadow:var(--sombra)}
+.caso h2{color:#fff}
+.caso .kicker{color:hsl(var(--h) 90% 85%)}
+.caso .kicker i{background:rgba(255,255,255,.12)}
+.caso details{border-top:1px solid rgba(255,255,255,.14);padding:12px 0}
+.caso summary{cursor:pointer;font-weight:700}
+.caso details p{margin:10px 0 0;color:#e2deee}
+dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0}
+dl.glosario div{background:var(--hoja);border-radius:14px;padding:12px 16px;box-shadow:var(--sombra)}
+dl.glosario dt{font:800 1rem var(--display);color:var(--def)}
+dl.glosario dd{margin:4px 0 0;font-size:.93rem}
+.fuentes{font-size:.88rem;color:var(--suave)}
+/* QCM */
+#qcm .marco{background:var(--hoja);border-radius:24px;padding:28px;box-shadow:var(--sombra)}
+.progreso{display:flex;align-items:center;gap:14px;margin-bottom:20px;font:700 .85rem var(--texto);color:var(--suave)}
+.barra{flex:1;height:10px;border-radius:5px;background:var(--linea);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acento),var(--acento-2));transition:width .35s}
+.tema-q{display:inline-block;margin-bottom:12px;font:700 .75rem var(--texto);padding:5px 10px;border-radius:999px;background:var(--dato-s);color:var(--dato)}
+.pregunta{font:700 1.3rem/1.35 var(--display);margin:0 0 20px}
+.opciones{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;text-align:left;width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--linea);background:var(--papel);color:var(--tinta);font:inherit;font-size:1rem;line-height:1.45;cursor:pointer;transition:border-color .15s,transform .15s}
+.op:hover:not([disabled]){border-color:var(--acento);transform:translateY(-1px)}
+.op .l{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 .9rem var(--texto);background:var(--hoja);box-shadow:var(--sombra)}
+.op[disabled]{cursor:default}
+.op.bien{border-color:var(--cli);background:var(--cli-s)}
+.op.bien .l{background:var(--cli);color:#fff}
+.op.mal{border-color:var(--ojo);background:var(--ojo-s)}
+.op.mal .l{background:var(--ojo);color:#fff}
+.op .ex{grid-column:2;font-size:.92rem;color:var(--suave);margin-top:6px;display:none}
+.op.visto .ex{display:block}
+.explic{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--acento-suave);font-size:.98rem;display:none}
+.explic.ver{display:block}
+.acciones{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
+.resultado{text-align:center;padding:10px 0}
+.resultado .gran{font:900 4.6rem/1 var(--display);background:linear-gradient(135deg,var(--acento),var(--acento-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.resultado .gran small{font-size:1.6rem}
+.repaso{text-align:left;margin-top:24px}
+.repaso details{border-top:1px solid var(--linea);padding:12px 0}
+.repaso summary{cursor:pointer;font-weight:700}
+footer{padding:60px 0 80px;color:var(--suave);font-size:.85rem}
+@media (max-width:720px){body{font-size:16.5px}.duo{grid-template-columns:1fr}.caso{padding:24px 20px 12px}#qcm .marco{padding:20px 16px}.portada{padding-top:52px}.preg .r{padding-left:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra i,.op{transition:none}}
+/* versión imprimible */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.45;color:#000}
+  nav.indice,#qcm,.herram,#lectura,.preg .ojo,.preg .auto,.preg-cab .bot,.portada .numero,.cifras{display:none!important}
+  .portada{padding:0 0 10px;background:none}.portada h1{font-size:22pt;max-width:none}
+  main section{padding:14px 0 0;break-inside:auto}
+  h2{font-size:15pt;margin-bottom:8px;break-after:avoid}
+  .tarjeta,.carta,.tw,figure,.preg,.nota,dl.glosario div{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .flash{background:none;color:#000;border:2px solid #000;box-shadow:none}
+  .preg .r{display:block!important;padding-left:56px}
+  .caso{background:none;color:#000;border:1px solid #999}.caso h2{color:#000}.caso details>*{display:block}.caso details p{color:#000}
+  details>summary{list-style:none}details{display:block}details>p{display:block!important}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="lectura"></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../config.js"></script>
+<script id="datos" type="application/json">{"titulo":"Tema 17. Osteogénesis","subtitulo":"Cómo se forma el hueso (osificación intramembranosa y endocondral), cómo crece en longitud y grosor, cómo se remodela según la carga (ley de Wolff) y cómo se repara tras una fractura.","resumen":["La **osteogénesis** es la formación de tejido óseo a partir de células mesenquimales, que se inicia en **centros de osificación** y produce primero hueso no laminar (primario) que madura a **hueso laminar**.","La **osificación intramembranosa** es directa sobre una lámina de mesénquima (huesos planos del cráneo, mandíbula, clavícula), mientras que la **endocondral** sustituye un **molde de cartílago hialino** (huesos largos, cortos y vértebras).","El hueso crece en **longitud** gracias a la **placa epifisaria** (zonas de reserva, proliferación, hipertrofia, degeneración y osteogénica, bajo control de la GH) y en **grosor** por aposición desde el **periostio**.","La **remodelación ósea** (activación, resorción, inversión y síntesis) dura toda la vida y, según la **ley de Wolff**, los **osteocitos** detectan la carga y adaptan la masa ósea: la carga la aumenta y el desuso causa atrofia.","La fractura con estabilidad absoluta cura por **reparación directa** sin callo; la tratada con yeso cura por **reparación indirecta**: hematoma (días 1-7), **callo blando** (sem. 2-3, sin carga), **callo duro** (sem. 4-12, carga progresiva) y remodelación (meses/años)."],"objetivos":["Diferenciar la osificación intramembranosa de la endocondral: origen, localización, centros de osificación y pasos.","Identificar las cinco zonas de la placa epifisaria y explicar el crecimiento en longitud y en diámetro.","Explicar las fases de la remodelación ósea y la ley de Wolff aplicada al ejercicio terapéutico.","Describir los cuatro sistemas arteriales del hueso y las fases de la reparación de fracturas con el manejo de la carga en cada fase."],"ideas_clave":["Osificación = mesénquima → células óseas; empieza en un **centro de osificación** y da primero hueso **no laminar (1rio)** que se convierte en **laminar (maduro)**.","**Intramembranosa**: directa, sobre mesénquima, **múltiples centros 1rios**; huesos planos del cráneo, mandíbula y clavícula; también engrosa huesos largos.","**Endocondral**: indirecta, sobre **molde de cartílago hialino**, **un único centro 1rio** (diáfisis) y centros **2rios** en las epífisis tras el nacimiento.","Placa epifisaria: **reserva → proliferación → hipertrofia → degeneración/calcificación → osteogénica**; su grosor es constante porque proliferación ≈ osificación.","Crecimiento en grosor: **aposicional** desde el periostio, mientras los **osteoclastos** amplían la cavidad medular por dentro.","Remodelación: **activación → resorción → inversión → síntesis**; repara microfracturas y regula la calcemia.","**Ley de Wolff**: el osteocito es el mecanosensor; carga → osteoblastos ↑ y osteoclastos ↓; desuso → osteoporosis por desuso.","Callo blando (fibrocartílago, sem. 2-3): movilidad sin dolor pero **sin carga**; callo duro (sem. 4-12): **carga progresiva**."],"secciones":[{"id":"concepto-osteogenesis","titulo":"Concepto de osteogénesis y tipos de osificación","bloques":[{"tipo":"definicion","termino":"Osteogénesis u osificación","texto":"Formación de tejido óseo a partir de **células mesenquimales** que se diferencian en células óseas, mediante síntesis y secreción de **osteoide** y su posterior **mineralización**."},{"tipo":"parrafo","texto":"La osificación se **inicia en un centro de osificación**, donde se agrupan células mesenquimales. Allí se genera un **hueso no laminar o primario** (inmaduro) que sigue desarrollándose hasta formar el **hueso laminar o maduro**. Se distinguen **centros de osificación primarios** (los primeros en aparecer) y **secundarios** (en las epífisis de los huesos largos)."},{"tipo":"tabla","titulo":"Los dos tipos de osificación primaria","columnas":["Rasgo","Intramembranosa","Endocondral"],"filas":[["Mecanismo","**Directa**, sobre una lámina de mesénquima","**Indirecta**, sobre un molde de cartílago hialino"],["Centros de osificación 1rios","**Múltiples**, que se fusionan","**Único** (en la diáfisis)"],["Huesos","Planos del cráneo, mandíbula y clavícula","Mayoría del esqueleto: huesos largos, cortos y vértebras"],["Otras funciones","Crecimiento de huesos cortos y aumento del **diámetro** de huesos largos","Crecimiento en **longitud** mediante la placa epifisaria"],["Estructuras que genera","Trabéculas → hueso esponjoso; periostio","Collar óseo, cavidad medular, centros 2rios, cartílago articular y placas epifisarias"]]},{"tipo":"esquema","titulo":"Tipos de osificación","mermaid":"flowchart TD\n  A[\"Células mesenquimales\"] --> B[\"Centro de osificación\"]\n  B -->|\"lámina de mesénquima\"| C[\"Osificación intramembranosa\"]\n  B -->|\"molde de cartílago hialino\"| D[\"Osificación endocondral\"]\n  C --> E[\"Hueso no laminar o primario\"]\n  D --> E\n  E -->|\"remodelación\"| F[\"Hueso laminar o maduro\"]","pie":"Ambas vías producen primero hueso inmaduro (no laminar) que se remodela a hueso laminar."},{"tipo":"alerta","texto":"Trampa clásica: la **intramembranosa** tiene **múltiples** centros de osificación primarios; la **endocondral**, **uno solo** (diafisario) más los **secundarios** epifisarios. No confundir con el número de centros 2rios."}]},{"id":"intramembranosa","titulo":"Osificación intramembranosa","bloques":[{"tipo":"parrafo","texto":"Se inicia por **condensación de células mesenquimáticas** que se diferencian en **osteoblastos**. Ocurre en los **huesos planos del cráneo, la mandíbula y la clavícula**, y también permite el crecimiento de huesos cortos y el aumento del **diámetro** de los huesos largos. La fusión progresiva de centros de osificación cercanos forma **hueso esponjoso**: es un **crecimiento óseo aposicional**."},{"tipo":"lista","items":["**1.** Las células mesenquimatosas se agrupan en el centro de osificación y se transforman primero en **células osteoprogenitoras** y luego en **osteoblastos**.","**2.** Los osteoblastos segregan **matriz ósea (osteoide)** hasta quedar rodeados.","**3.** Rodeados por la matriz, se transforman en **osteocitos**, formando **lagunas y canalículos** entre ellos.","**4.** El depósito de **calcio y sales minerales** endurece la matriz al cabo de unos días.","**5.** Durante la calcificación aparecen **trabéculas o espículas** que se unen en una red → **hueso esponjoso**."]},{"tipo":"figura","pagina":5,"pie":"Secuencia de la osificación intramembranosa: agrupación mesenquimal, osteoblastos que segregan osteoide, osteocitos atrapados en lagunas y trabéculas que se fusionan.","src":"img/biologia-celular-y-tisular-t17-tema-17-osteogenesis-p5.jpg"},{"tipo":"parrafo","texto":"En la **cúpula craneal fetal** se ven **espículas de hueso** separadas por mesénquima primitivo y una **membrana ósea** (mesénquima denso) alineada con el margen externo del hueso en formación. En el **cráneo maduro**, el hueso esponjoso se condensa en las zonas externa e interna y ambas superficies quedan cubiertas por **periostio** (externo e interno)."},{"tipo":"perla","texto":"Las **fontanelas** del recién nacido son zonas de mesénquima aún no osificado entre los centros de osificación intramembranosos del cráneo (complemento): explican por qué la bóveda craneal se adapta durante el parto y crece después."}]},{"id":"endocondral","titulo":"Osificación endocondral","bloques":[{"tipo":"parrafo","texto":"Parte de un **molde de cartílago hialino** y forma la **mayoría de los huesos** (largos, cortos, vértebras). Se inicia en el **2º trimestre de vida fetal** y continúa durante la **adolescencia** en la **placa epifisaria**. Una vez establecido, el molde cartilaginoso crece por **crecimiento intersticial y aposicional**. El primer tejido óseo aparece como un **collar óseo** alrededor de la diáfisis, y el hueso invade luego la zona central (centro de osificación primario)."},{"tipo":"esquema","titulo":"Secuencia de la osificación endocondral","mermaid":"flowchart LR\n  A[\"Células mesenquimales\"] --> B[\"Condroblastos\"]\n  B --> C[\"Molde de cartílago hialino con pericondrio\"]\n  C --> D[\"Collar óseo: pericondrio pasa a periostio\"]\n  D --> E[\"Centro 1rio: condrocitos mueren y la matriz calcifica\"]\n  E -->|\"arteria nutricia\"| F[\"Osteoprogenitoras sustituyen cartílago por hueso\"]\n  F --> G[\"Centros 2rios en epífisis tras el nacimiento\"]\n  G --> H[\"Cartílago articular y placa epifisaria\"]","pie":"La arteria nutricia es la que lleva las células osteoprogenitoras al centro de la diáfisis."},{"tipo":"tarjetas","items":[{"etiqueta":"1","titulo":"Modelo cartilaginoso","texto":"Los **condroblastos** forman un molde de **cartílago hialino** rodeado de **pericondrio**."},{"etiqueta":"2","titulo":"Collar óseo","texto":"En la diáfisis, el **pericondrio se transforma en periostio** y forma un anillo de hueso alrededor del cartílago."},{"etiqueta":"3","titulo":"Centro de osificación 1rio","texto":"Los **condrocitos centrales mueren** y calcifican su matriz; la **arteria nutricia** invade la zona con células osteoprogenitoras que reemplazan el cartílago por hueso."},{"etiqueta":"4","titulo":"Centros de osificación 2rios","texto":"Aparecen en las **epífisis después del nacimiento**; persiste cartílago en la superficie articular y en la placa epifisaria."}]},{"tipo":"figura","pagina":9,"pie":"Fases de la osificación endocondral de un hueso largo: molde cartilaginoso, collar óseo, centro primario con arteria nutricia, cavidad medular, centros secundarios y placa epifisaria.","src":"img/biologia-celular-y-tisular-t17-tema-17-osteogenesis-p9.jpg"},{"tipo":"parrafo","texto":"En el corte histológico de un hueso en desarrollo se reconoce la **epífisis cartilaginosa** separada de la **diáfisis** por la **placa de crecimiento epifisaria**; el **hueso compacto** ocupa la capa externa de la diáfisis, hay **trabéculas** en la cavidad medular y el **centro de osificación secundario** aparece en el cartílago epifisario."},{"tipo":"alerta","texto":"El **collar óseo** se forma por osificación **intramembranosa** del periostio, aunque el hueso en conjunto sea de origen endocondral (complemento): por eso las preguntas sobre el engrosamiento diafisario remiten al periostio, no al cartílago."},{"tipo":"dato","valor":"2º trimestre fetal → adolescencia","texto":"Periodo durante el que actúa la osificación endocondral (la placa epifisaria permite el crecimiento en longitud hasta la pubertad)."}]},{"id":"crecimiento","titulo":"Crecimiento óseo en longitud y en grosor","bloques":[{"tipo":"tabla","titulo":"Dos direcciones de crecimiento","columnas":["","Longitud","Diámetro (aposicional)"],"filas":[["Estructura responsable","**Placa epifisaria** (cartílago de crecimiento) entre diáfisis y epífisis","**Periostio** de la superficie externa"],["Células que proliferan","Condrocitos epifisarios","Células osteoprogenitoras del periostio"],["Control","**Hormona del crecimiento (GH)**","—"],["Fenómeno asociado","El cartílago reabsorbido es sustituido por hueso esponjoso","Los **osteoclastos** destruyen hueso por dentro y agrandan la cavidad medular"]]},{"tipo":"tabla","titulo":"Zonas de la placa epifisaria (de la epífisis a la diáfisis)","columnas":["Zona","Células y actividad"],"filas":[["**Reserva**","Cerca de la epífisis; condroblastos dispersos que **no proliferan**"],["**Proliferación**","Condroblastos algo mayores, **apilados**, en **mitosis activa**"],["**Hipertrofia**","Condrocitos **grandes** dispuestos en **columnas**"],["**Degeneración o calcificación**","Mueren los condrocitos hipertrofiados y se **calcifica la matriz** del cartílago"],["**Osteogénica**","Zona frágil invadida por **células osteoprogenitoras** (→ osteoblastos) y **capilares**; queda una capa calcificada sólida entre placa y diáfisis"]]},{"tipo":"figura","pagina":14,"pie":"Estructura de la placa epifisaria: de arriba (epífisis) abajo, zonas de reserva, proliferación, hipertrofia, calcificación y osificación hacia la metáfisis.","src":"img/biologia-celular-y-tisular-t17-tema-17-osteogenesis-p14.jpg"},{"tipo":"dato","valor":"Proliferación ≈ osificación","texto":"La velocidad de la zona de proliferación iguala la de la zona osteogénica, por eso el **grosor de la placa epifisaria es constante** mientras el hueso se alarga."},{"tipo":"parrafo","texto":"**Crecimiento en diámetro**: (1) las células osteoprogenitoras del periostio se diferencian en osteoblastos en la superficie externa; (2) los osteoblastos forman **crestas óseas** a ambos lados de los **vasos periósticos**; (3) las crestas se fusionan creando un **túnel** que encierra el vaso (futuro **conducto de Havers**, tapizado por endostio); (4) los osteoblastos del túnel depositan **láminas concéntricas** hacia el interior y completan una **nueva osteona**."},{"tipo":"esquema","titulo":"Crecimiento en diámetro: formación de una osteona","mermaid":"flowchart TD\n  A[\"Osteoprogenitoras del periostio\"] --> B[\"Osteoblastos en superficie externa\"]\n  B --> C[\"Crestas óseas a ambos lados del vaso perióstico\"]\n  C --> D[\"Fusión de crestas: túnel con el vaso\"]\n  D --> E[\"Láminas concéntricas hacia el interior\"]\n  E --> F[\"Nueva osteona con conducto de Havers\"]","pie":"El vaso perióstico queda en el centro del futuro conducto de Havers."},{"tipo":"alerta","texto":"No confundir la **zona de hipertrofia** (condrocitos grandes en columnas, vivos) con la **zona de degeneración** (condrocitos que mueren y matriz que se calcifica). La **mitosis** solo es activa en la zona de **proliferación**; en la de **reserva** no proliferan."}]},{"id":"factores","titulo":"Factores que afectan al crecimiento","bloques":[{"tipo":"tabla","titulo":"Factores reguladores del crecimiento óseo","columnas":["Grupo","Factores citados"],"filas":[["Vitaminas","C, D, K y A"],["Hormonas","Paratohormona (PTH), calcitonina, hormona del crecimiento (GH), hormonas sexuales"],["Minerales","Calcio y sales minerales (mineralización de la matriz)"],["Edad","Osteoporosis: menor formación de hueso y mayor resorción"],["Ejercicio físico","Estímulo mecánico (ley de Wolff)"]]},{"tipo":"tarjetas","items":[{"etiqueta":"Niño","titulo":"Raquitismo","texto":"Déficit de **calcio** durante el crecimiento, o de **vitamina D** (necesaria para la absorción intestinal de calcio): los huesos **no calcifican** correctamente."},{"etiqueta":"Adulto","titulo":"Osteomalacia","texto":"Deficiencia de calcio en el adulto que produce **descalcificación de la matriz**."}]},{"tipo":"parrafo","texto":"Los osteoblastos activos secretan el **osteoide**, que normalmente se calcifica poco después de depositarse. En condiciones patológicas hay un **retraso de la mineralización** y el osteoide se **acumula** entre los osteoblastos y el hueso ya mineralizado: es la imagen histológica de los defectos de mineralización."},{"tipo":"alerta","texto":"**Raquitismo** = niño (hueso en crecimiento); **osteomalacia** = adulto. Ambos son defectos de **mineralización** por déficit de calcio/vitamina D; la **osteoporosis** es otra cosa: menos formación y más resorción de un hueso que sí está mineralizado."}]},{"id":"remodelacion","titulo":"Remodelación ósea y ley de Wolff","bloques":[{"tipo":"parrafo","texto":"La **remodelación ósea** es un proceso **continuo, durante toda la vida**, de destrucción y formación de hueso, necesario para formar hueso maduro. Sirve para **reparar microfracturas** y **regular la calcemia**. Lamelas y osteonas son estructuras **temporales**, sustituidas y reconstruidas continuamente; así los huesos cambian de forma y tamaño según el estrés mecánico."},{"tipo":"esquema","titulo":"Ciclo de remodelación ósea","mermaid":"flowchart LR\n  A[\"Activación: reclutamiento de precursores de osteoclastos\"] --> B[\"Resorción: osteoclastos crean medio ácido y degradan matriz\"]\n  B --> C[\"Inversión: osteoclastos mueren o se retiran\"]\n  C --> D[\"Síntesis: osteoblastos depositan osteoide\"]\n  D --> E[\"Mineralización del osteoide\"]\n  E -.->|\"nuevo ciclo\"| A","pie":"Primero se destruye (osteoclastos) y luego se forma (osteoblastos)."},{"tipo":"definicion","termino":"Ley de Wolff","texto":"La **estructura y la densidad del hueso se adaptan a las cargas mecánicas** que soporta. Los **osteocitos** actúan como **sensores mecánicos** (mecanotransducción): detectan la deformación del hueso bajo carga y envían señales para remodelarlo."},{"tipo":"tabla","titulo":"Carga frente a desuso","columnas":["Situación","Respuesta del osteocito","Resultado"],"filas":[["**Carga mecánica** (impacto, fuerza)","Activa osteoblastos e **inhibe osteoclastos**","↑ masa ósea y ↑ grosor de trabéculas"],["**Ausencia de carga** (inmovilización, sedentarismo)","Deja de enviar señales de mantenimiento; dominan los osteoclastos","Atrofia ósea, hueso poroso y débil: **osteoporosis por desuso**"]]},{"tipo":"perla","texto":"El **ejercicio terapéutico** es fundamental para la salud ósea: en pacientes inmovilizados, encamados o sedentarios, prescribir ejercicio con **impacto o carga** frena la osteoporosis por desuso porque estimula a los osteocitos."},{"tipo":"parrafo","texto":"En un corte transversal de hueso compacto se ven **sistemas de Havers nuevos** junto a **sistemas antiguos parcialmente resorbidos**; los **sistemas intersticiales** irregulares son restos de osteonas anteriores, prueba histológica de la remodelación continua."}]},{"id":"vascularizacion","titulo":"Vascularización del hueso","bloques":[{"tipo":"parrafo","texto":"El hueso es un tejido **muy vascularizado**, lo cual es crítico para su supervivencia y su capacidad de reparación. Hay **4 sistemas arteriales** (con sus venas)."},{"tipo":"tabla","titulo":"Los 4 sistemas arteriovenosos del hueso","columnas":["Sistema","Territorio que irriga"],"filas":[["**Nutricias**","Entran por el **agujero nutricio** de la diáfisis; irrigan la **médula ósea** y el **hueso esponjoso**"],["**Epifisarias**","Los extremos óseos (**epífisis**)"],["**Metafisarias**","La zona de crecimiento (**metáfisis**)"],["**Periósticas**","La **capa cortical externa** del hueso compacto"]]},{"tipo":"figura","pagina":22,"pie":"Sección parcial de tibia con los cuatro sistemas: arterias epifisarias, metafisarias, periósticas y nutricia que entra por el agujero nutricio diafisario.","src":"img/biologia-celular-y-tisular-t17-tema-17-osteogenesis-p22.jpg"},{"tipo":"dato","valor":"4 sistemas","texto":"Nutricio, epifisario, metafisario y perióstico: cada uno con su arteria y su vena."}]},{"id":"reparacion","titulo":"Reparación de fracturas y manejo de la carga","bloques":[{"tipo":"tarjetas","items":[{"etiqueta":"Primaria","titulo":"Reparación directa","texto":"Con **estabilidad absoluta** (cirugía con placas y tornillos). **Sin callo visible**: curación por **remodelado interno**, con osteonas que cruzan la fractura."},{"etiqueta":"Secundaria","titulo":"Reparación indirecta","texto":"En tratamiento **conservador** (yeso, escayola) con cierto **micromovimiento**. Forma un **callo de fractura** (cicatriz ósea) con respuesta del **periostio**."}]},{"tipo":"esquema","titulo":"Fases de la reparación indirecta","mermaid":"flowchart LR\n  A[\"Hematoma e inflamación: días 1-7\"] --> B[\"Callo blando de fibrocartílago: semanas 2-3\"]\n  B --> C[\"Callo duro de hueso esponjoso: semanas 4-12\"]\n  C --> D[\"Remodelación a hueso laminar: meses o años\"]\n  B -.->|\"sin carga\"| X[\"Movilidad controlada sin dolor\"]\n  C -.->|\"Wolff\"| Y[\"Carga progresiva\"]","pie":"La carga se introduce cuando empieza la osificación del callo (callo duro)."},{"tipo":"tabla","titulo":"Fases del callo de fractura","columnas":["Fase","Plazo","Qué ocurre"],"filas":[["Hematoma","Días 1-7","Rotura de vasos, **inflamación**, limpieza del tejido muerto y **neoformación vascular**"],["Callo blando","Semanas 2-3","Fibroblastos y células del periostio → **condroblastos**; colágeno y **fibrocartílago** une los extremos; flexible y débil, **no soporta carga**"],["Callo duro","Semanas 4-12","Osteoblastos sustituyen el cartílago por **hueso esponjoso inmaduro** (osificación endocondral); fractura **clínicamente estable**"],["Remodelación","Meses/años","Hueso inmaduro reabsorbido y sustituido por **hueso laminar compacto**; se recupera la forma y el **canal medular**"]]},{"tipo":"figura","pagina":24,"pie":"Las cuatro fases de la reparación de una fractura: hematoma, callo fibrocartilaginoso, callo óseo y remodelación.","src":"img/biologia-celular-y-tisular-t17-tema-17-osteogenesis-p24.jpg"},{"tipo":"perla","texto":"**Manejo de la carga post-fractura**: en fase de **callo blando** se permite **movilidad controlada sin dolor** para evitar la rigidez, pero la **carga de peso está contraindicada** (el callo podría deformarse o romperse). En fase de **callo duro** se introduce **carga progresiva**: el estrés mecánico controlado orienta las trabéculas en la dirección de la fuerza (ley de Wolff)."},{"tipo":"dato","valor":"Sem. 2-3 / sem. 4-12","texto":"Callo blando (sin carga) frente a callo duro (carga progresiva): plazos clave para programar la rehabilitación."},{"tipo":"alerta","texto":"La fractura operada con **placa y tornillos** (estabilidad absoluta) **no forma callo**: no esperes ver callo en la radiografía. El callo aparece en la reparación **indirecta** (yeso, micromovimiento)."}]}],"caso_clinico":{"titulo":"Fractura de tibia en un adolescente futbolista","presentacion":"Chico de 15 años, futbolista, sufre una fractura diafisaria de tibia no desplazada tratada de forma conservadora con yeso. A las 3 semanas acude a fisioterapia preguntando si puede apoyar ya el pie. Su madre pregunta además si la fractura puede afectar a su crecimiento.","preguntas":[{"pregunta":"¿Qué tipo de reparación ósea se espera y en qué fase está a las 3 semanas?","respuesta":"Al ser un tratamiento conservador con yeso hay micromovimiento, así que se espera una **reparación indirecta** con callo. A las 3 semanas está en fase de **callo blando** (fibrocartílago, semanas 2-3), flexible y débil, que no soporta carga."},{"pregunta":"¿Qué le indicas respecto a la carga y la movilidad?","respuesta":"En callo blando se permite **movilidad controlada sin dolor** de las articulaciones libres para evitar rigidez, pero la **carga de peso está contraindicada**. Cuando pase a **callo duro** (semanas 4-12, fractura clínicamente estable) se introducirá **carga progresiva**, que orientará las trabéculas según la ley de Wolff."},{"pregunta":"¿Por qué es relevante la pregunta de la madre y qué estructura vigilarías?","respuesta":"A los 15 años la **placa epifisaria** sigue activa (el crecimiento en longitud dura hasta la pubertad, bajo control de la GH). Una fractura diafisaria no la afecta directamente, pero una lesión que alcanzara la placa o su irrigación (arterias **metafisarias** y epifisarias) podría alterar el crecimiento en longitud."}]},"preguntate":[{"pregunta":"Define osteogénesis y explica la diferencia entre hueso primario y hueso laminar.","respuesta":"Formación de tejido óseo desde células mesenquimales en un centro de osificación. Primero se forma hueso no laminar (primario, inmaduro), que se remodela a hueso laminar (maduro)."},{"pregunta":"¿Qué huesos se forman por osificación intramembranosa y qué otra función tiene este mecanismo?","respuesta":"Los huesos planos del cráneo, la mandíbula y la clavícula. También permite el crecimiento de huesos cortos y el aumento de diámetro de los huesos largos."},{"pregunta":"Enumera en orden los pasos de la osificación intramembranosa.","respuesta":"Agrupación mesenquimal → osteoprogenitoras → osteoblastos que segregan osteoide → osteocitos en lagunas y canalículos → mineralización → trabéculas que se fusionan en hueso esponjoso."},{"pregunta":"¿Qué papel tiene la arteria nutricia en la osificación endocondral?","respuesta":"Invade la zona central de la diáfisis, donde los condrocitos han muerto y la matriz se ha calcificado, y lleva células osteoprogenitoras que sustituyen el cartílago por hueso (centro de osificación primario)."},{"pregunta":"Cita las cinco zonas de la placa epifisaria y qué ocurre en cada una.","respuesta":"Reserva (condroblastos dispersos sin proliferar), proliferación (apilados en mitosis), hipertrofia (condrocitos grandes en columnas), degeneración (mueren y la matriz se calcifica) y osteogénica (invasión por osteoprogenitoras y capilares)."},{"pregunta":"¿Por qué el grosor de la placa epifisaria permanece constante?","respuesta":"Porque la proliferación de condrocitos va al mismo ritmo que su sustitución por hueso en la zona osteogénica."},{"pregunta":"Explica cómo crece un hueso en diámetro.","respuesta":"Los osteoblastos del periostio forman crestas a ambos lados de un vaso perióstico, que se fusionan en un túnel; dentro depositan láminas concéntricas y forman una nueva osteona. A la vez, los osteoclastos agrandan la cavidad medular."},{"pregunta":"Describe las cuatro fases de la remodelación ósea.","respuesta":"Activación (reclutamiento de precursores de osteoclastos), resorción (medio ácido y degradación de la matriz), inversión (los osteoclastos se retiran) y síntesis (los osteoblastos depositan osteoide que se mineraliza)."},{"pregunta":"¿Cómo explica la ley de Wolff la osteoporosis por desuso?","respuesta":"Sin carga, el osteocito deja de enviar señales de mantenimiento, los osteoclastos predominan y reabsorben matriz: el hueso se vuelve poroso y débil."},{"pregunta":"Diferencia la reparación directa de la indirecta de una fractura.","respuesta":"La directa ocurre con estabilidad absoluta (placas y tornillos), sin callo, por remodelado interno. La indirecta ocurre con micromovimiento (yeso) y forma un callo con participación del periostio."}],"glosario":[{"termino":"Centro de osificación","definicion":"Lugar donde se agrupan células mesenquimales e inicia la formación de hueso; primario (primero en aparecer) o secundario (epífisis)."},{"termino":"Osteoide","definicion":"Matriz ósea orgánica no mineralizada que secretan los osteoblastos."},{"termino":"Trabécula o espícula","definicion":"Lámina ósea que se une con otras en red formando el hueso esponjoso."},{"termino":"Collar óseo","definicion":"Anillo de hueso que forma el periostio alrededor de la diáfisis del molde cartilaginoso."},{"termino":"Placa epifisaria","definicion":"Cartílago de crecimiento entre diáfisis y epífisis responsable del crecimiento en longitud."},{"termino":"Crecimiento aposicional","definicion":"Crecimiento por adición de capas nuevas en la superficie, desde el periostio."},{"termino":"Remodelación ósea","definicion":"Renovación continua del hueso por resorción osteoclástica y formación osteoblástica."},{"termino":"Mecanotransducción","definicion":"Conversión por el osteocito de la deformación mecánica del hueso en señales que regulan la remodelación."},{"termino":"Callo blando","definicion":"Tejido de colágeno y fibrocartílago que une los extremos de la fractura en las semanas 2-3; no soporta carga."},{"termino":"Callo duro","definicion":"Hueso esponjoso inmaduro que sustituye al callo blando en las semanas 4-12; fractura clínicamente estable."},{"termino":"Raquitismo","definicion":"Falta de calcificación ósea en el niño por déficit de calcio o vitamina D."},{"termino":"Osteomalacia","definicion":"Descalcificación de la matriz ósea en el adulto por déficit de calcio."}],"fuentes":["L.C. Junqueira, J. Carneiro. Histología básica, 6ª ed. Masson, 2005.","G.J. Tortora, B. Derrickson. Principios de Anatomía y Fisiología, 11ª ed. Editorial Médica Panamericana, 2006.","Universidad Europea. Biología Celular y Tisular, Tema 17: Osteogénesis (C. Solana Manrique), curso 2026-27."],"qcm":[{"pregunta":"¿Qué combinación describe correctamente la osificación intramembranosa?","opciones":["Lámina de mesénquima, múltiples centros primarios, huesos planos del cráneo","Molde de cartílago hialino, único centro primario, huesos planos del cráneo","Lámina de mesénquima, único centro primario, vértebras y huesos cortos","Molde de cartílago hialino, múltiples centros primarios, clavícula y mandíbula"],"correcta":0,"explicacion":"La intramembranosa es directa sobre una lámina de mesénquima, con múltiples centros de osificación primarios que se fusionan, y forma los huesos planos del cráneo, la mandíbula y la clavícula.","por_opcion":["✅ Mecanismo, número de centros y localización correctos.","❌ El molde de cartílago y el centro único corresponden a la endocondral.","❌ Vértebras y huesos cortos son endocondrales y la intramembranosa tiene múltiples centros.","❌ Clavícula y mandíbula son intramembranosas, pero no parten de cartílago."]},{"pregunta":"En la osificación intramembranosa, ¿en qué momento se forman las lagunas y los canalículos?","opciones":["Cuando las osteoprogenitoras se agrupan en el centro de osificación","Cuando los osteoblastos quedan rodeados de matriz y pasan a osteocitos","Cuando el depósito de calcio endurece la matriz al cabo de unos días","Cuando las trabéculas se fusionan formando la red de hueso esponjoso"],"correcta":1,"explicacion":"Los osteoblastos segregan osteoide hasta quedar rodeados; al quedar atrapados se transforman en osteocitos y se forman lagunas y canalículos entre ellos (paso 3).","por_opcion":["❌ Es el paso 1, antes de que exista matriz.","✅ Paso 3 del proceso descrito en el tema.","❌ La mineralización es el paso 4, posterior a la aparición de osteocitos.","❌ La fusión de trabéculas es el paso final."]},{"pregunta":"¿Qué estructura lleva las células osteoprogenitoras al centro de osificación primario de un hueso largo?","opciones":["La arteria nutricia que invade la diáfisis","La arteria perióstica que rodea el collar óseo","La arteria epifisaria que entra por la metáfisis","La arteria metafisaria de la placa de crecimiento"],"correcta":0,"explicacion":"Tras morir los condrocitos centrales y calcificarse la matriz, la arteria nutricia invade la zona y aporta las células osteoprogenitoras que sustituyen el cartílago por hueso.","por_opcion":["✅ La arteria nutricia invade el centro primario.","❌ Los vasos periósticos participan en el crecimiento en diámetro.","❌ Las epifisarias irrigan las epífisis, no el centro diafisario.","❌ Las metafisarias irrigan la zona de crecimiento, no el centro primario."]},{"pregunta":"¿Qué ocurre en el paso del collar óseo de la osificación endocondral?","opciones":["El periostio se transforma en pericondrio y rodea el cartílago","Aparece un anillo óseo en las epífisis tras el nacimiento","Los condrocitos de la diáfisis mueren y la matriz central se calcifica","El pericondrio diafisario se convierte en periostio y forma hueso"],"correcta":3,"explicacion":"En la diáfisis el pericondrio se transforma en periostio y forma un anillo de hueso alrededor del molde de cartílago: el collar óseo.","por_opcion":["❌ La transformación es la inversa: pericondrio → periostio.","❌ En las epífisis aparecen los centros secundarios, no el collar.","❌ Eso describe el centro de osificación primario.","✅ Definición del collar óseo."]},{"pregunta":"¿En qué zona de la placa epifisaria los condrocitos están en mitosis activa?","opciones":["Zona osteogénica","Zona de proliferación","Zona de hipertrofia","Zona de reserva"],"correcta":1,"explicacion":"En la zona de proliferación los condroblastos, algo mayores que los de reserva, están apilados y en mitosis activa.","por_opcion":["❌ Está invadida por osteoprogenitoras y capilares, no por condrocitos en división.","✅ Es la zona de división celular.","❌ Contiene condrocitos grandes en columnas, sin mitosis activa.","❌ Los condroblastos de reserva no proliferan."]},{"pregunta":"Un corte muestra condrocitos muertos y matriz cartilaginosa que se está calcificando. ¿Qué zona es?","opciones":["Zona de proliferación","Zona de reserva","Zona de degeneración","Zona de hipertrofia"],"correcta":2,"explicacion":"En la zona de degeneración o calcificación mueren los condrocitos hipertrofiados y se calcifica la matriz del cartílago.","por_opcion":["❌ Aquí hay mitosis activa.","❌ Condroblastos dispersos y quiescentes.","✅ Muerte celular y calcificación de la matriz.","❌ En la hipertrofia los condrocitos son grandes pero aún viven."]},{"pregunta":"¿Por qué el grosor de la placa epifisaria permanece constante durante el crecimiento?","opciones":["Porque el periostio deposita hueso al mismo ritmo en su superficie","Porque la hormona del crecimiento frena la hipertrofia de los condrocitos","Porque la proliferación de condrocitos iguala su sustitución por hueso","Porque los osteoclastos reabsorben la placa desde la cavidad medular"],"correcta":2,"explicacion":"La zona de proliferación avanza al mismo ritmo que la zona osteogénica, de modo que el cartílago que se forma se sustituye por hueso esponjoso y la placa conserva su grosor.","por_opcion":["❌ El periostio participa en el crecimiento en diámetro.","❌ La GH estimula el crecimiento, no frena la hipertrofia.","✅ Proliferación ≈ zona osteogénica.","❌ Los osteoclastos agrandan la cavidad medular, no regulan la placa."]},{"pregunta":"Durante el crecimiento en diámetro, ¿qué estructura se convierte en el futuro conducto de Havers?","opciones":["El túnel que encierra el vaso perióstico al fusionarse las crestas","El conducto que forma la fusión de dos trabéculas endóstales","La cavidad medular agrandada por los osteoclastos","El espacio entre dos osteonas antiguas parcialmente resorbidas"],"correcta":0,"explicacion":"Los osteoblastos del periostio forman crestas a ambos lados de un vaso perióstico; al fusionarse crean un túnel con el vaso dentro, futuro conducto de Havers, donde depositan láminas concéntricas.","por_opcion":["✅ Túnel periosteal que encierra el vaso.","❌ El proceso parte de crestas periósticas, no de trabéculas endóstales.","❌ La cavidad medular no forma conductos de Havers.","❌ Los restos de osteonas antiguas son sistemas intersticiales."]},{"pregunta":"Un niño presenta huesos mal calcificados por déficit de vitamina D. ¿Cuál es el mecanismo y el diagnóstico?","opciones":["Menor absorción intestinal de calcio; raquitismo","Menor absorción intestinal de calcio; osteomalacia","Mayor resorción osteoclástica; osteoporosis","Menor síntesis de osteoide; osteoporosis por desuso"],"correcta":0,"explicacion":"La vitamina D es necesaria para la absorción intestinal de calcio; su déficit durante el crecimiento impide la calcificación ósea: raquitismo. En el adulto se denomina osteomalacia.","por_opcion":["✅ Mecanismo y diagnóstico correctos para un niño.","❌ Osteomalacia es el término para el adulto.","❌ La osteoporosis no es un defecto de calcificación.","❌ El desuso actúa vía osteocitos y no es el caso."]},{"pregunta":"¿Qué ocurre en la fase de inversión de la remodelación ósea?","opciones":["Los osteoclastos crean un medio ácido y degradan la matriz","Los osteoblastos sintetizan osteoide que luego se mineraliza","Se reclutan los precursores de los osteoclastos","Los osteoclastos mueren o se retiran y la superficie se prepara para los osteoblastos"],"correcta":3,"explicacion":"La inversión es la transición entre la resorción y la síntesis: los osteoclastos desaparecen y la superficie queda lista para los osteoblastos.","por_opcion":["❌ Es la fase de resorción.","❌ Es la fase de síntesis.","❌ Es la fase de activación.","✅ Definición de la fase de inversión."]},{"pregunta":"Según la ley de Wolff, ¿qué hace el osteocito ante una carga mecánica de impacto?","opciones":["Deja de enviar señales de mantenimiento","Se transforma en osteoblasto y deposita nuevas láminas","Activa osteoclastos para retirar hueso sobrante","Activa osteoblastos e inhibe osteoclastos"],"correcta":3,"explicacion":"El osteocito actúa como mecanosensor: ante carga envía señales que activan a los osteoblastos e inhiben a los osteoclastos, aumentando la masa ósea y el grosor trabecular.","por_opcion":["❌ Eso ocurre en ausencia de carga.","❌ El osteocito no se desdiferencia; señaliza a otras células.","❌ Con carga los osteoclastos se inhiben.","✅ Respuesta descrita en el tema."]},{"pregunta":"¿Qué sistema arterial irriga la médula ósea y el hueso esponjoso de la diáfisis?","opciones":["Metafisario","Perióstico","Epifisario","Nutricio"],"correcta":3,"explicacion":"Las arterias nutricias entran por el agujero nutricio de la diáfisis e irrigan la médula ósea y el hueso esponjoso.","por_opcion":["❌ Irriga la metáfisis (zona de crecimiento).","❌ Irriga la capa cortical externa.","❌ Irriga las epífisis.","✅ Entra por el agujero nutricio."]},{"pregunta":"Una fractura de radio se fija con placa y tornillos que dan estabilidad absoluta. ¿Qué se espera?","opciones":["Reparación indirecta con respuesta perióstica marcada","Curación por remodelado interno, sin callo visible","Callo blando de fibrocartílago en las semanas 2-3","Callo duro por osificación endocondral del periostio"],"correcta":1,"explicacion":"Con estabilidad absoluta ocurre la reparación directa (primaria): no se forma callo y el hueso cura por remodelado interno, con osteonas que cruzan la fractura.","por_opcion":["❌ La respuesta perióstica con callo requiere micromovimiento.","✅ Reparación directa.","❌ El callo blando es propio de la reparación indirecta.","❌ El callo duro aparece en la reparación indirecta."]},{"pregunta":"Paciente con fractura tratada con yeso, en la semana 3. ¿Qué pauta es correcta?","opciones":["Carga progresiva para orientar las trabéculas según la ley de Wolff","Inmovilización estricta sin movilidad para no romper el hematoma","Movilidad controlada sin dolor y sin carga de peso","Carga completa porque la fractura ya es clínicamente estable"],"correcta":2,"explicacion":"En la semana 3 el foco está en fase de callo blando (fibrocartílago flexible): se permite movilidad controlada sin dolor para evitar rigidez, pero la carga de peso está contraindicada.","por_opcion":["❌ La carga progresiva corresponde al callo duro (semanas 4-12).","❌ El tema recomienda movilidad controlada para evitar rigidez.","✅ Pauta del callo blando.","❌ La estabilidad clínica llega con el callo duro."]},{"pregunta":"¿Qué característica es propia de la osificación endocondral y NO de la intramembranosa?","opciones":["Formación de trabéculas que dan hueso esponjoso","Desarrollo de un periostio que recubre la superficie","Calcificación de una matriz secretada por osteoblastos","Formación de placas epifisarias y cartílago articular"],"correcta":3,"explicacion":"Las placas epifisarias y el cartílago articular derivan del molde cartilaginoso y son exclusivas de la endocondral; trabéculas, calcificación y periostio también existen en la intramembranosa.","por_opcion":["❌ La intramembranosa también forma trabéculas.","❌ El cráneo maduro intramembranoso también tiene periostio.","❌ Ambas calcifican el osteoide.","✅ Exclusivo de la osificación endocondral."]}],"asignatura":"Biología celular y tisular","tema":17,"fecha":"2026-11-29"}</script>
+<div id="app"></div>
+<script>
+(function(){
+const F = JSON.parse(document.getElementById('datos').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => `<span class="md">${esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')}</span>`;
+const L = 'ABCD';
+const secs = F.secciones || [];
+const grande = F.tipo === 'grand-qcm';
+
+/* color de la asignatura */
+const asig = (F.asignatura||'').toLowerCase();
+const tono = /neuro/.test(asig)?285 : /biolog/.test(asig)?168 : /drenaje|linf/.test(asig)?205 : /quir|patolog/.test(asig)?350 : /ortes|prot/.test(asig)?32 : 248;
+document.documentElement.style.setProperty('--h', tono);
+const icono = /neuro/.test(asig)?'🧠':/biolog/.test(asig)?'🔬':/drenaje|linf/.test(asig)?'💧':/quir|patolog/.test(asig)?'🩺':/ortes|prot/.test(asig)?'🦿':'📘';
+const ICS = ['🧩','⚙️','🔎','🧪','📐','🧭','💡','🗂️','🫀','🦴'];
+
+function bloque(b){
+  switch(b.tipo){
+    case 'parrafo': return `<p>${md(b.texto)}</p>`;
+    case 'lista': return `<ul class="lista">${(b.items||[]).map(i=>`<li>${md(i)}</li>`).join('')}</ul>`;
+    case 'tabla': return `<div class="tw"><table>${b.titulo?`<caption>${md(b.titulo)}</caption>`:''}<thead><tr>${(b.columnas||[]).map(c=>`<th>${md(c)}</th>`).join('')}</tr></thead><tbody>${(b.filas||[]).map(f=>`<tr>${f.map(c=>`<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'tarjetas': return `<div class="cartas">${(b.items||[]).map(t=>`<div class="carta">${t.etiqueta?`<span class="et">${md(t.etiqueta)}</span>`:''}<h3>${md(t.titulo)}</h3>${md(t.texto)}</div>`).join('')}</div>`;
+    case 'definicion': return `<div class="nota n-def"><span class="t">${md(b.termino)}</span>${md(b.texto)}</div>`;
+    case 'perla': return `<div class="nota n-cli"><span class="t">Perla clínica</span>${md(b.texto)}</div>`;
+    case 'alerta': return `<div class="nota n-ojo"><span class="t">Ojo en el examen</span>${md(b.texto)}</div>`;
+    case 'dato': return `<div class="nota n-dato"><span class="t">Dato para memorizar</span>${b.valor?`<span class="v">${esc(b.valor)}</span>`:''}${md(b.texto)}</div>`;
+    case 'esquema': return b.mermaid ? `<figure class="esq"><div class="lienzo"><pre class="mermaid">${esc(b.mermaid)}</pre></div>${b.titulo||b.pie?`<figcaption>${b.titulo?`<b>${esc(b.titulo)}</b>${b.pie?' — ':''}`:''}${md(b.pie||'')}</figcaption>`:''}</figure>` : '';
+    case 'figura': return b.src ? `<figure><img src="${esc(b.src)}" alt="${esc(b.pie||'Figura del curso')}" loading="lazy">${b.pie?`<figcaption>${md(b.pie)}</figcaption>`:''}</figure>` : '';
+    default: return b.texto ? `<p>${md(b.texto)}</p>` : '';
+  }
+}
+
+const resumen = F.resumen || [];
+const preg = F.preguntate || [];
+const nav = [
+  resumen.length?'<a href="#resumen">En 30 s</a>':'',
+  ...secs.map(s=>`<a href="#${esc(s.id)}">${esc(s.titulo)}</a>`),
+  F.caso_clinico?'<a href="#caso">Caso clínico</a>':'',
+  preg.length?'<a href="#preguntate">Pregúntate</a>':'',
+  F.glosario?.length?'<a href="#glosario">Glosario</a>':'',
+  `<a class="fuerte" href="#qcm">QCM · ${(F.qcm||[]).length}</a>`].join('');
+
+document.getElementById('app').innerHTML = `
+<header class="portada">${F.tema!=null?`<div class="numero" aria-hidden="true">${esc(F.tema)}</div>`:''}<div class="env">
+  <div class="chips"><a class="chip" href="../index.html" style="text-decoration:none">← Mis fichas</a>${F.asignatura?`<span class="chip">${icono} ${esc(F.asignatura)}</span>`:''}${F.tema!=null?`<span class="chip">Tema ${esc(F.tema)}</span>`:''}${grande?'<span class="chip">🎯 Gran QCM</span>':''}</div>
+  <h1>${esc(F.titulo)}</h1>
+  ${F.subtitulo?`<p class="sub">${md(F.subtitulo)}</p>`:''}
+  <div class="cifras">${grande?`<div class="cifra"><b>${(F.fichas||[]).length}</b><span>temas</span></div>`:`<div class="cifra"><b>${secs.length}</b><span>secciones</span></div><div class="cifra"><b>${preg.length||(F.ideas_clave||[]).length}</b><span>${preg.length?'preguntas clave':'ideas clave'}</span></div>`}<div class="cifra"><b>${(F.qcm||[]).length}</b><span>preguntas QCM</span></div><div class="cifra" id="ultimo" hidden></div></div>
+  <div class="herram">${grande?'':`<button class="bot sec" onclick="window.print()">🖨️ Versión imprimible</button>`}<a class="bot" href="#qcm">✍️ Hacer el QCM</a></div>
+  ${grande?'':`<div class="leyenda"><span><i style="background:var(--def)"></i>Definición</span><span><i style="background:var(--cli)"></i>Clínica</span><span><i style="background:var(--ojo)"></i>Trampa de examen</span><span><i style="background:var(--dato)"></i>Dato a memorizar</span></div>`}
+</div></header>
+<nav class="indice" aria-label="Índice"><div class="env">${nav}</div></nav>
+<main class="env">
+  ${resumen.length?`<section id="resumen" style="padding-top:34px"><div class="flash"><h3>⚡ Todo el tema en 30 segundos</h3><ol>${resumen.map(r=>`<li>${md(r)}</li>`).join('')}</ol></div></section>`:''}
+  ${(F.objetivos||[]).length||(F.ideas_clave||[]).length?`<div class="duo">
+    ${(F.objetivos||[]).length?`<div class="tarjeta"><h3>🎯 Objetivos</h3><ul>${F.objetivos.map(o=>`<li>${md(o)}</li>`).join('')}</ul></div>`:''}
+    ${(F.ideas_clave||[]).length?`<div class="tarjeta"><h3>⭐ Lo que hay que saber</h3><ol class="claves">${F.ideas_clave.map(o=>`<li>${md(o)}</li>`).join('')}</ol></div>`:''}
+  </div>`:''}
+  ${grande&&(F.fichas||[]).length?`<div class="tarjeta" style="margin-top:34px"><h3>📚 Temas incluidos</h3><ul>${F.fichas.map(f=>`<li><a href="../fichas/${esc(f.slug)}.html">${esc(f.titulo)}</a></li>`).join('')}</ul></div>`:''}
+  ${secs.map((s,i)=>`<section id="${esc(s.id)}"><span class="kicker"><i>${ICS[i%ICS.length]}</i>Parte ${i+1}</span><h2>${md(s.titulo)}</h2>${(s.bloques||[]).map(bloque).join('')}</section>`).join('')}
+  ${F.caso_clinico?`<section id="caso"><div class="caso"><span class="kicker"><i>🧑‍⚕️</i>Caso clínico</span><h2>${md(F.caso_clinico.titulo)}</h2><p>${md(F.caso_clinico.presentacion)}</p>${(F.caso_clinico.preguntas||[]).map(q=>`<details><summary>${md(q.pregunta)}</summary><p>${md(q.respuesta)}</p></details>`).join('')}</div></section>`:''}
+  ${preg.length?`<section id="preguntate"><span class="kicker"><i>🧠</i>Recuerdo activo</span><div class="preg-cab"><h2 style="margin:0">Pregúntate</h2><span class="marcador" id="marc">Responde de memoria y destapa la respuesta</span></div>
+    <div class="pregs">${preg.map((p,i)=>`<div class="preg" data-i="${i}"><button class="q" aria-expanded="false"><span class="num">${i+1}</span><span>${md(p.pregunta)}</span><span class="ojo">Ver respuesta</span></button><div class="r">${md(p.respuesta)}<div class="auto"><button data-v="si">✓ Lo sabía</button><button data-v="no">✗ A repasar</button></div></div></div>`).join('')}</div></section>`:''}
+  ${F.glosario?.length?`<section id="glosario"><span class="kicker"><i>📖</i>Vocabulario</span><h2>Glosario</h2><dl class="glosario">${F.glosario.map(g=>`<div><dt>${md(g.termino)}</dt><dd>${md(g.definicion)}</dd></div>`).join('')}</dl></section>`:''}
+  <section id="qcm"><span class="kicker"><i>✍️</i>Autoevaluación</span><h2>QCM</h2><p>${(F.qcm||[]).length} preguntas de nivel examen. Responde sin mirar la ficha.</p><div class="marco" id="marco"></div></section>
+  ${F.fuentes?.length?`<section><h3>Fuentes</h3><ul class="lista fuentes">${F.fuentes.map(f=>`<li>${md(f)}</li>`).join('')}</ul></section>`:''}
+</main>
+<footer class="env">Ficha generada a partir del PDF del curso${F.fecha?` · ${esc(F.fecha)}`:''}. Verifica siempre con el material oficial.</footer>`;
+
+/* barra de lectura */
+const barraL=document.getElementById('lectura');
+addEventListener('scroll',()=>{const h=document.documentElement;barraL.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* pregúntate */
+const estado={};
+function marcador(){const v=Object.values(estado);const m=document.getElementById('marc');if(m&&v.length)m.innerHTML=`<b>${v.filter(x=>x==='si').length}</b> / ${preg.length} sabidas · ${v.filter(x=>x==='no').length} a repasar`}
+document.querySelectorAll('.preg').forEach(el=>{
+  const q=el.querySelector('.q');
+  q.onclick=()=>{const a=el.classList.toggle('abierta');q.setAttribute('aria-expanded',a)};
+  el.querySelectorAll('.auto button').forEach(b=>b.onclick=()=>{estado[el.dataset.i]=b.dataset.v;el.classList.remove('si','no');el.classList.add(b.dataset.v);marcador()});
+});
+
+/* esquemas */
+(async function(){
+  const els=[...document.querySelectorAll('pre.mermaid')];
+  if(!els.length||!window.mermaid) return;
+  const oscuro=matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',fontFamily:'Figtree, system-ui, sans-serif',
+    themeVariables:oscuro?{primaryColor:`hsl(${tono} 30% 24%)`,primaryBorderColor:`hsl(${tono} 70% 65%)`,primaryTextColor:'#ecebf2',lineColor:`hsl(${tono} 50% 70%)`,clusterBkg:'#1c1b24',clusterBorder:'#2c2a37',edgeLabelBackground:'#14131a'}
+      :{primaryColor:`hsl(${tono} 85% 95%)`,primaryBorderColor:`hsl(${tono} 60% 60%)`,primaryTextColor:'#1d1b26',lineColor:`hsl(${tono} 40% 55%)`,clusterBkg:'#fbfaf7',clusterBorder:'#ebe8f0',edgeLabelBackground:'#ffffff'},
+    flowchart:{htmlLabels:true,curve:'basis',padding:14}});
+  for(const el of els){ try{ await mermaid.parse(el.textContent); }catch(e){ el.closest('figure').remove(); } }
+  try{ await mermaid.run({querySelector:'pre.mermaid'}); }catch(e){}
+})();
+
+/* dernière fiche ouverte + carnet d'erreurs + envoi du score vers Notion */
+const slugPag = location.pathname.split('/').pop().replace(/\.html$/, '');
+const carpeta = grande ? 'qcm' : 'fichas';
+try{ localStorage.setItem('ultima', JSON.stringify({href:`${carpeta}/${slugPag}.html`, titulo:F.titulo, t:Date.now()})); }catch(e){}
+function errorGuardar(k, fallo){
+  try{
+    const E = JSON.parse(localStorage.getItem('errores')||'{}'), id = `${slugPag}#${k}`;
+    if(fallo){ const q = Q[k]; E[id] = {id, curso:F.asignatura, tema:(F.tema ?? q.tema ?? null), titulo:F.titulo, href:`${carpeta}/${slugPag}.html`, q:{pregunta:q.pregunta, opciones:q.opciones, correcta:q.correcta, explicacion:q.explicacion, por_opcion:q.por_opcion}, n:(E[id]?.n||0)+1, t:Date.now()}; }
+    else delete E[id];
+    localStorage.setItem('errores', JSON.stringify(E));
+  }catch(e){}
+}
+async function enviarScore(ok, n){
+  const el = document.getElementById('envio'); if(!el) return;
+  if(grande || !window.FICHAS_RELAY){ el.textContent = ''; return; }
+  el.textContent = 'Enregistrement dans Notion…';
+  try{
+    const r = await fetch(window.FICHAS_RELAY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:location.origin+location.pathname, score:ok, total:n})});
+    const j = await r.json();
+    el.textContent = j.ok ? '✓ Score enregistré dans Notion' + (j.proxima ? ` · prochaine révision : ${j.proxima}` : '') : 'Score non enregistré dans Notion (' + (j.error||'erreur') + ')';
+  }catch(e){ el.textContent = 'Score non enregistré dans Notion (hors ligne ?)'; }
+}
+
+/* QCM */
+const Q = F.qcm || [];
+const clave = 'qcm:' + location.pathname;
+let orden = Q.map((_,i)=>i), pos = 0, resp = {};
+function guardar(r){ try{ localStorage.setItem(clave, JSON.stringify({r, t:Date.now()})); }catch(e){} }
+function ultimo(){ try{ const u = JSON.parse(localStorage.getItem(clave)||'null'); if(u){ const el=document.getElementById('ultimo'); el.hidden=false; el.innerHTML = `<b>${u.r}/${Q.length}</b><span>último intento</span>`; } }catch(e){} }
+ultimo();
+const marco = document.getElementById('marco');
+function pintar(){
+  if(pos >= orden.length) return fin();
+  const k = orden[pos], q = Q[k], hecho = resp[k] != null;
+  marco.innerHTML = `
+    <div class="progreso"><span>${pos+1} / ${orden.length}</span><div class="barra"><i style="width:${pos/orden.length*100}%"></i></div><span id="okc">${Object.values(resp).filter(x=>x.ok).length} ✓</span></div>
+    ${q.tema?`<span class="tema-q">${esc(q.tema)}</span>`:''}<p class="pregunta">${md(q.pregunta)}</p>
+    <div class="opciones">${q.opciones.map((o,i)=>`<button class="op" data-i="${i}"><span class="l">${L[i]}</span><span>${md(o)}</span><span class="ex">${md(q.por_opcion?.[i]||'')}</span></button>`).join('')}</div>
+    <div class="explic">${md(q.explicacion)}</div>
+    <div class="acciones"><button class="bot sec" id="atras" ${pos===0?'disabled':''}>Anterior</button><button class="bot" id="sig" ${hecho?'':'disabled'}>${pos===orden.length-1?'Ver resultado':'Siguiente →'}</button></div>`;
+  marco.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>elegir(k,+b.dataset.i)));
+  marco.querySelector('#sig').onclick=()=>{pos++;pintar();marco.scrollIntoView({block:'start'});};
+  marco.querySelector('#atras').onclick=()=>{pos--;pintar();};
+  if(hecho) marcar(k);
+}
+function elegir(k,i){ if(resp[k]!=null) return; resp[k]={i,ok:i===Q[k].correcta}; errorGuardar(k, !resp[k].ok); marcar(k); marco.querySelector('#sig').disabled=false; }
+function marcar(k){
+  const q=Q[k], r=resp[k];
+  marco.querySelectorAll('.op').forEach(b=>{const i=+b.dataset.i;b.disabled=true;b.classList.add('visto');if(i===q.correcta)b.classList.add('bien');else if(i===r.i)b.classList.add('mal');});
+  marco.querySelector('.explic').classList.add('ver');
+  marco.querySelector('.barra i').style.width=((pos+1)/orden.length*100)+'%';
+  marco.querySelector('#okc').textContent=Object.values(resp).filter(x=>x.ok).length+' ✓';
+}
+function fin(){
+  const ok = orden.filter(k=>resp[k]?.ok).length, n = orden.length;
+  const completo = n===Q.length;
+  if(completo) { guardar(ok); ultimo(); }
+  const fallos = orden.filter(k=>!resp[k]?.ok);
+  const msg = ok/n>=.8?'🎉 ¡Dominado!':ok/n>=.6?'💪 Bien, pero repasa las preguntas falladas.':'📖 Vuelve a la ficha antes de repetir.';
+  marco.innerHTML = `<div class="resultado"><div class="gran">${ok}<small> / ${n}</small></div><p>${msg}</p><p id="envio" style="font-size:.9rem;color:var(--suave);margin:0 auto 14px"></p>
+    <div class="acciones" style="justify-content:center"><button class="bot" id="rep">Repetir todo</button>${fallos.length?'<button class="bot sec" id="falla">Repetir solo los fallos</button>':''}</div></div>
+    ${fallos.length?`<div class="repaso"><h3>Repaso de errores</h3>${fallos.map(k=>{const q=Q[k];return `<details><summary>${md(q.pregunta)}</summary><p><b>${L[q.correcta]}. ${md(q.opciones[q.correcta])}</b></p><p>${md(q.explicacion)}</p></details>`}).join('')}</div>`:''}`;
+  if(completo) enviarScore(ok, n);
+  marco.querySelector('#rep').onclick=()=>{orden=Q.map((_,i)=>i);resp={};pos=0;pintar();};
+  const f=marco.querySelector('#falla'); if(f) f.onclick=()=>{orden=fallos;fallos.forEach(k=>delete resp[k]);pos=0;pintar();};
+}
+pintar();
+})();
+</script>
+</body>
+</html>
