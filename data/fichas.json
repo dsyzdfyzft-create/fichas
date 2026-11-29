@@ -140,6 +140,26 @@
     "secciones": 6
   },
   {
+    "slug": "biologia-celular-y-tisular-t15-tejido-cartilaginoso",
+    "titulo": "Tejido cartilaginoso",
+    "subtitulo": "Tejido conectivo semirrígido, avascular y sin inervación: matriz rica en agrecán y colágeno, tres tipos (hialino, elástico y fibrocartílago), dos formas de crecimiento y una reparación lenta e incompleta.",
+    "curso": "Biología celular y tisular",
+    "tema": 15,
+    "fecha": "2026-11-29",
+    "preguntas": 15,
+    "secciones": 6
+  },
+  {
+    "slug": "biologia-celular-y-tisular-t16-tejido-oseo",
+    "titulo": "Tejido óseo",
+    "subtitulo": "Tejido conectivo con matriz mineralizada, vascularizado, inervado y en constante renovación: sus cuatro células, la composición y mineralización de la matriz, periostio y endostio, médula ósea y los tipos de hueso según estructura y densidad.",
+    "curso": "Biología celular y tisular",
+    "tema": 16,
+    "fecha": "2026-11-29",
+    "preguntas": 15,
+    "secciones": 5
+  },
+  {
     "slug": "drenaje-linfatico-t1-tema-1-introduccion-al-drenaje-linfatico-manual",
     "titulo": "Tema 1: Introducción al drenaje linfático manual",
     "subtitulo": "Historia, escuelas, principios técnicos, efectos, indicaciones y contraindicaciones del DLM, y el mapa de líneas divisorias, cuadrantes y anastomosis linfáticas.",
@@ -618,5 +638,15 @@
     "fecha": "2026-11-29",
     "preguntas": 15,
     "secciones": 7
+  },
+  {
+    "slug": "patologia-quirurgica-i-t15-cirugias-de-la-atm",
+    "titulo": "Cirugías de la ATM",
+    "subtitulo": "Patología de la ATM (dolor miofascial y SDTM), escalón terapéutico desde el tratamiento conservador hasta la artrocentesis, la artroscopia, la cirugía abierta y la ortognática, sus complicaciones y la fisioterapia antes y después de la cirugía.",
+    "curso": "Patología quirúrgica I",
+    "tema": 15,
+    "fecha": "2026-11-29",
+    "preguntas": 15,
+    "secciones": 6
   }
 ]

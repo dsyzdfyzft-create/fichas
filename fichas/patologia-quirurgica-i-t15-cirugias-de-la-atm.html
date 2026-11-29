@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cirugías de la ATM · Ficha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..900,100&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --h:262; /* tono de la asignatura, se ajusta por JS */
+  --papel:#fbfaf7; --hoja:#ffffff; --tinta:#1d1b26; --suave:#63606f; --linea:#ebe8f0;
+  --acento:hsl(var(--h) 62% 52%); --acento-2:hsl(calc(var(--h) + 40) 75% 60%);
+  --acento-suave:hsl(var(--h) 80% 96%); --acento-tinta:hsl(var(--h) 55% 34%);
+  --def:#2f6fed; --def-s:#eaf1ff; --cli:#1f9d61; --cli-s:#e5f6ec; --ojo:#e0453a; --ojo-s:#fdecea; --dato:#c7850f; --dato-s:#fdf3df;
+  --sombra:0 1px 2px rgba(29,27,38,.04),0 8px 24px -12px rgba(29,27,38,.12);
+  --display:"Fraunces",Georgia,serif; --texto:"Figtree",-apple-system,system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --papel:#14131a; --hoja:#1c1b24; --tinta:#ecebf2; --suave:#a3a0b2; --linea:#2c2a37;
+  --acento:hsl(var(--h) 75% 70%); --acento-2:hsl(calc(var(--h) + 40) 75% 66%); --acento-suave:hsl(var(--h) 30% 20%); --acento-tinta:hsl(var(--h) 80% 82%);
+  --def:#7aa6ff; --def-s:#1b2640; --cli:#5fd396; --cli-s:#16301f; --ojo:#ff8a80; --ojo-s:#3a1d1b; --dato:#f2bd55; --dato-s:#372a12;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}}
+:root[data-theme="dark"]{--papel:#14131a; --hoja:#1c1b24; --tinta:#ecebf2; --suave:#a3a0b2; --linea:#2c2a37;
+  --acento:hsl(var(--h) 75% 70%); --acento-2:hsl(calc(var(--h) + 40) 75% 66%); --acento-suave:hsl(var(--h) 30% 20%); --acento-tinta:hsl(var(--h) 80% 82%);
+  --def:#7aa6ff; --def-s:#1b2640; --cli:#5fd396; --cli-s:#16301f; --ojo:#ff8a80; --ojo-s:#3a1d1b; --dato:#f2bd55; --dato-s:#372a12;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17.5px/1.65 var(--texto);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;font-variation-settings:"SOFT" 100}
+a{color:var(--acento-tinta)}
+b,strong{font-weight:700}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.env{max-width:860px;margin:0 auto;padding:0 22px}
+#lectura{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acento),var(--acento-2));z-index:30}
+/* portada */
+.portada{position:relative;overflow:hidden;padding:72px 0 46px;background:radial-gradient(ellipse 60% 80% at 85% 0%,hsl(var(--h) 90% 88% / .9),transparent 70%),radial-gradient(ellipse 50% 70% at 0% 100%,hsl(calc(var(--h) + 40) 90% 88% / .7),transparent 70%),var(--papel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .portada{background:radial-gradient(ellipse 60% 80% at 85% 0%,hsl(var(--h) 60% 30% / .55),transparent 70%),radial-gradient(ellipse 50% 70% at 0% 100%,hsl(calc(var(--h) + 40) 60% 28% / .45),transparent 70%),var(--papel)}}
+.portada .numero{position:absolute;right:-10px;top:10px;font:900 clamp(9rem,28vw,17rem)/1 var(--display);color:hsl(var(--h) 70% 60% / .13);pointer-events:none;letter-spacing:-.05em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 .78rem/1 var(--texto);padding:8px 12px;border-radius:999px;background:var(--hoja);box-shadow:var(--sombra);color:var(--acento-tinta)}
+.portada h1{font-size:clamp(2.2rem,5.4vw,3.7rem);font-weight:800;letter-spacing:-.03em;max-width:20ch;position:relative}
+.portada .sub{font-size:1.2rem;color:var(--suave);margin:16px 0 0;max-width:58ch;position:relative}
+.cifras{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;position:relative}
+.cifra{background:var(--hoja);border-radius:14px;padding:10px 16px;box-shadow:var(--sombra);min-width:96px}
+.cifra b{display:block;font:800 1.6rem/1.1 var(--display)}
+.cifra span{font-size:.8rem;color:var(--suave)}
+.herram{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;position:relative}
+.bot{font:700 .9rem var(--texto);padding:10px 16px;border-radius:12px;border:0;cursor:pointer;background:var(--tinta);color:var(--papel);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.bot.sec{background:var(--hoja);color:var(--tinta);box-shadow:var(--sombra)}
+.bot[disabled]{opacity:.35;cursor:default}
+/* navegación */
+nav.indice{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papel) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:color-mix(in srgb,var(--papel) 85%,transparent);backdrop-filter:blur(14px)}
+nav.indice .env{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+nav.indice .env::-webkit-scrollbar{display:none}
+nav.indice a{white-space:nowrap;text-decoration:none;color:var(--suave);font:600 .86rem var(--texto);padding:7px 12px;border-radius:10px}
+nav.indice a:hover{background:var(--hoja);color:var(--tinta)}
+nav.indice a.fuerte{background:var(--acento);color:#fff}
+main section{padding:52px 0 6px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 .78rem var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--acento-tinta);margin-bottom:10px}
+.kicker i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--acento-suave);font-size:.95rem;letter-spacing:0}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+p{margin:0 0 16px;max-width:70ch}
+mark,.md b{background:linear-gradient(transparent 58%,hsl(var(--h) 90% 80% / .55) 58%);color:inherit;padding:0 1px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .md b{background:linear-gradient(transparent 58%,hsl(var(--h) 60% 45% / .45) 58%)}}
+/* código de colores */
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.82rem;color:var(--suave);margin:18px 0 0}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:3px;display:block}
+/* resumen 30 s */
+.flash{margin-top:34px;border-radius:22px;padding:24px 26px;background:linear-gradient(135deg,var(--acento),var(--acento-2));color:#fff;box-shadow:var(--sombra)}
+.flash h3{font-size:1.35rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.flash ol{margin:0;padding-left:1.3em}
+.flash li{margin:6px 0;font-weight:500}
+.flash .md b{text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:16px;margin-top:18px;align-items:start}
+.tarjeta{background:var(--hoja);border-radius:18px;padding:20px 22px;box-shadow:var(--sombra)}
+.tarjeta h3{font-size:1.15rem;margin-bottom:10px}
+.tarjeta ul{margin:0;padding-left:1.15em}
+.tarjeta li{margin:5px 0}
+.claves{list-style:none;padding:0!important;counter-reset:k}
+.claves li{counter-increment:k;padding-left:36px;position:relative;margin:9px 0}
+.claves li::before{content:counter(k);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:8px;background:var(--acento-suave);color:var(--acento-tinta);font:800 .8rem/25px var(--texto);text-align:center}
+/* bloques */
+ul.lista{padding-left:1.2em;margin:0 0 18px}
+ul.lista li{margin:6px 0}
+ul.lista li::marker{color:var(--acento)}
+.tw{overflow-x:auto;margin:6px 0 24px;border-radius:16px;background:var(--hoja);box-shadow:var(--sombra)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font:800 1rem var(--display);padding:16px 18px 6px}
+th,td{padding:11px 16px;text-align:left;vertical-align:top}
+thead th{background:var(--acento-suave);color:var(--acento-tinta);font:700 .8rem var(--texto);letter-spacing:.03em;text-transform:uppercase}
+tbody tr+tr td{border-top:1px solid var(--linea)}
+tbody td:first-child{font-weight:600}
+.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:6px 0 24px}
+.carta{background:var(--hoja);border-radius:16px;padding:16px 18px;box-shadow:var(--sombra);font-size:.95rem;line-height:1.5;border-top:4px solid var(--acento)}
+.carta:nth-child(3n+2){border-top-color:var(--acento-2)}
+.carta:nth-child(3n+3){border-top-color:hsl(calc(var(--h) - 40) 70% 60%)}
+.carta .et{font:700 .7rem var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);display:block;margin-bottom:4px}
+.carta h3{font-size:1.05rem;margin-bottom:6px}
+.nota{border-radius:16px;padding:14px 18px 14px 54px;margin:0 0 20px;position:relative;font-size:.97rem}
+.nota::before{position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:.95rem}
+.nota .t{font:800 .74rem var(--texto);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.nota .md b,.flash .md b{background:none}
+.n-def{background:var(--def-s)}.n-def::before{content:"📘";background:#fff8}.n-def .t{color:var(--def)}
+.n-cli{background:var(--cli-s)}.n-cli::before{content:"🩺";background:#fff8}.n-cli .t{color:var(--cli)}
+.n-ojo{background:var(--ojo-s)}.n-ojo::before{content:"⚠️";background:#fff8}.n-ojo .t{color:var(--ojo)}
+.n-dato{background:var(--dato-s)}.n-dato::before{content:"🔢";background:#fff8}.n-dato .t{color:var(--dato)}
+.n-dato .v{font:800 1.5rem/1.1 var(--display);color:var(--dato);display:block;margin:2px 0 4px}
+figure{margin:8px 0 26px;background:var(--hoja);border-radius:18px;overflow:hidden;box-shadow:var(--sombra)}
+figure img{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;background:#fff}
+figure.esq .lienzo{padding:22px 16px 10px;overflow-x:auto}
+figure.esq .lienzo svg{max-width:100%;height:auto;display:block;margin:0 auto}
+figure.esq pre.mermaid{margin:0;font-size:.8rem;color:var(--suave);white-space:pre-wrap}
+figcaption{padding:12px 18px 14px;font-size:.92rem;color:var(--suave);border-top:1px solid var(--linea)}
+figcaption b{color:var(--tinta)}
+/* pregúntate */
+.preg-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.marcador{font:700 .85rem var(--texto);color:var(--suave)}
+.marcador b{color:var(--cli)}
+.pregs{display:grid;gap:12px}
+.preg{background:var(--hoja);border-radius:16px;box-shadow:var(--sombra);overflow:hidden}
+.preg button.q{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;padding:16px 18px;cursor:pointer;font-weight:600;align-items:flex-start}
+.preg button.q:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+.preg .num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--acento-suave);color:var(--acento-tinta);font:800 .8rem/26px var(--texto);text-align:center}
+.preg .ojo{margin-left:auto;font-size:.8rem;color:var(--suave);white-space:nowrap;font-weight:500}
+.preg .r{display:none;padding:0 18px 16px 56px}
+.preg.abierta .r{display:block}
+.preg.abierta .ojo{display:none}
+.preg .auto{display:flex;gap:8px;margin-top:10px}
+.preg .auto button{border:0;border-radius:10px;padding:6px 12px;font:700 .8rem var(--texto);cursor:pointer;background:var(--papel);color:var(--tinta)}
+.preg.si{box-shadow:inset 4px 0 0 var(--cli),var(--sombra)}
+.preg.no{box-shadow:inset 4px 0 0 var(--ojo),var(--sombra)}
+/* caso clínico */
+.caso{border-radius:24px;padding:30px 30px 18px;background:linear-gradient(160deg,hsl(var(--h) 40% 22%),hsl(calc(var(--h) + 30) 45% 18%));color:#f4f2fa;box-shadow:var(--sombra)}
+.caso h2{color:#fff}
+.caso .kicker{color:hsl(var(--h) 90% 85%)}
+.caso .kicker i{background:rgba(255,255,255,.12)}
+.caso details{border-top:1px solid rgba(255,255,255,.14);padding:12px 0}
+.caso summary{cursor:pointer;font-weight:700}
+.caso details p{margin:10px 0 0;color:#e2deee}
+dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0}
+dl.glosario div{background:var(--hoja);border-radius:14px;padding:12px 16px;box-shadow:var(--sombra)}
+dl.glosario dt{font:800 1rem var(--display);color:var(--def)}
+dl.glosario dd{margin:4px 0 0;font-size:.93rem}
+.fuentes{font-size:.88rem;color:var(--suave)}
+/* QCM */
+#qcm .marco{background:var(--hoja);border-radius:24px;padding:28px;box-shadow:var(--sombra)}
+.progreso{display:flex;align-items:center;gap:14px;margin-bottom:20px;font:700 .85rem var(--texto);color:var(--suave)}
+.barra{flex:1;height:10px;border-radius:5px;background:var(--linea);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acento),var(--acento-2));transition:width .35s}
+.tema-q{display:inline-block;margin-bottom:12px;font:700 .75rem var(--texto);padding:5px 10px;border-radius:999px;background:var(--dato-s);color:var(--dato)}
+.pregunta{font:700 1.3rem/1.35 var(--display);margin:0 0 20px}
+.opciones{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;text-align:left;width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--linea);background:var(--papel);color:var(--tinta);font:inherit;font-size:1rem;line-height:1.45;cursor:pointer;transition:border-color .15s,transform .15s}
+.op:hover:not([disabled]){border-color:var(--acento);transform:translateY(-1px)}
+.op .l{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 .9rem var(--texto);background:var(--hoja);box-shadow:var(--sombra)}
+.op[disabled]{cursor:default}
+.op.bien{border-color:var(--cli);background:var(--cli-s)}
+.op.bien .l{background:var(--cli);color:#fff}
+.op.mal{border-color:var(--ojo);background:var(--ojo-s)}
+.op.mal .l{background:var(--ojo);color:#fff}
+.op .ex{grid-column:2;font-size:.92rem;color:var(--suave);margin-top:6px;display:none}
+.op.visto .ex{display:block}
+.explic{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--acento-suave);font-size:.98rem;display:none}
+.explic.ver{display:block}
+.acciones{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
+.resultado{text-align:center;padding:10px 0}
+.resultado .gran{font:900 4.6rem/1 var(--display);background:linear-gradient(135deg,var(--acento),var(--acento-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.resultado .gran small{font-size:1.6rem}
+.repaso{text-align:left;margin-top:24px}
+.repaso details{border-top:1px solid var(--linea);padding:12px 0}
+.repaso summary{cursor:pointer;font-weight:700}
+footer{padding:60px 0 80px;color:var(--suave);font-size:.85rem}
+@media (max-width:720px){body{font-size:16.5px}.duo{grid-template-columns:1fr}.caso{padding:24px 20px 12px}#qcm .marco{padding:20px 16px}.portada{padding-top:52px}.preg .r{padding-left:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra i,.op{transition:none}}
+/* versión imprimible */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.45;color:#000}
+  nav.indice,#qcm,.herram,#lectura,.preg .ojo,.preg .auto,.preg-cab .bot,.portada .numero,.cifras{display:none!important}
+  .portada{padding:0 0 10px;background:none}.portada h1{font-size:22pt;max-width:none}
+  main section{padding:14px 0 0;break-inside:auto}
+  h2{font-size:15pt;margin-bottom:8px;break-after:avoid}
+  .tarjeta,.carta,.tw,figure,.preg,.nota,dl.glosario div{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .flash{background:none;color:#000;border:2px solid #000;box-shadow:none}
+  .preg .r{display:block!important;padding-left:56px}
+  .caso{background:none;color:#000;border:1px solid #999}.caso h2{color:#000}.caso details>*{display:block}.caso details p{color:#000}
+  details>summary{list-style:none}details{display:block}details>p{display:block!important}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="lectura"></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../config.js"></script>
+<script id="datos" type="application/json">{"titulo":"Cirugías de la ATM","subtitulo":"Patología de la ATM (dolor miofascial y SDTM), escalón terapéutico desde el tratamiento conservador hasta la artrocentesis, la artroscopia, la cirugía abierta y la ortognática, sus complicaciones y la fisioterapia antes y después de la cirugía.","resumen":["La patología de la ATM se divide en **dolor miofascial** (≈ **50 %** de los pacientes, tratamiento con férulas, fármacos, fisioterapia y/o psicoterapia) y **síndrome de disfunción temporomandibular (SDTM)**, un desarreglo interno del complejo disco-fosa con desplazamiento discal **con reducción (DDcR)** o **sin reducción (DDsR)**, este último con posible **bloqueo** en apertura.","Ante un SDTM se hace primero imagen y un **tratamiento conservador mínimo de 6 meses**; solo si fracasa se pasa a infiltraciones (puntos gatillo, **toxina botulínica**, anestésicos, corticoides, ácido hialurónico) y después a **artrocentesis o artroscopia**.","La **artrocentesis** lava la articulación con **ringer lactato** mediante **dos agujas** (entrada preauricular y salida más anterior) bajo anestesia local y sedación; la **artroscopia** añade visualización directa (vía **posterolateral** para la cámara) con mejoría global del SDTM del **85–93,3 %**.","La **cirugía abierta**, casi siempre por **abordaje preauricular** (incisión de **3–4 cm**, riesgo para el **nervio facial VII**), se reserva para fracturas subcondíleas (> **45°**), anquilosis, tumores, fracasos de prótesis, condilólisis o luxación crónica recidivante, con procedimientos como discopexia, discectomía, condilectomía, eminectomía y prótesis **atornilladas, nunca cementadas**.","Las complicaciones (McCain) se dividen en **intraoperatorias, agudas (7–14 días) y tardías (> 14 días)**, siendo globalmente más frecuentes las **neurológicas**; la evidencia indica que la cirugía **no supera a la fisioterapia** en dolor ni función, y que el **ejercicio** (apoyo lingual, isométricos a partir de **2 semanas**) es clave tras la cirugía."],"objetivos":["Diferenciar dolor miofascial y SDTM, y desplazamiento discal con y sin reducción, y estadiar con la clasificación de Wilkes-Bronstein.","Ordenar el escalón terapéutico de la ATM y conocer técnica, ventajas, indicaciones y contraindicaciones de la artrocentesis y la artroscopia.","Enumerar indicaciones y procedimientos de la cirugía abierta y las características de las prótesis de ATM.","Relacionar la cirugía ortognática con la clasificación de Angle y planificar su fisioterapia postoperatoria.","Clasificar las complicaciones según McCain y aplicar la evidencia sobre fisioterapia, ejercicios y otras intervenciones."],"ideas_clave":["Dolor miofascial ≈ **50 %** de los pacientes con clínica de ATM; SDTM = desarreglo intraarticular disco-fosa (**DDcR** / **DDsR**).","**Tratamiento conservador ≥ 6 meses** antes de cualquier técnica invasiva; antes de actuar, **imagen** (radiografía, ortopantomografía o TC).","Artrocentesis: **lavado con ringer lactato**, **2 agujas**, anestesia local + sedación. Artroscopia: **3 vías** (posterolateral cámara, intermedia salida, anterior triangulación).","Artroscopia: contraindicaciones **absolutas** = **infección de la piel** y **diseminación tumoral intraarticular**; la **anquilosis** es relativa.","Cirugía abierta: abordaje **preauricular**, **3–4 cm**, cuidado con el **nervio facial (VII)** y los **vasos temporales superficiales**.","Prótesis de ATM: **componente condilar + fosa-eminencia**, fijadas con **tornillos**, **ninguna cementada** (Cr-Co, Cr-Mb, titanio, PMM en la fosa).","Angle: **clase I = normal**; **clase II = retrognatia**, asociada a más disfunción de ATM por mayor traslación condilar.","La cirugía **no ha demostrado ser mejor que la fisioterapia**; el ejercicio general supera a la artrocentesis en el TTM artrógeno."],"secciones":[{"id":"patologia","titulo":"1. Patología de la ATM y escalón terapéutico","bloques":[{"tipo":"parrafo","texto":"La patología de la ATM se divide en dos grandes grupos. El **dolor miofascial** afecta a cerca del **50 %** de los pacientes con clínica en la ATM y se trata con **férulas o splints oclusales, fármacos, fisioterapia y/o psicoterapia** (Monje-Gil, 1998). El **síndrome de desarreglos internos o síndrome de disfunción temporomandibular (SDTM)** implica un fallo en el funcionamiento **intraarticular del complejo disco-fosa**: el disco se desplaza anteriormente y puede **reposicionarse al cerrar la boca (DDcR)** o **no reposicionarse (DDsR)**, en cuyo caso puede producir un **bloqueo durante la apertura oral**."},{"tipo":"tarjetas","items":[{"etiqueta":"Muscular","titulo":"Dolor miofascial","texto":"≈ **50 %** de los casos. Tratamiento: férulas oclusales, fármacos, fisioterapia y/o psicoterapia."},{"etiqueta":"Con reducción","titulo":"DDcR","texto":"Disco desplazado anteriormente que **se recoloca** en el movimiento: típico **clic recíproco**."},{"etiqueta":"Sin reducción","titulo":"DDsR","texto":"El disco **no se recoloca**: puede producir **bloqueo en la apertura oral**."}]},{"tipo":"dato","valor":"≥ 6 meses","texto":"Duración mínima del **tratamiento conservador** del SDTM (tratamiento médico, férula de estabilización, fisioterapia o ajuste oclusal) antes de plantear técnicas invasivas."},{"tipo":"esquema","titulo":"Escalón terapéutico del SDTM","mermaid":"flowchart TD\n  A[\"Clínica de ATM\"] --> B[\"Imagen: radiografía, ortopantomografía o TC\"]\n  B --> C[\"Tratamiento conservador al menos 6 meses\"]\n  C -->|\"Responde\"| D[\"Seguimiento y ejercicio\"]\n  C -->|\"No responde\"| E[\"Infiltraciones\"]\n  E --> E1[\"Puntos gatillo, toxina botulínica\"]\n  E --> E2[\"Intraarticular: anestésico, corticoide, ácido hialurónico\"]\n  E --> F[\"Artrocentesis o artroscopia\"]\n  F -->|\"Fracaso o indicación ósea\"| G[\"Cirugía abierta\"]","pie":"La invasividad aumenta solo cuando falla el escalón anterior; el conservador mínimo es de 6 meses."},{"tipo":"tabla","titulo":"Clasificación de Wilkes-Bronstein del desarreglo interno","columnas":["Estadio","Evolución","Clínica","RM","Artroscopia"],"filas":[["I","Inicial","**Clic recíproco indoloro**","Desplazamiento discal con reducción","Roofing 80 % boca cerrada / 100 % abierta; elongación incipiente zona bilaminar; sinovial normal"],["II","Inicial-intermedio","Chasquido más intenso y tardío; **bloqueos y algias ocasionales**","Desplazamiento con reducción, engrosamiento de la banda posterior","Roofing 50 % cerrada / 100 % abierta; elongación bilaminar; sinovitis adhesiva"],["III","Intermedio","**Más episodios de bloqueo**, dolor más intenso y frecuente","Deformidad articular evidente","Roofing 5 % cerrada / 15 % abierta; condromalacia I–III; adherencias visibles; sinovitis prominente"],["IV","Intermedio-avanzado","Dolor crónico, cefaleas, limitación del movimiento en fases irregulares","**Cambios óseos leves-moderados** (también por TC)","Hialinización o metaplasia de la banda posterior; condromalacia III–IV"],["V","Avanzado","Empeoramiento progresivo, **crepitantes articulares**","Gran deformidad del disco; esclerosis subcondral, geodas, osteofitos","**Fibrilación o perforación meniscal**; condromalacia IV; adherencias fibrosas generalizadas y pseudowalls; sinovitis avanzada"]]},{"tipo":"definicion","termino":"Roofing","texto":"Porcentaje del **cóndilo mandibular recubierto por el disco articular**, medido en artroscopia con la boca cerrada y abierta; disminuye a medida que avanza el estadio de Wilkes."},{"tipo":"figura","pagina":6,"pie":"Tabla original de Wilkes-Bronstein: sigue cada estadio en horizontal (clínica → RM → artroscopia) y fíjate en cómo cae el roofing y aparecen cambios óseos en IV–V.","src":"img/patologia-quirurgica-i-t15-cirugias-de-la-atm-p6.jpg"},{"tipo":"alerta","texto":"El **clic recíproco indoloro** define el estadio **I**; los **cambios óseos** aparecen en el **IV** y la **perforación meniscal y los crepitantes** en el **V**. No confundas el estadio III (deformidad articular en RM, sin cambios óseos) con el IV."}]},{"id":"minimamente-invasiva","titulo":"2. Artrocentesis y artroscopia","bloques":[{"tipo":"definicion","termino":"Artrocentesis","texto":"Técnica quirúrgica **poco invasiva** que elimina los componentes inflamatorios intraarticulares mediante **lavado con ringer lactato**, con alivio del dolor. Se realiza bajo **anestesia local y sedación** con **dos agujas**: una de entrada para el lavado (**preauricular**) y otra de débito, **más anterior**."},{"tipo":"definicion","termino":"Artroscopia de ATM","texto":"Permite un **diagnóstico más preciso por visualización directa** y maniobras terapéuticas (lisis, lavado, cauterización de capsulitis, reposicionamiento discal o infiltraciones). Desarrollada a finales del s. XX, con buenos resultados en apertura bucal, dolor y **mejoría global del SDTM del 85 al 93,3 %** (Ohnishi, 1975; Dimitroulis et al., 1995; Sanders, 1986)."},{"tipo":"tabla","titulo":"Vías de la artroscopia de ATM","columnas":["Vía","Función"],"filas":[["**Posterolateral**","Introducción de la **cámara**"],["**Intermedia**","Vía de **salida del suero**"],["**Anterior**","Tercera vía para **triangulación** con instrumentos (fórceps, tijeras, bisturíes, palpadores, coagulación monopolar, láser)"]]},{"tipo":"tarjetas","items":[{"etiqueta":"Modalidad 1","titulo":"Lisis-lavado","texto":"Visualización y remoción de componentes inflamatorios con **irrigación de ringer lactato** + infiltración (ácido hialurónico, opioides, corticoides…)."},{"etiqueta":"Modalidad 2","titulo":"Cirugía artroscópica","texto":"Trata **sinovitis (coagulación eléctrica)**, adherencias, condromalacias y malposición meniscal; requiere material específico y **larga curva de aprendizaje**."}]},{"tipo":"dato","valor":"85–93,3 %","texto":"Mejoría global del SDTM tras artroscopia en las series citadas. Ventaja: visión directa sin cirugía abierta. Desventaja: **material costoso y entrenamiento exhaustivo** del cirujano."},{"tipo":"tabla","titulo":"Indicaciones y contraindicaciones de la artroscopia","columnas":["Indicaciones","Contraindicaciones"],"filas":[["Desarreglos internos (SDTM)","**Absolutas**: infección de la piel"],["Hipomovilidad con bloqueo por adhesiones intraarticulares","**Absolutas**: diseminación tumoral intraarticular"],["Sinovitis; enfermedad articular degenerativa (osteoartrosis)","**Relativas**: enfermedad psiquiátrica que explique la patología de la ATM"],["Condromalacia, condromatosis sinovial y cuerpos libres","**Relativas**: anquilosis de la ATM"],["Hipermovilidad meniscal con subluxación y dislocación dolorosa","**Relativas**: embarazo, VIH, radioterapia, quimioterapia (individualizar)"],["Granuloma por cuerpo extraño tras implante aloplástico; artropatías inflamatorias (AR, esclerodermia) o metabólicas (hiperuricemia, condrocalcinosis)","—"]]},{"tipo":"alerta","texto":"La **anquilosis** es **contraindicación relativa** de la artroscopia pero **indicación** de cirugía abierta. Y las únicas contraindicaciones **absolutas** son la **infección cutánea** y la **diseminación tumoral intraarticular**."}]},{"id":"cirugia-abierta","titulo":"3. Cirugía abierta de la ATM","bloques":[{"tipo":"parrafo","texto":"La cirugía abierta conlleva un **acceso transcutáneo** a la articulación. Hay abordajes endaural, retroauricular o de ritidectomía, pero el **más frecuente es el preauricular** (con o sin extensión temporal): incisión de **3–4 cm** con mínimas secuelas estéticas y acceso fácil y directo. Exige **especial atención al nervio facial (VII)**, cuyo riesgo de lesión es elevado, y a los **vasos temporales superficiales**."},{"tipo":"tabla","titulo":"Indicaciones de la cirugía abierta","columnas":["Grupo","Indicación concreta"],"filas":[["Fracturas subcondíleas","Desplazadas con angulación **> 45°** respecto a la rama ascendente o sin contacto entre fragmentos; consolidadas en mala posición; con **pseudoartrosis**"],["Degenerativa / artropatías","Osteoartrosis o artropatías inflamatorias (AR, artritis crónica juvenil, esclerodermia) o metabólicas (hiperuricemia, condrocalcinosis) dolorosas que no responden a conservador **ni** a artrocentesis-artroscopia y requieren resección ósea"],["Anquilosis","Fibrosa u ósea (autoinjertos costocondrales o prótesis)"],["Fracasos y recambios","Reconstrucciones previas fracasadas; recambios de prótesis"],["Tumores y condromatosis","Tumores benignos o malignos (resección + reconstrucción); condromatosis sinovial que obligue a resecar"],["Infección","Infecciones intraarticulares activas con cambios óseos (drenajes y lavados, en segunda fase)"],["Cóndilo","Hiperplasia condilar activa (condilectomía o afeitado); **condilólisis** (esperar **≥ 6 meses** de estabilidad y reconstruir)"],["Otras","Reconstrucciones postraumáticas y postoncológicas; **luxación crónica recidivante (LCR)**"]]},{"tipo":"definicion","termino":"Condilólisis","texto":"Pérdida parcial o total del **cóndilo mandibular** por infección, traumatismo, enfermedad sistémica o mecanismo desconocido. Debe diferenciarse de la **reabsorción condilar idiopática (RCI)** secundaria a cirugía ortognática. Se espera a que el proceso esté **estable al menos 6 meses** y se reconstruye con injertos costocondrales o prótesis."},{"tipo":"tabla","titulo":"Procedimientos abiertos más habituales","columnas":["Procedimiento","Indicación / detalle"],"filas":[["**Discopexia**","Con **minianclas de titanio** en luxaciones discales **no reductibles**"],["**Discectomía**","Disco desestructurado o perforado; con o sin sustitución (tendencia actual: **no sustituir**)"],["**Condilectomía**","Hiperplasia condilar o tumores"],["**Reconstrucción articular**","Prótesis o autoinjertos: costocondral, esternoclavicular, peroné osteocutáneo microquirúrgico, injerto libre de cresta ilíaca"],["**Eminectomía**","Luxaciones mandibulares, sobre todo en el **paciente añoso**"]]},{"tipo":"dato","valor":"Tornillos, nunca cemento","texto":"Las prótesis de ATM tienen **componente condilar (1) y fosa-eminencia (2)**, independientes o asociados, **todas fijadas mecánicamente con tornillos, ninguna cementada**; metálicas (Cr-Co, Cr-Mb, titanio), a veces con **PMM** en la fosa. Christensen: modelos con plantillas sin resecar la eminencia; a medida por TC y modelo estereolitográfico; Quinn: grandes resecciones de rama y eminencia."},{"tipo":"figura","pagina":18,"pie":"Ortopantomografía tras **reconstrucción total de ambas ATM** por anquilosis postraumática con cirugía ortognática simultánea: localiza las prótesis condilares atornilladas a la rama y las placas de osteosíntesis maxilares y mentonianas.","src":"img/patologia-quirurgica-i-t15-cirugias-de-la-atm-p18.jpg"},{"tipo":"alerta","texto":"Discopexia ≠ discectomía: la **discopexia fija** el disco (minianclas) en luxaciones **no reductibles**; la **discectomía lo extirpa** cuando está desestructurado o perforado. La **eminectomía** se indica en **luxaciones mandibulares**, no en desplazamientos discales."}]},{"id":"ortognatica","titulo":"4. Cirugía ortognática y fisioterapia postoperatoria","bloques":[{"tipo":"definicion","termino":"Deformidad dentofacial","texto":"Disarmonía entre los huesos que albergan los dientes (**maxilar superior y mandíbula**) que provoca una **maloclusión** (los dientes no intercuspidan) y, en general, una alteración estética asociada. Se clasifica según la relación dentaria intermaxilar (clasificación de **Angle**)."},{"tipo":"tabla","titulo":"Clasificación de Angle","columnas":["Clase","Significado según el temario"],"filas":[["**I**","Oclusión **normal**, no patológica"],["**II**","Mandíbula en **retroposición (retrognatia)**, por detrás del maxilar; falta de proyección del tercio inferior; **mayor traslación condilar** → más disfunción de ATM"],["**III**","Representada en la figura del temario (prognatismo mandibular) (complemento)"]]},{"tipo":"figura","pagina":22,"pie":"Clasificación de Angle: compara los perfiles faciales (línea roja) y la relación molar e incisiva de las clases I, II y III; en la II el mentón queda retrasado.","src":"img/patologia-quirurgica-i-t15-cirugias-de-la-atm-p22.jpg"},{"tipo":"parrafo","texto":"Cuando la ortognática exige **osteotomías mandibulares**, la apertura oral se ve afectada por **dolor, edema facial y alteraciones sensitivas**. La fisioterapia interviene desde varios frentes, del drenaje inicial al ejercicio autoadministrado en casa."},{"tipo":"esquema","titulo":"Fisioterapia tras cirugía ortognática","mermaid":"flowchart LR\n  A[\"Osteotomías: dolor, edema, parestesias\"] --> B[\"Drenaje linfático manual\"]\n  A --> C[\"Tratamiento cervicocraneal\"]\n  A --> D[\"Músculos masticadores y cuello anterior\"]\n  B --> E[\"Movilización y cinesiterapia ATM\"]\n  C --> E\n  D --> E\n  E --> F[\"Ejercicio autoadministrado: fuerza, propiocepción, mímica ante espejo\"]","pie":"Primero controlar edema y tensiones; después recuperar recorrido y, por último, autonomía con ejercicio en domicilio."},{"tipo":"tarjetas","items":[{"etiqueta":"Edema","titulo":"Drenaje linfático manual","texto":"Reduce **edema y hematoma** de cara, cuello y parte alta del pecho; por su efecto **parasimpático** disminuye el dolor y mejora la parestesia y la mímica facial."},{"etiqueta":"Global","titulo":"Tratamiento cervicocraneal","texto":"Mejora vascularización e inervación y normaliza tensiones craneales; asegura la función del **nervio trigémino** (inerva la masticación)."},{"etiqueta":"Muscular","titulo":"Músculos masticadores","texto":"Normalizar el tono de **maseteros, temporal y pterigoideos** y de la musculatura anterior del cuello para facilitar la apertura."},{"etiqueta":"Movilidad","titulo":"Movilización y cinesiterapia","texto":"Movilización de la ATM y ejercicio activo para recuperar el arco, la apertura y los movimientos accesorios."}]},{"tipo":"perla","texto":"Tras ortognática, el **drenaje linfático manual** no solo reduce el edema: por su efecto **parasimpático** baja el dolor y mejora el acorchamiento, lo que facilita recuperar la **mímica facial**. El programa termina con **ejercicio autoadministrado ante el espejo** (fuerza, propiocepción y mímica) para que el paciente lo haga en casa."}]},{"id":"complicaciones","titulo":"5. Complicaciones (McCain, 1996)","bloques":[{"tipo":"parrafo","texto":"McCain (1996) clasificó las complicaciones según su momento de aparición en **intraoperatorias**, **postoperatorias inmediatas o agudas (7–14 días)** y **postoperatorias tardías (> 14 días)**. En conjunto, las más frecuentes son las **neurológicas**, seguidas de las **mecánicas, vasculares, infecciosas e inflamatorias** (Martín-Granizo, 2010)."},{"tipo":"tabla","titulo":"Complicaciones según el momento de aparición","columnas":["Momento","Complicaciones"],"filas":[["**Intraoperatorias**","**Extravasación del líquido de irrigación** (puede comprometer la vía aérea; descartar antes de desentubar); arritmias (**bradicardia sinusal**); daño de arteria/vena temporal superficial (más la **vena**); lesión de ramas del **facial** (paresia); lesión del **auriculotemporal** (disestesia); daño iatrogénico del fibrocartílago; otológicas (sordera de transmisión, lesión del CAE, perforación timpánica); perforación de la fosa glenoidea hacia fosa craneal media (fístula de LCR); daño de arteria pterigoidea o **maxilar interna**; hemorragia intraarticular (anquilosis); lesión de ramas del **trigémino** (lingual, dentario inferior: anestesia de hemilengua y hemilabio, ageusia); rotura de instrumentos (catéter **Abbocath**)"],["**Agudas (7–14 días)**","Infección de los puntos de punción; otitis externa y media; **infección intraarticular (\u003c 1 %)**; neurapraxia facial; paresia/anestesia del trigémino; disfunción del **VIII par**; **hemartrosis** (anquilosis); efusión no infecciosa; fístula en el punto de punción; hematomas extraarticulares"],["**Tardías (> 14 días)**","**Fístula arteriovenosa** (hemorragia, acúfenos); paresia facial; **fibrosis articular** (anquilosis); **atrofia subcutánea por corticoides intraarticulares**"]]},{"tipo":"dato","valor":"59,3 % de 2.225","texto":"Según Carter y Testa (1998), la **lesión del nervio auriculotemporal** (disestesia sensitiva) fue la complicación más frecuente: **59,3 % de 2.225 artroscopias**."},{"tipo":"alerta","texto":"Ojo a los datos de frecuencia: entre las intraoperatorias el temario señala la **extravasación del líquido de irrigación** como la más frecuente, mientras que **Carter y Testa** destacan la lesión del **auriculotemporal** (59,3 %); a nivel global, el grupo más frecuente son las **neurológicas**. Lee bien a qué se refiere cada enunciado."},{"tipo":"alerta","texto":"La **anquilosis** aparece como consecuencia en los tres momentos: hemorragia intraarticular (intraoperatoria), **hemartrosis** (aguda) y **fibrosis articular** (tardía). La **atrofia subcutánea** es tardía y se debe a **corticoides** intraarticulares."}]},{"id":"fisioterapia","titulo":"6. Fisioterapia y otras opciones terapéuticas","bloques":[{"tipo":"lista","items":["Los **ejercicios autoadministrados** posturales cervicales y mandibulares tienen efectos positivos en el TTM **miógeno y artrógeno**.","La **terapia manual**, sola o con ejercicio, es prometedora pero con evidencia **limitada y de baja calidad**.","La terapia manual **cervical** disminuye el dolor y aumenta la movilidad en el TTM **miógeno**.","Un **programa general de ejercicios** es efectivo comparado con la **artrocentesis** en el TTM **artrógeno**.","Faltan ensayos de mejor calidad centrados en la **dosificación** de técnicas manuales y ejercicio."]},{"tipo":"figura","pagina":46,"pie":"Ejercicios postquirúrgicos con apoyo lingual: apertura con la lengua en el paladar, laterotrusiones llevando la lengua hacia la oreja y protrusión empujando el dedo índice con el mentón.","src":"img/patologia-quirurgica-i-t15-cirugias-de-la-atm-p46.jpg"},{"tipo":"tabla","titulo":"Otras intervenciones y su evidencia","columnas":["Intervención","Contenido","Evidencia según el temario"],"filas":[["**Psicoterapia**","Asesoramiento, educación, biofeedback, TCC, reversión de hábitos, autocuidados, relajación","**Es una necesidad**: hipervigilancia, catastrofización, cinesiofobia y somatización influyen en el dolor; efecto positivo (List y Axelsson, 2010; Aggarwal, 2011; Story, 2016)"],["**Férula rígida de estabilización**","Supuesta relajación muscular, descarga articular, protección dental en bruxismo","Reversible y económica; solo **demostrada la protección dental**; relajación no demostrada y **descompresión articular desestimada**"],["**Tallado selectivo / ortodoncia**","Tratamientos irreversibles de la oclusión","**No mejores que placebo**: no recomendados ni para prevención ni tratamiento (tampoco empeoran el TTM)"],["**Farmacología**","AINE, paracetamol, corticoides, benzodiacepinas, antidepresivos tricíclicos, antiepilépticos; **gabapentina** si fallan los tricíclicos","Útil pero con pocos estudios y seguimiento corto; el ejercicio la iguala o supera con menos efectos adversos"],["**Cirugía** (artroscopia, artrocentesis, discopexia)","Tras fracaso del conservador ≥ 6 meses","**No mejor que la fisioterapia** en dolor ni función; muestras no comparables"]]},{"tipo":"alerta","texto":"La **férula de estabilización** solo ha demostrado **proteger los dientes** en pacientes con movimiento excéntrico (bruxismo); la **descompresión articular** ha sido **desestimada**. Y los tratamientos **irreversibles** (tallado, ortodoncia) **no se recomiendan** para el TTM."},{"tipo":"parrafo","texto":"Tras la cirugía, la terapia manual busca **disminuir el dolor, relajar la musculatura, reducir la hiperactividad muscular y restablecer función y movilidad** (Kogawa et al., 2005), combinando modalidades electrofísicas (ultrasonidos, onda corta, microondas, láser), electroanalgésicas (TENS, interferenciales, biofeedback), punción seca, ejercicio y terapia manual. Por la alteración propioceptiva oral y la inactividad, aparece **pérdida de control motor cervical**, que debe abordarse **desde el primer momento** (Kim et al., 2017)."},{"tipo":"tabla","titulo":"Ejercicios mandibulares postquirúrgicos","columnas":["Movimiento","Cómo se enseña"],"filas":[["**Apertura máxima**","Lengua apoyada en el paladar detrás de los incisivos superiores: ayuda a abrir y **limita** la apertura para que el cóndilo no sobrepase la **eminencia temporal**"],["**Laterotrusión**","Sacar la lengua e intentar tocar el **lóbulo de la oreja** con la punta"],["**Retrusión**","Abrir con la lengua en el paladar y deslizar la punta hacia la **úvula**: la mandíbula va al cierre y a la retrusión"],["**Protrusión**","**Sin apoyo lingual**; si cuesta, empujar con el mentón el **dedo índice**"],["**Isométricos** (tras **2 semanas**)","Depresores linguales en molares: **3 contracciones isométricas** de cierre de **≥ 10 s**"],["**Estiramiento pasivo**","Con los depresores, apertura máxima y pequeño movimiento **caudal** con las manos"]]},{"tipo":"figura","pagina":48,"pie":"Depresores linguales situados en los molares: a la izquierda, contracción isométrica de cierre; a la derecha, estiramiento pasivo de la musculatura masticatoria con tracción caudal.","src":"img/patologia-quirurgica-i-t15-cirugias-de-la-atm-p48.jpg"},{"tipo":"perla","texto":"El apoyo de la **lengua en el paladar** es la clave de los ejercicios tras la cirugía: asiste el movimiento activo y actúa como **tope de seguridad** para que la apertura no lleve el cóndilo por delante de la eminencia (riesgo de luxación). La **protrusión** es el único que se enseña **sin** apoyo lingual."}]}],"caso_clinico":{"titulo":"Mujer de 34 años con bloqueo mandibular","presentacion":"Mujer de 34 años con dos años de chasquido en la ATM derecha que ha desaparecido hace tres meses; desde entonces no puede abrir la boca más de 25 mm, con dolor preauricular y cefaleas. La RM muestra desplazamiento discal anterior sin reducción. Ha seguido 7 meses de férula, fármacos y fisioterapia sin mejoría y el cirujano propone artroscopia. En la exploración se observa una lesión cutánea infectada en la región preauricular.","preguntas":[{"pregunta":"¿Qué tipo de desarreglo presenta y cómo explica la evolución del chasquido?","respuesta":"Un SDTM con **desplazamiento discal sin reducción (DDsR)**: al dejar de recolocarse el disco desaparece el chasquido y aparece el **bloqueo en apertura**, típico de una progresión desde un DDcR inicial (clic recíproco, Wilkes I) a estadios con más bloqueo."},{"pregunta":"¿Está indicada la artroscopia y puede hacerse ahora?","respuesta":"Está **indicada**: ha superado el mínimo de **6 meses de conservador** sin respuesta y el desarreglo interno/hipomovilidad con bloqueo son indicaciones. Pero la **infección de la piel** es una **contraindicación absoluta**: hay que tratarla antes de intervenir."},{"pregunta":"Tras la artroscopia, ¿qué ejercicios pautarías y cuándo los isométricos?","respuesta":"Ejercicio activo con **apoyo lingual** (apertura con lengua en paladar, laterotrusión hacia la oreja, retrusión deslizando la lengua hacia la úvula, protrusión sin apoyo lingual) y trabajo de control motor cervical desde el inicio. A partir de las **2 semanas**, **3 isométricos de cierre de ≥ 10 s** con depresores en molares y estiramiento pasivo."}]},"preguntate":[{"pregunta":"¿Qué dos grandes grupos de patología de la ATM existen y qué porcentaje representa el dolor miofascial?","respuesta":"Dolor miofascial (≈ 50 % de los pacientes) y síndrome de desarreglos internos o SDTM, alteración intraarticular del complejo disco-fosa."},{"pregunta":"Diferencia DDcR y DDsR.","respuesta":"En ambos el disco se desplaza anteriormente; en el DDcR se recoloca al cerrar (clic), en el DDsR no se recoloca y puede bloquear la apertura."},{"pregunta":"¿Qué debe hacerse antes de un tratamiento invasivo del SDTM?","respuesta":"Imagen (radiografía, ortopantomografía o TC) y un tratamiento conservador de al menos 6 meses; solo los no respondedores pasan a técnicas invasivas."},{"pregunta":"Describe la técnica de la artrocentesis.","respuesta":"Lavado intraarticular con ringer lactato bajo anestesia local y sedación, con dos agujas: entrada preauricular y salida más anterior."},{"pregunta":"¿Qué vías utiliza la artroscopia de ATM y para qué?","respuesta":"Posterolateral para la cámara, intermedia para la salida del suero y anterior para triangular con instrumentos."},{"pregunta":"Cita las contraindicaciones absolutas y relativas de la artroscopia.","respuesta":"Absolutas: infección de la piel y diseminación tumoral intraarticular. Relativas: enfermedad psiquiátrica que explique la clínica, anquilosis y situaciones individuales (embarazo, VIH, radio o quimioterapia)."},{"pregunta":"¿Qué estructuras hay que proteger en el abordaje preauricular?","respuesta":"El nervio facial (VII), con riesgo elevado de lesión, y los vasos temporales superficiales."},{"pregunta":"¿Cómo se fijan las prótesis de ATM y de qué partes constan?","respuesta":"Componente condilar y fosa-eminencia, fijados mecánicamente con tornillos; ninguna se cementa."},{"pregunta":"Clasifica las complicaciones según McCain y cita una tardía.","respuesta":"Intraoperatorias, agudas (7–14 días) y tardías (> 14 días). Tardías: fístula arteriovenosa, paresia facial, fibrosis articular o atrofia subcutánea por corticoides."},{"pregunta":"¿Qué concluye la evidencia al comparar cirugía y fisioterapia en el TTM?","respuesta":"La cirugía no ha demostrado mejores efectos que la fisioterapia en dolor ni función, aunque los estudios son de baja calidad y sus muestras no son comparables porque se operan pacientes que ya fracasaron con el conservador."}],"glosario":[{"termino":"SDTM","definicion":"Síndrome de disfunción temporomandibular o de desarreglos internos: alteración intraarticular del complejo disco-fosa."},{"termino":"DDcR / DDsR","definicion":"Desplazamiento discal anterior con / sin reducción al cerrar la boca."},{"termino":"Artrocentesis","definicion":"Lavado intraarticular con ringer lactato mediante dos agujas para eliminar mediadores inflamatorios."},{"termino":"Artroscopia","definicion":"Técnica mínimamente invasiva con cámara intraarticular que permite diagnóstico por visión directa y tratamiento."},{"termino":"Roofing","definicion":"Porcentaje del cóndilo cubierto por el disco, valorado en artroscopia (Wilkes-Bronstein)."},{"termino":"Discopexia","definicion":"Fijación quirúrgica del disco con minianclas de titanio en luxaciones discales no reductibles."},{"termino":"Discectomía","definicion":"Extirpación del disco desestructurado o perforado, hoy generalmente sin sustitución."},{"termino":"Eminectomía","definicion":"Resección de la eminencia articular para tratar luxaciones mandibulares, sobre todo en pacientes mayores."},{"termino":"Condilólisis","definicion":"Pérdida parcial o total del cóndilo mandibular por infección, trauma, enfermedad sistémica o causa desconocida."},{"termino":"Anquilosis","definicion":"Fusión fibrosa u ósea de la ATM que limita la movilidad; indicación de cirugía abierta."},{"termino":"Retrognatia","definicion":"Mandíbula en retroposición respecto al maxilar; corresponde a la maloclusión de clase II de Angle."},{"termino":"Nervio auriculotemporal","definicion":"Rama sensitiva del trigémino cuya lesión produce disestesia; complicación más frecuente según Carter y Testa."}],"fuentes":["Monje-Gil F, 1998.","Ohnishi M, 1975; Dimitroulis G et al., 1995; Sanders B, 1986.","McCain JP, 1996; Carter JB y Testa L, 1998; Martín-Granizo R, 2010.","List T y Axelsson S, 2010; Aggarwal VR et al., 2011; Story WP et al., 2016; Wänman A et al., 2016; Haviv Y et al., 2015.","Klasser GD y Greene CS, 2009; Fricton J et al., 2010; Koh H y Robinson PG, 2003; Luther F et al., 2010.","Al-Baghdadi M et al., 2014; Armijo-Olivo S et al., 2016; Kogawa EM et al., 2005; Kim et al., 2017.","Tema 15. ATM 2. Cirugías de la ATM. Patología Quirúrgica I, Universidad Europea, 2026-2027."],"qcm":[{"pregunta":"En un SDTM con desplazamiento discal sin reducción, ¿qué manifestación es más característica?","opciones":["Crepitación con apertura completa","Dolor muscular sin limitación","Clic recíproco indoloro al abrir","Bloqueo durante la apertura oral"],"correcta":3,"explicacion":"En el DDsR el disco desplazado anteriormente no se recoloca al mover la mandíbula, lo que puede producir un bloqueo durante la apertura oral.","por_opcion":["❌ Los crepitantes caracterizan el estadio avanzado (V) con cambios degenerativos.","❌ Describe el dolor miofascial, no un desarreglo interno.","❌ El clic recíproco indoloro es propio del desplazamiento con reducción (Wilkes I).","✅ El DDsR puede bloquear la apertura oral."]},{"pregunta":"¿Cuál es el tiempo mínimo de tratamiento conservador recomendado en el SDTM antes de plantear técnicas invasivas?","opciones":["3 meses","4 semanas","6 meses","12 meses"],"correcta":2,"explicacion":"Se recomienda un tratamiento conservador inicial (médico, férula, fisioterapia o ajuste oclusal) de al menos 6 meses; solo los no respondedores pasan a técnicas invasivas.","por_opcion":["❌ No alcanza el mínimo recomendado.","❌ Es insuficiente según el temario.","✅ Mínimo de 6 meses de tratamiento conservador.","❌ Supera el mínimo; no es el umbral que se indica."]},{"pregunta":"Según Wilkes-Bronstein, ¿en qué estadio aparecen por primera vez cambios óseos leves-moderados en la imagen?","opciones":["Estadio IV","Estadio III","Estadio V","Estadio II"],"correcta":0,"explicacion":"El estadio IV (intermedio-avanzado) muestra evidencia de cambios óseos leves-moderados en RM, también valorables por TC, con hialinización de la banda posterior en artroscopia.","por_opcion":["✅ Los cambios óseos leves-moderados definen el IV.","❌ El III muestra deformidad articular evidente, sin cambios óseos descritos.","❌ El V presenta ya gran deformidad, esclerosis, geodas y osteofitos.","❌ En el II hay desplazamiento con reducción y engrosamiento de la banda posterior."]},{"pregunta":"En la artrocentesis de la ATM, ¿dónde se sitúa la aguja de débito respecto a la de entrada?","opciones":["Endaural, en el conducto auditivo","Más anterior que la preauricular","Más posterior, retroauricular","En la misma punción preauricular"],"correcta":1,"explicacion":"Bastan dos agujas: una de entrada para el lavado (preauricular) y otra de débito ubicada más anteriormente.","por_opcion":["❌ El abordaje endaural se cita para cirugía abierta, no para artrocentesis.","✅ La aguja de salida se sitúa más anterior que la de entrada.","❌ No se describe una vía retroauricular para la artrocentesis.","❌ Son dos punciones distintas."]},{"pregunta":"En la artroscopia de ATM, ¿por qué vía se introduce la cámara?","opciones":["Vía endaural","Vía posterolateral","Vía anterior","Vía intermedia"],"correcta":1,"explicacion":"La cámara se introduce por vía posterolateral; la intermedia es la salida del suero y la anterior se usa para triangular con instrumentos.","por_opcion":["❌ El endaural es un abordaje de cirugía abierta.","✅ La cámara entra por vía posterolateral.","❌ La anterior es la tercera vía para instrumentos.","❌ La intermedia es la vía de salida del suero."]},{"pregunta":"¿Cuál de las siguientes es una contraindicación absoluta de la artroscopia de ATM?","opciones":["Diseminación tumoral intraarticular","Anquilosis de la ATM","Enfermedad psiquiátrica asociada","Embarazo en curso"],"correcta":0,"explicacion":"Las contraindicaciones absolutas son la infección de la piel y la diseminación tumoral intraarticular; el resto son relativas.","por_opcion":["✅ La diseminación tumoral intraarticular es absoluta.","❌ La anquilosis es contraindicación relativa.","❌ La enfermedad psiquiátrica que explique la patología es relativa.","❌ El embarazo es una situación individual relativa."]},{"pregunta":"¿Qué modalidad artroscópica permite tratar la sinovitis mediante coagulación eléctrica?","opciones":["Lisis-lavado","Artrocentesis","Infiltración intraarticular","Cirugía artroscópica"],"correcta":3,"explicacion":"La cirugía artroscópica trata sinovitis (coagulación eléctrica), adherencias, condromalacias y malposición meniscal; la lisis-lavado se limita a irrigar e infiltrar.","por_opcion":["❌ La lisis-lavado irriga con ringer lactato e infiltra sustancias.","❌ La artrocentesis es un lavado con agujas sin visión directa.","❌ La infiltración no trata la sinovitis mediante coagulación.","✅ La cirugía artroscópica permite coagular la sinovitis."]},{"pregunta":"¿Qué angulación de una fractura subcondílea desplazada indica cirugía abierta?","opciones":["Mayor de 45°","Mayor de 15°","Mayor de 60°","Mayor de 30°"],"correcta":0,"explicacion":"Se indica cirugía abierta en fracturas subcondíleas desplazadas con angulación respecto a la rama ascendente mayor de 45° o sin contacto entre fragmentos.","por_opcion":["✅ Angulación > 45° respecto a la rama ascendente.","❌ No es el umbral del temario.","❌ Supera el umbral; el criterio es > 45°.","❌ No es el umbral del temario."]},{"pregunta":"En una luxación discal no reductible, ¿qué procedimiento abierto fija el disco con minianclas de titanio?","opciones":["Discopexia","Discectomía","Condilectomía","Eminectomía"],"correcta":0,"explicacion":"La discopexia fija el disco con minianclas de titanio en luxaciones discales no reductibles.","por_opcion":["✅ La discopexia fija el disco con minianclas.","❌ La discectomía extirpa el disco desestructurado o perforado.","❌ La condilectomía se indica en hiperplasia condilar o tumores.","❌ La eminectomía se usa en luxaciones mandibulares."]},{"pregunta":"Respecto a las prótesis de ATM, ¿qué afirmación es correcta?","opciones":["Solo existe componente condilar","Se cementan con polimetilmetacrilato","Exigen siempre resecar la eminencia","Se fijan siempre con tornillos"],"correcta":3,"explicacion":"Las prótesis de ATM constan de componente condilar y fosa-eminencia, se fijan mecánicamente con tornillos y ninguna está cementada; algunas no necesitan resecar la eminencia (Christensen).","por_opcion":["❌ Constan de componente condilar y de fosa-eminencia.","❌ Ninguna está cementada; el PMM forma parte de algunos componentes de la fosa.","❌ Algunos modelos (Christensen) no requieren resecar la eminencia.","✅ Todas se fijan mecánicamente mediante tornillos."]},{"pregunta":"¿Qué se espera antes de reconstruir el cóndilo en una condilólisis?","opciones":["Fin del crecimiento facial","Estabilidad de al menos 6 meses","Reabsorción completa del cóndilo","Fracaso de la artroscopia previa"],"correcta":1,"explicacion":"En la condilólisis se espera a que el proceso esté estable al menos 6 meses y entonces se reconstruye el cóndilo con injertos costocondrales o prótesis.","por_opcion":["❌ No es el criterio citado.","✅ Se espera un mínimo de 6 meses de estabilidad.","❌ No se exige reabsorción completa.","❌ No es requisito previo en la condilólisis."]},{"pregunta":"¿Por qué la maloclusión de clase II de Angle se asocia a más disfunción de la ATM?","opciones":["Por prognatismo mandibular","Por hiperplasia condilar activa","Por compresión del disco posterior","Por mayor traslación condilar"],"correcta":3,"explicacion":"En la clase II la mandíbula está en retroposición; el esfuerzo oclusal conlleva una mayor traslación condilar, asociada a mayor incidencia de disfunción de ATM.","por_opcion":["❌ La clase II es retrognatia, no prognatismo.","❌ La hiperplasia condilar es otra entidad, indicación de condilectomía.","❌ No es el mecanismo descrito en el temario.","✅ El esfuerzo oclusal aumenta la traslación condilar."]},{"pregunta":"Entre las complicaciones intraoperatorias, ¿cuál debe descartarse antes de desentubar por su riesgo respiratorio?","opciones":["Lesión del auriculotemporal","Perforación timpánica","Bradicardia sinusal","Extravasación del líquido de irrigación"],"correcta":3,"explicacion":"La extravasación del líquido de irrigación, señalada como la complicación intraoperatoria más frecuente, puede producir compromiso respiratorio y debe descartarse antes de desentubar.","por_opcion":["❌ Produce disestesia sensitiva, no compromiso respiratorio.","❌ Es una complicación otológica.","❌ Es una arritmia intraoperatoria, sin relación con la vía aérea.","✅ La extravasación puede comprometer la vía respiratoria."]},{"pregunta":"¿Cuál de las siguientes es una complicación postoperatoria tardía (> 14 días)?","opciones":["Otitis externa","Infección intraarticular","Atrofia subcutánea por corticoides","Hemartrosis"],"correcta":2,"explicacion":"Las tardías incluyen fístula arteriovenosa, paresia facial, fibrosis articular y atrofia local subcutánea por corticoides intraarticulares.","por_opcion":["❌ La otitis externa es aguda.","❌ La infección intraarticular (\u003c 1 %) es aguda (7–14 días).","✅ La atrofia subcutánea por corticoides es tardía.","❌ La hemartrosis es aguda."]},{"pregunta":"Tras la cirugía, ¿qué ejercicio mandibular se enseña sin apoyo lingual?","opciones":["Laterotrusión","Apertura máxima","Protrusión","Retrusión"],"correcta":2,"explicacion":"La protrusión se enseña sin apoyo lingual; si cuesta, el paciente empuja con el mentón su dedo índice. Apertura, laterotrusión y retrusión se apoyan en el movimiento de la lengua.","por_opcion":["❌ Se apoya en sacar la lengua hacia el lóbulo de la oreja.","❌ Se hace con la lengua apoyada en el paladar.","✅ La protrusión se enseña sin apoyo lingual.","❌ Se consigue deslizando la lengua por el paladar hacia la úvula."]}],"asignatura":"Patología quirúrgica I","tema":15,"fecha":"2026-11-29"}</script>
+<div id="app"></div>
+<script>
+(function(){
+const F = JSON.parse(document.getElementById('datos').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => `<span class="md">${esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')}</span>`;
+const L = 'ABCD';
+const secs = F.secciones || [];
+const grande = F.tipo === 'grand-qcm';
+
+/* color de la asignatura */
+const asig = (F.asignatura||'').toLowerCase();
+const tono = /neuro/.test(asig)?285 : /biolog/.test(asig)?168 : /drenaje|linf/.test(asig)?205 : /quir|patolog/.test(asig)?350 : /ortes|prot/.test(asig)?32 : 248;
+document.documentElement.style.setProperty('--h', tono);
+const icono = /neuro/.test(asig)?'🧠':/biolog/.test(asig)?'🔬':/drenaje|linf/.test(asig)?'💧':/quir|patolog/.test(asig)?'🩺':/ortes|prot/.test(asig)?'🦿':'📘';
+const ICS = ['🧩','⚙️','🔎','🧪','📐','🧭','💡','🗂️','🫀','🦴'];
+
+function bloque(b){
+  switch(b.tipo){
+    case 'parrafo': return `<p>${md(b.texto)}</p>`;
+    case 'lista': return `<ul class="lista">${(b.items||[]).map(i=>`<li>${md(i)}</li>`).join('')}</ul>`;
+    case 'tabla': return `<div class="tw"><table>${b.titulo?`<caption>${md(b.titulo)}</caption>`:''}<thead><tr>${(b.columnas||[]).map(c=>`<th>${md(c)}</th>`).join('')}</tr></thead><tbody>${(b.filas||[]).map(f=>`<tr>${f.map(c=>`<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'tarjetas': return `<div class="cartas">${(b.items||[]).map(t=>`<div class="carta">${t.etiqueta?`<span class="et">${md(t.etiqueta)}</span>`:''}<h3>${md(t.titulo)}</h3>${md(t.texto)}</div>`).join('')}</div>`;
+    case 'definicion': return `<div class="nota n-def"><span class="t">${md(b.termino)}</span>${md(b.texto)}</div>`;
+    case 'perla': return `<div class="nota n-cli"><span class="t">Perla clínica</span>${md(b.texto)}</div>`;
+    case 'alerta': return `<div class="nota n-ojo"><span class="t">Ojo en el examen</span>${md(b.texto)}</div>`;
+    case 'dato': return `<div class="nota n-dato"><span class="t">Dato para memorizar</span>${b.valor?`<span class="v">${esc(b.valor)}</span>`:''}${md(b.texto)}</div>`;
+    case 'esquema': return b.mermaid ? `<figure class="esq"><div class="lienzo"><pre class="mermaid">${esc(b.mermaid)}</pre></div>${b.titulo||b.pie?`<figcaption>${b.titulo?`<b>${esc(b.titulo)}</b>${b.pie?' — ':''}`:''}${md(b.pie||'')}</figcaption>`:''}</figure>` : '';
+    case 'figura': return b.src ? `<figure><img src="${esc(b.src)}" alt="${esc(b.pie||'Figura del curso')}" loading="lazy">${b.pie?`<figcaption>${md(b.pie)}</figcaption>`:''}</figure>` : '';
+    default: return b.texto ? `<p>${md(b.texto)}</p>` : '';
+  }
+}
+
+const resumen = F.resumen || [];
+const preg = F.preguntate || [];
+const nav = [
+  resumen.length?'<a href="#resumen">En 30 s</a>':'',
+  ...secs.map(s=>`<a href="#${esc(s.id)}">${esc(s.titulo)}</a>`),
+  F.caso_clinico?'<a href="#caso">Caso clínico</a>':'',
+  preg.length?'<a href="#preguntate">Pregúntate</a>':'',
+  F.glosario?.length?'<a href="#glosario">Glosario</a>':'',
+  `<a class="fuerte" href="#qcm">QCM · ${(F.qcm||[]).length}</a>`].join('');
+
+document.getElementById('app').innerHTML = `
+<header class="portada">${F.tema!=null?`<div class="numero" aria-hidden="true">${esc(F.tema)}</div>`:''}<div class="env">
+  <div class="chips"><a class="chip" href="../index.html" style="text-decoration:none">← Mis fichas</a>${F.asignatura?`<span class="chip">${icono} ${esc(F.asignatura)}</span>`:''}${F.tema!=null?`<span class="chip">Tema ${esc(F.tema)}</span>`:''}${grande?'<span class="chip">🎯 Gran QCM</span>':''}</div>
+  <h1>${esc(F.titulo)}</h1>
+  ${F.subtitulo?`<p class="sub">${md(F.subtitulo)}</p>`:''}
+  <div class="cifras">${grande?`<div class="cifra"><b>${(F.fichas||[]).length}</b><span>temas</span></div>`:`<div class="cifra"><b>${secs.length}</b><span>secciones</span></div><div class="cifra"><b>${preg.length||(F.ideas_clave||[]).length}</b><span>${preg.length?'preguntas clave':'ideas clave'}</span></div>`}<div class="cifra"><b>${(F.qcm||[]).length}</b><span>preguntas QCM</span></div><div class="cifra" id="ultimo" hidden></div></div>
+  <div class="herram">${grande?'':`<button class="bot sec" onclick="window.print()">🖨️ Versión imprimible</button>`}<a class="bot" href="#qcm">✍️ Hacer el QCM</a></div>
+  ${grande?'':`<div class="leyenda"><span><i style="background:var(--def)"></i>Definición</span><span><i style="background:var(--cli)"></i>Clínica</span><span><i style="background:var(--ojo)"></i>Trampa de examen</span><span><i style="background:var(--dato)"></i>Dato a memorizar</span></div>`}
+</div></header>
+<nav class="indice" aria-label="Índice"><div class="env">${nav}</div></nav>
+<main class="env">
+  ${resumen.length?`<section id="resumen" style="padding-top:34px"><div class="flash"><h3>⚡ Todo el tema en 30 segundos</h3><ol>${resumen.map(r=>`<li>${md(r)}</li>`).join('')}</ol></div></section>`:''}
+  ${(F.objetivos||[]).length||(F.ideas_clave||[]).length?`<div class="duo">
+    ${(F.objetivos||[]).length?`<div class="tarjeta"><h3>🎯 Objetivos</h3><ul>${F.objetivos.map(o=>`<li>${md(o)}</li>`).join('')}</ul></div>`:''}
+    ${(F.ideas_clave||[]).length?`<div class="tarjeta"><h3>⭐ Lo que hay que saber</h3><ol class="claves">${F.ideas_clave.map(o=>`<li>${md(o)}</li>`).join('')}</ol></div>`:''}
+  </div>`:''}
+  ${grande&&(F.fichas||[]).length?`<div class="tarjeta" style="margin-top:34px"><h3>📚 Temas incluidos</h3><ul>${F.fichas.map(f=>`<li><a href="../fichas/${esc(f.slug)}.html">${esc(f.titulo)}</a></li>`).join('')}</ul></div>`:''}
+  ${secs.map((s,i)=>`<section id="${esc(s.id)}"><span class="kicker"><i>${ICS[i%ICS.length]}</i>Parte ${i+1}</span><h2>${md(s.titulo)}</h2>${(s.bloques||[]).map(bloque).join('')}</section>`).join('')}
+  ${F.caso_clinico?`<section id="caso"><div class="caso"><span class="kicker"><i>🧑‍⚕️</i>Caso clínico</span><h2>${md(F.caso_clinico.titulo)}</h2><p>${md(F.caso_clinico.presentacion)}</p>${(F.caso_clinico.preguntas||[]).map(q=>`<details><summary>${md(q.pregunta)}</summary><p>${md(q.respuesta)}</p></details>`).join('')}</div></section>`:''}
+  ${preg.length?`<section id="preguntate"><span class="kicker"><i>🧠</i>Recuerdo activo</span><div class="preg-cab"><h2 style="margin:0">Pregúntate</h2><span class="marcador" id="marc">Responde de memoria y destapa la respuesta</span></div>
+    <div class="pregs">${preg.map((p,i)=>`<div class="preg" data-i="${i}"><button class="q" aria-expanded="false"><span class="num">${i+1}</span><span>${md(p.pregunta)}</span><span class="ojo">Ver respuesta</span></button><div class="r">${md(p.respuesta)}<div class="auto"><button data-v="si">✓ Lo sabía</button><button data-v="no">✗ A repasar</button></div></div></div>`).join('')}</div></section>`:''}
+  ${F.glosario?.length?`<section id="glosario"><span class="kicker"><i>📖</i>Vocabulario</span><h2>Glosario</h2><dl class="glosario">${F.glosario.map(g=>`<div><dt>${md(g.termino)}</dt><dd>${md(g.definicion)}</dd></div>`).join('')}</dl></section>`:''}
+  <section id="qcm"><span class="kicker"><i>✍️</i>Autoevaluación</span><h2>QCM</h2><p>${(F.qcm||[]).length} preguntas de nivel examen. Responde sin mirar la ficha.</p><div class="marco" id="marco"></div></section>
+  ${F.fuentes?.length?`<section><h3>Fuentes</h3><ul class="lista fuentes">${F.fuentes.map(f=>`<li>${md(f)}</li>`).join('')}</ul></section>`:''}
+</main>
+<footer class="env">Ficha generada a partir del PDF del curso${F.fecha?` · ${esc(F.fecha)}`:''}. Verifica siempre con el material oficial.</footer>`;
+
+/* barra de lectura */
+const barraL=document.getElementById('lectura');
+addEventListener('scroll',()=>{const h=document.documentElement;barraL.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* pregúntate */
+const estado={};
+function marcador(){const v=Object.values(estado);const m=document.getElementById('marc');if(m&&v.length)m.innerHTML=`<b>${v.filter(x=>x==='si').length}</b> / ${preg.length} sabidas · ${v.filter(x=>x==='no').length} a repasar`}
+document.querySelectorAll('.preg').forEach(el=>{
+  const q=el.querySelector('.q');
+  q.onclick=()=>{const a=el.classList.toggle('abierta');q.setAttribute('aria-expanded',a)};
+  el.querySelectorAll('.auto button').forEach(b=>b.onclick=()=>{estado[el.dataset.i]=b.dataset.v;el.classList.remove('si','no');el.classList.add(b.dataset.v);marcador()});
+});
+
+/* esquemas */
+(async function(){
+  const els=[...document.querySelectorAll('pre.mermaid')];
+  if(!els.length||!window.mermaid) return;
+  const oscuro=matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',fontFamily:'Figtree, system-ui, sans-serif',
+    themeVariables:oscuro?{primaryColor:`hsl(${tono} 30% 24%)`,primaryBorderColor:`hsl(${tono} 70% 65%)`,primaryTextColor:'#ecebf2',lineColor:`hsl(${tono} 50% 70%)`,clusterBkg:'#1c1b24',clusterBorder:'#2c2a37',edgeLabelBackground:'#14131a'}
+      :{primaryColor:`hsl(${tono} 85% 95%)`,primaryBorderColor:`hsl(${tono} 60% 60%)`,primaryTextColor:'#1d1b26',lineColor:`hsl(${tono} 40% 55%)`,clusterBkg:'#fbfaf7',clusterBorder:'#ebe8f0',edgeLabelBackground:'#ffffff'},
+    flowchart:{htmlLabels:true,curve:'basis',padding:14}});
+  for(const el of els){ try{ await mermaid.parse(el.textContent); }catch(e){ el.closest('figure').remove(); } }
+  try{ await mermaid.run({querySelector:'pre.mermaid'}); }catch(e){}
+})();
+
+/* dernière fiche ouverte + carnet d'erreurs + envoi du score vers Notion */
+const slugPag = location.pathname.split('/').pop().replace(/\.html$/, '');
+const carpeta = grande ? 'qcm' : 'fichas';
+try{ localStorage.setItem('ultima', JSON.stringify({href:`${carpeta}/${slugPag}.html`, titulo:F.titulo, t:Date.now()})); }catch(e){}
+function errorGuardar(k, fallo){
+  try{
+    const E = JSON.parse(localStorage.getItem('errores')||'{}'), id = `${slugPag}#${k}`;
+    if(fallo){ const q = Q[k]; E[id] = {id, curso:F.asignatura, tema:(F.tema ?? q.tema ?? null), titulo:F.titulo, href:`${carpeta}/${slugPag}.html`, q:{pregunta:q.pregunta, opciones:q.opciones, correcta:q.correcta, explicacion:q.explicacion, por_opcion:q.por_opcion}, n:(E[id]?.n||0)+1, t:Date.now()}; }
+    else delete E[id];
+    localStorage.setItem('errores', JSON.stringify(E));
+  }catch(e){}
+}
+async function enviarScore(ok, n){
+  const el = document.getElementById('envio'); if(!el) return;
+  if(grande || !window.FICHAS_RELAY){ el.textContent = ''; return; }
+  el.textContent = 'Enregistrement dans Notion…';
+  try{
+    const r = await fetch(window.FICHAS_RELAY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:location.origin+location.pathname, score:ok, total:n})});
+    const j = await r.json();
+    el.textContent = j.ok ? '✓ Score enregistré dans Notion' + (j.proxima ? ` · prochaine révision : ${j.proxima}` : '') : 'Score non enregistré dans Notion (' + (j.error||'erreur') + ')';
+  }catch(e){ el.textContent = 'Score non enregistré dans Notion (hors ligne ?)'; }
+}
+
+/* QCM */
+const Q = F.qcm || [];
+const clave = 'qcm:' + location.pathname;
+let orden = Q.map((_,i)=>i), pos = 0, resp = {};
+function guardar(r){ try{ localStorage.setItem(clave, JSON.stringify({r, t:Date.now()})); }catch(e){} }
+function ultimo(){ try{ const u = JSON.parse(localStorage.getItem(clave)||'null'); if(u){ const el=document.getElementById('ultimo'); el.hidden=false; el.innerHTML = `<b>${u.r}/${Q.length}</b><span>último intento</span>`; } }catch(e){} }
+ultimo();
+const marco = document.getElementById('marco');
+function pintar(){
+  if(pos >= orden.length) return fin();
+  const k = orden[pos], q = Q[k], hecho = resp[k] != null;
+  marco.innerHTML = `
+    <div class="progreso"><span>${pos+1} / ${orden.length}</span><div class="barra"><i style="width:${pos/orden.length*100}%"></i></div><span id="okc">${Object.values(resp).filter(x=>x.ok).length} ✓</span></div>
+    ${q.tema?`<span class="tema-q">${esc(q.tema)}</span>`:''}<p class="pregunta">${md(q.pregunta)}</p>
+    <div class="opciones">${q.opciones.map((o,i)=>`<button class="op" data-i="${i}"><span class="l">${L[i]}</span><span>${md(o)}</span><span class="ex">${md(q.por_opcion?.[i]||'')}</span></button>`).join('')}</div>
+    <div class="explic">${md(q.explicacion)}</div>
+    <div class="acciones"><button class="bot sec" id="atras" ${pos===0?'disabled':''}>Anterior</button><button class="bot" id="sig" ${hecho?'':'disabled'}>${pos===orden.length-1?'Ver resultado':'Siguiente →'}</button></div>`;
+  marco.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>elegir(k,+b.dataset.i)));
+  marco.querySelector('#sig').onclick=()=>{pos++;pintar();marco.scrollIntoView({block:'start'});};
+  marco.querySelector('#atras').onclick=()=>{pos--;pintar();};
+  if(hecho) marcar(k);
+}
+function elegir(k,i){ if(resp[k]!=null) return; resp[k]={i,ok:i===Q[k].correcta}; errorGuardar(k, !resp[k].ok); marcar(k); marco.querySelector('#sig').disabled=false; }
+function marcar(k){
+  const q=Q[k], r=resp[k];
+  marco.querySelectorAll('.op').forEach(b=>{const i=+b.dataset.i;b.disabled=true;b.classList.add('visto');if(i===q.correcta)b.classList.add('bien');else if(i===r.i)b.classList.add('mal');});
+  marco.querySelector('.explic').classList.add('ver');
+  marco.querySelector('.barra i').style.width=((pos+1)/orden.length*100)+'%';
+  marco.querySelector('#okc').textContent=Object.values(resp).filter(x=>x.ok).length+' ✓';
+}
+function fin(){
+  const ok = orden.filter(k=>resp[k]?.ok).length, n = orden.length;
+  const completo = n===Q.length;
+  if(completo) { guardar(ok); ultimo(); }
+  const fallos = orden.filter(k=>!resp[k]?.ok);
+  const msg = ok/n>=.8?'🎉 ¡Dominado!':ok/n>=.6?'💪 Bien, pero repasa las preguntas falladas.':'📖 Vuelve a la ficha antes de repetir.';
+  marco.innerHTML = `<div class="resultado"><div class="gran">${ok}<small> / ${n}</small></div><p>${msg}</p><p id="envio" style="font-size:.9rem;color:var(--suave);margin:0 auto 14px"></p>
+    <div class="acciones" style="justify-content:center"><button class="bot" id="rep">Repetir todo</button>${fallos.length?'<button class="bot sec" id="falla">Repetir solo los fallos</button>':''}</div></div>
+    ${fallos.length?`<div class="repaso"><h3>Repaso de errores</h3>${fallos.map(k=>{const q=Q[k];return `<details><summary>${md(q.pregunta)}</summary><p><b>${L[q.correcta]}. ${md(q.opciones[q.correcta])}</b></p><p>${md(q.explicacion)}</p></details>`}).join('')}</div>`:''}`;
+  if(completo) enviarScore(ok, n);
+  marco.querySelector('#rep').onclick=()=>{orden=Q.map((_,i)=>i);resp={};pos=0;pintar();};
+  const f=marco.querySelector('#falla'); if(f) f.onclick=()=>{orden=fallos;fallos.forEach(k=>delete resp[k]);pos=0;pintar();};
+}
+pintar();
+})();
+</script>
+</body>
+</html>
