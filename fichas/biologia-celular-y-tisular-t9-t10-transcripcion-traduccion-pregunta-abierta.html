@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transcripción y traducción: pregunta abierta</title>
+<meta name="claude:search" content="Ficha para la pregunta abierta de biología celular sobre transcripción (tema 9) y traducción (tema 10): método de respuesta, cada etapa con esquema, palabras clave, frase modelo y trampas, maduración del ARNm, tipos de ARN, código genético, sitios A P E, comparación replicación/transcripción/traducción, mutaciones, ejercicios de secuencias con mutaciones, 60 V/F justificados y preguntas tipo con respuesta modelo.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#15181d,#e9ebef);--mute:light-dark(#646b78,#9aa1ad);--line:light-dark(#e3e5ea,#2a2f37);--p:light-dark(#d1242f,#ff6b73);--m:light-dark(#1f5fbf,#6aa8ff);--soft:light-dark(#f6f7f9,#1a1e24);--ok:light-dark(#1a7f37,#4ac26b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--m)}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.1;font-weight:700;margin:8px 0 10px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;font-weight:700;margin:56px 0 12px}
+h3{font-size:clamp(19px,2.2vw,22px);line-height:1.2;margin:0 0 8px}
+p{max-width:72ch}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
+nav{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{text-decoration:none;font-size:15px}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.note{font-size:14px;color:var(--mute)}
+.tpl{background:var(--soft);padding:16px 18px;border-radius:8px;max-width:84ch}
+.tpl p{margin:6px 0}
+.tpl em{color:var(--p);font-style:normal;font-weight:600}
+.stage{border-top:1px solid var(--line);padding:24px 0 14px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:12px 32px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage svg{width:100%;height:auto;display:block;color:var(--ink)}
+.cap{font-size:13px;color:var(--mute);margin:6px 0 0}
+.facts{display:grid;gap:12px}
+.facts b.k{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.facts ul{margin:2px 0 0;padding-left:20px}
+.facts p{margin:0}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.kw span{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.trap b.k{color:var(--p)}
+.model{background:var(--soft);border-radius:8px;padding:10px 14px}
+.model p{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--m);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.box{background:var(--soft);border-radius:10px;padding:18px}
+.seq{font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:nowrap}
+.seq td{font:inherit;padding:4px 8px;white-space:nowrap}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+mark{background:none;color:var(--p);font-weight:700;text-decoration:underline}
+.V{color:var(--ok);font-weight:700}.F{color:var(--p);font-weight:700}
+.rib{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:12px}
+.rib figure{margin:0}.rib svg{width:100%;height:auto;display:block;color:var(--ink)}
+.rib figcaption{font-size:14px;margin-top:4px}
+.vf p{margin:6px 0}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a919c"/></marker></defs></svg>
+<main>
+<p class="note"><a href="../index.html">← Biblioteca</a> · Biología celular y tisular · Temas 9 y 10 · Pregunta abierta</p>
+<h1>Transcripción y traducción: responder la pregunta abierta</h1>
+<p class="lead">Cada etapa con su esquema, las palabras clave que hay que escribir, una frase modelo y la trampa típica. Después: comparaciones, mutaciones, un generador de ejercicios de secuencias, 60 V/F justificados y preguntas tipo con respuesta modelo. Todo sale de los temas 9 y 10 del curso.</p>
+
+<nav class="scroll"><a href="#metodo">Método</a><a href="#vision">Visión general</a><a href="#transcripcion">Transcripción</a><a href="#maduracion">Maduración</a><a href="#arn">Tipos de ARN</a><a href="#codigo">Código</a><a href="#traduccion">Traducción</a><a href="#comparar">Comparar</a><a href="#mutaciones">Mutaciones</a><a href="#ejercicio">Ejercicio</a><a href="#vf">V/F</a><a href="#preguntas">Preguntas tipo</a></nav>
+
+<section id="metodo">
+<h2>Método: qué te pueden pedir y cómo contestar</h2>
+<div class="tpl">
+<p><em>«Define…»</em> Una frase con 5 datos: <b>qué se sintetiza</b>, <b>a partir de qué molde</b>, <b>qué enzima o maquinaria</b>, <b>dónde</b> y <b>en qué dirección</b>.</p>
+<p><em>«Describe las etapas…»</em> Enumera primero las etapas (inicio, elongación, terminación y, en eucariotas, maduración) y luego 2-3 frases por etapa con sus palabras clave.</p>
+<p><em>«Compara / diferencias…»</em> Una tabla o lista de 4 diferencias como mínimo, siempre por pares («en procariotas… mientras que en eucariotas…»).</p>
+<p><em>«A partir de esta secuencia…»</em> Escribe siempre los extremos 5' y 3', separa en tripletes, y busca el AUG antes de traducir.</p>
+<p><em>«Esta mutación…»</em> Di el tipo (sustitución, inserción, deleción), el efecto sobre el codón y la consecuencia en la proteína.</p>
+<p><em>«V/F, justifica»</em> V o F + la regla del curso + corrige la frase si es falsa.</p>
+</div>
+</section>
+
+<section id="vision">
+<h2>Visión general: el dogma central</h2>
+<div class="stage">
+<div><svg viewBox="0 0 400 160" role="img" aria-label="Dogma central: ADN, transcripción, ARNm, traducción, proteína">
+<g font-size="12" fill="currentColor" text-anchor="middle">
+<rect x="15" y="62" width="90" height="36" rx="6" fill="none" stroke="var(--m)" stroke-width="2"/><text x="60" y="85" font-weight="700">ADN</text>
+<rect x="155" y="62" width="90" height="36" rx="6" fill="none" stroke="var(--p)" stroke-width="2"/><text x="200" y="85" font-weight="700">ARNm</text>
+<rect x="295" y="62" width="90" height="36" rx="6" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="340" y="85" font-weight="700">Proteína</text>
+<line x1="107" y1="80" x2="152" y2="80" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="247" y1="80" x2="292" y2="80" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>
+<text x="130" y="52">Transcripción</text><text x="270" y="52">Traducción</text>
+<text x="130" y="116" font-size="10" fill="var(--mute)">núcleo · ARN pol</text><text x="270" y="116" font-size="10" fill="var(--mute)">citoplasma · ribosoma</text>
+<path d="M40 60 C30 20 90 20 80 60" fill="none" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/><text x="60" y="16">Replicación</text>
+<path d="M200 100 C190 150 70 150 60 102" fill="none" stroke="#8a919c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="130" y="154" font-size="10" fill="var(--mute)">transcripción inversa (retrovirus)</text>
+</g></svg></div>
+<div class="facts">
+<div><b class="k">Expresión génica</b><p>Conjunto de procesos por los que la información del ADN se <b>transcribe</b> en ARN y se <b>traduce</b> en proteínas.</p></div>
+<div><b class="k">Gen</b><p>Fragmento de ADN con la información para una proteína concreta. Partes: <b>promotor</b> (donde se une la maquinaria para iniciar), <b>secuencia codificante</b> y <b>región de terminación</b>.</p></div>
+<div><b class="k">Tipos de genes</b><p><b>Constitutivos</b>: expresión constante de proteínas esenciales. <b>Inducibles / reprimibles</b>: se activan por la presencia de una molécula (ej. síntesis de oxitocina).</p></div>
+</div>
+</div>
+</section>
+
+<section id="transcripcion">
+<h2>Transcripción, etapa por etapa</h2>
+<p><b>Definición modelo:</b> la transcripción es la síntesis de una molécula de ARN monocatenaria a partir de una hebra molde de ADN, catalizada por la <b>ARN polimerasa</b>, uniendo ribonucleótidos (A, G, C, U) por complementariedad de bases, siempre en dirección <b>5'→3'</b>; ocurre en el <b>núcleo</b> en eucariotas y en el <b>citoplasma</b> en procariotas.</p>
+
+<div class="stage">
+<div><svg viewBox="0 0 400 120" role="img" aria-label="Hebra molde y hebra codificante">
+<g font-size="12" fill="currentColor">
+<text x="10" y="22" fill="var(--mute)">codificante (+)</text><text x="110" y="22" class="mono">5'- A T G G C T T T C -3'</text>
+<text x="10" y="50" fill="var(--m)">molde (−)</text><text x="110" y="50" class="mono" fill="var(--m)">3'- T A C C G A A A G -5'</text>
+<line x1="200" y1="58" x2="200" y2="80" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/><text x="210" y="74" font-size="10" fill="var(--mute)">ARN pol lee la molde 3'→5'</text>
+<text x="10" y="102" fill="var(--p)">ARNm</text><text x="110" y="102" class="mono" fill="var(--p)">5'- A U G G C U U U C -3'</text>
+</g></svg>
+<p class="cap">El ARN es complementario a la molde y tiene la misma secuencia que la codificante, con U en lugar de T.</p></div>
+<div class="facts">
+<h3>Antes de empezar: las dos hebras</h3>
+<div><b class="k">Qué hay que saber</b><ul><li>Solo <b>una</b> hebra actúa como molde: la <b>hebra molde (−)</b>.</li><li>El ARN tiene la secuencia de la <b>hebra codificante (+)</b> cambiando <b>T → U</b>.</li><li>Componentes: ADN molde (unidad de transcripción con promotor y terminador), ribonucleótidos trifosfato A, G, C, U, ARN polimerasa y factores de transcripción.</li></ul></div>
+<div><b class="k">Características</b><ul><li>Siempre 5'→3'. <b>No requiere cebador</b>. Sin corrección de errores (sin actividad exonucleasa).</li><li>Implica segmentos cortos (regiones codificantes), no necesariamente a la vez.</li><li>Ocurre <b>muchas veces</b> a lo largo de la vida de la célula.</li></ul></div>
+<div class="trap"><b class="k">Trampa</b><p>«El ARN es igual a la hebra molde con U»: falso, es igual a la <b>codificante</b>.</p></div>
+</div>
+</div>
+
+<div class="stage">
+<div><svg viewBox="0 0 400 150" role="img" aria-label="Promotores procariota y eucariota">
+<g font-size="11" fill="currentColor" text-anchor="middle">
+<text x="10" y="12" text-anchor="start" font-weight="700">Procariotas</text>
+<ellipse cx="140" cy="24" rx="62" ry="11" fill="var(--ok)" fill-opacity=".18" stroke="var(--ok)"/><text x="140" y="28">σ + ARN pol</text>
+<line x1="10" y1="48" x2="390" y2="48" stroke="var(--m)" stroke-width="3"/>
+<rect x="70" y="40" width="40" height="16" fill="var(--p)" fill-opacity=".35"/><text x="90" y="72">−35</text>
+<rect x="150" y="40" width="40" height="16" fill="var(--p)" fill-opacity=".35"/><text x="170" y="72">−10 (Pribnow)</text>
+<line x1="240" y1="38" x2="240" y2="58" stroke="currentColor" stroke-width="2"/><text x="240" y="32">+1</text>
+<line x1="250" y1="38" x2="320" y2="38" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>
+<text x="10" y="94" text-anchor="start" font-weight="700">Eucariotas</text>
+<ellipse cx="175" cy="106" rx="62" ry="11" fill="var(--ok)" fill-opacity=".18" stroke="var(--ok)"/><text x="175" y="110">FT + ARN pol II</text>
+<line x1="10" y1="128" x2="390" y2="128" stroke="var(--m)" stroke-width="3"/>
+<rect x="150" y="120" width="50" height="16" fill="var(--p)" fill-opacity=".35"/><text x="175" y="148">caja TATA (≈ −20)</text>
+<line x1="260" y1="118" x2="260" y2="138" stroke="currentColor" stroke-width="2"/><text x="272" y="114">+1</text>
+<line x1="270" y1="122" x2="335" y2="122" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>
+</g></svg>
+<p class="cap">FT = factores de transcripción. Juntos forman el complejo de inicio.</p></div>
+<div class="facts">
+<h3>1. Inicio</h3>
+<div><b class="k">Procariotas</b><ul><li>El <b>factor sigma (σ)</b>, subunidad de la ARN pol, reconoce el promotor en <b>−35 y −10</b> (caja de Pribnow).</li><li>La ARN pol desenrolla la doble hélice y une el primer nucleótido complementario a la molde.</li><li>Tras unos <b>10 nucleótidos</b>, σ se disocia y la ARN pol sigue sola.</li></ul></div>
+<div><b class="k">Eucariotas</b><ul><li>La ARN pol <b>no se une sola</b>: necesita <b>factores de transcripción</b>.</li><li>Reconocen la <b>caja TATA</b>, a unas −20 pb del inicio. Se forma el <b>complejo de inicio</b> (proteínas + ARN pol + factores adicionales).</li></ul></div>
+<div><b class="k">Palabras clave</b><div class="kw"><span>promotor</span><span>factor σ</span><span>−35 / −10</span><span>caja TATA</span><span>factores de transcripción</span><span>complejo de inicio</span><span>sin cebador</span></div></div>
+<div class="trap"><b class="k">Trampa</b><p>El promotor no se transcribe: indica <b>dónde empezar y en qué dirección</b> (qué hebra es la molde).</p></div>
+</div>
+</div>
+
+<div class="stage">
+<div><svg viewBox="0 0 400 190" role="img" aria-label="Burbuja de transcripción">
+<g font-size="11" fill="currentColor">
+<text x="150" y="14" text-anchor="middle" fill="var(--mute)">burbuja de transcripción</text>
+<line x1="300" y1="14" x2="370" y2="14" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/><text x="300" y="30" fill="var(--mute)">avance</text>
+<ellipse cx="210" cy="68" rx="78" ry="54" fill="var(--m)" fill-opacity=".08" stroke="var(--m)" stroke-dasharray="4 4"/>
+<path d="M10 60 H140 C160 60 165 34 185 34 H235 C255 34 260 60 280 60 H390" fill="none" stroke="#8a919c" stroke-width="3"/>
+<path d="M10 74 H140 C160 74 165 104 185 104 H235 C255 104 260 74 280 74 H390" fill="none" stroke="var(--m)" stroke-width="3"/>
+<path d="M240 97 H190 C168 97 150 128 120 148 C100 160 70 166 40 168" fill="none" stroke="var(--p)" stroke-width="3"/>
+<text x="210" y="72" text-anchor="middle" font-weight="700">ARN polimerasa</text>
+<text x="12" y="52" fill="var(--mute)">codificante (+)</text>
+<text x="12" y="92" fill="var(--m)">molde (−)</text>
+<text x="22" y="172" fill="var(--p)">5'</text><text x="246" y="94" fill="var(--p)">3'</text>
+<line x1="300" y1="140" x2="222" y2="100" stroke="#8a919c"/><text x="300" y="152">híbrido ADN/ARN ≈ 8 pb</text>
+<text x="110" y="184" fill="var(--p)">ARN naciente (5'→3')</text>
+</g></svg>
+<p class="cap">La hélice se desenrolla por delante y se reenrolla por detrás: puntos de superenrollamiento que resuelven las topoisomerasas.</p></div>
+<div class="facts">
+<h3>2. Elongación</h3>
+<div><b class="k">Qué pasa</b><ul><li>Se unen sucesivamente los ribonucleótidos, seleccionados por <b>apareamiento</b> con la hebra molde.</li><li>Se forma una <b>hélice híbrida ADN/ARN de ≈ 8 pb</b>.</li><li>La región con la ARN pol y el híbrido es la <b>burbuja de transcripción</b>.</li><li>El ARN se despega del molde y la doble hélice se vuelve a formar detrás. Superenrollamiento → <b>topoisomerasas</b>.</li></ul></div>
+<div><b class="k">Palabras clave</b><div class="kw"><span>5'→3'</span><span>complementariedad</span><span>híbrido ≈ 8 pb</span><span>burbuja de transcripción</span><span>topoisomerasas</span></div></div>
+</div>
+</div>
+
+<div class="stage">
+<div><svg viewBox="0 0 400 155" role="img" aria-label="Terminación con y sin rho">
+<g font-size="11" fill="currentColor">
+<text x="10" y="18" font-weight="700">Sin rho: horquilla</text>
+<path d="M20 120 H90 V68 A8 8 0 0 1 106 68 V120 H180" fill="none" stroke="var(--p)" stroke-width="3"/>
+<g stroke="#8a919c"><line x1="90" y1="80" x2="106" y2="80"/><line x1="90" y1="92" x2="106" y2="92"/><line x1="90" y1="104" x2="106" y2="104"/></g>
+<text x="114" y="62">horquilla</text>
+<text x="10" y="145" fill="var(--mute)">libera el ARN de la burbuja</text>
+<text x="215" y="18" font-weight="700">Con rho</text>
+<line x1="215" y1="120" x2="390" y2="120" stroke="var(--p)" stroke-width="3"/>
+<ellipse cx="360" cy="112" rx="28" ry="20" fill="var(--m)" fill-opacity=".15" stroke="var(--m)"/><text x="360" y="116" text-anchor="middle">pol</text>
+<circle cx="285" cy="108" r="13" fill="var(--ok)" fill-opacity=".25" stroke="var(--ok)"/><text x="285" y="112" text-anchor="middle">ρ</text>
+<line x1="300" y1="108" x2="328" y2="108" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>
+<text x="215" y="145" fill="var(--mute)">rho suelta la ARN pol</text>
+</g></svg>
+<p class="cap">En procariotas la señal de terminación es una secuencia palindrómica (sin rho) o la unión de la proteína rho.</p></div>
+<div class="facts">
+<h3>3. Terminación</h3>
+<div><b class="k">Procariotas</b><ul><li><b>Independiente de rho</b>: el ADN tiene una secuencia repetida en orientación inversa; al transcribirse forma una <b>horquilla</b> en el ARN que lo libera.</li><li><b>Dependiente de rho</b>: la proteína rho se une al ARN y provoca la liberación de la ARN pol.</li></ul></div>
+<div><b class="k">Eucariotas</b><ul><li><b>ARN pol II</b> (ARNm) transcribe <b>AAUAAA</b>: señal de corte. La pol se para y el híbrido se vuelve inestable.</li><li>Disociación del híbrido, la doble hélice se cierra, la ARN pol se suelta.</li><li><b>ARN pol I</b>: secuencia de terminación + proteínas auxiliares. <b>ARN pol III</b>: una serie de timinas (TTTTT).</li></ul></div>
+<div><b class="k">Palabras clave</b><div class="kw"><span>terminador</span><span>horquilla</span><span>rho</span><span>AAUAAA</span><span>disociación</span></div></div>
+</div>
+</div>
+
+<h3 style="margin-top:28px">Procariotas frente a eucariotas</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Aspecto</th><th>Procariotas</th><th>Eucariotas</th></tr></thead><tbody>
+<tr><td>Proceso</td><td>Simple</td><td>Complejo</td></tr>
+<tr><td>Dónde</td><td>Citoplasma</td><td>Núcleo</td></tr>
+<tr><td>Qué ADN</td><td>Se puede transcribir todo</td><td>Solo la eucromatina</td></tr>
+<tr><td>ARN polimerasa</td><td>Una sola (6 subunidades; σ hace de factor de transcripción)</td><td>Tres: I, II y III (&gt;10 subunidades) + numerosos factores de transcripción</td></tr>
+<tr><td>Promotor</td><td>−35 y −10 (Pribnow), reconocidos por σ</td><td>Caja TATA (≈ −20), reconocida por factores de transcripción</td></tr>
+<tr><td>Traducción</td><td>Empieza mientras se transcribe</td><td>El ARNm sale al citoplasma para traducirse</td></tr>
+<tr><td>Transcrito primario</td><td>Funcional, sin maduración</td><td>Sufre maduración en el núcleo</td></tr>
+<tr><td>ARNm</td><td>Policistrónico (varias cadenas)</td><td>Casi siempre monocistrónico (una cadena)</td></tr>
+<tr><td>Terminación</td><td>Secuencia palindrómica (sin rho) o proteína rho</td><td>Suele ser AAUAAA</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="maduracion">
+<h2>4. Maduración del ARNm (solo eucariotas)</h2>
+<div class="stage">
+<div><svg viewBox="0 0 400 160" role="img" aria-label="Maduración: capping, poliadenilación y splicing">
+<g font-size="11" fill="currentColor" text-anchor="middle">
+<text x="10" y="14" text-anchor="start" fill="var(--mute)">Transcrito primario (pre-ARNm)</text>
+<rect x="20" y="24" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="50" y="37">E1</text>
+<rect x="80" y="30" width="50" height="6" fill="#8a919c"/><text x="105" y="54" fill="var(--mute)">intrón</text>
+<rect x="130" y="24" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="160" y="37">E2</text>
+<rect x="190" y="30" width="50" height="6" fill="#8a919c"/><text x="215" y="54" fill="var(--mute)">intrón</text>
+<rect x="240" y="24" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="270" y="37">E3</text>
+<line x1="170" y1="60" x2="170" y2="94" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>
+<text x="180" y="82" text-anchor="start" fill="var(--mute)">capping · poli-A · splicing</text>
+<text x="10" y="104" text-anchor="start" fill="var(--mute)">ARNm maduro</text>
+<text x="10" y="127" text-anchor="start">5'</text>
+<circle cx="32" cy="122" r="9" fill="var(--ok)" fill-opacity=".35" stroke="var(--ok)"/><text x="32" y="126">G</text>
+<rect x="45" y="113" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="75" y="126">E1</text>
+<rect x="105" y="113" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="135" y="126">E2</text>
+<rect x="165" y="113" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="195" y="126">E3</text>
+<text x="230" y="126" text-anchor="start" class="mono">AAAA…A 3'</text>
+<text x="10" y="152" text-anchor="start" fill="var(--mute)">caperuza 5' (G modificada)</text>
+<text x="230" y="152" text-anchor="start" fill="var(--mute)">cola poli-A: 40-250 A</text>
+</g></svg></div>
+<div class="facts">
+<div><b class="k">Definición</b><p>Conjunto de reacciones que transforman el <b>transcrito primario</b> en ARN maduro. Tres procesos: <b>capping, poliadenilación y splicing</b>. Ocurre en el núcleo.</p></div>
+<div><b class="k">1. Capping (caperuza)</b><p>Se añade una <b>guanina modificada</b> en el extremo <b>5'</b>, <b>durante</b> la transcripción (cuando se han transcrito unos 20 nucleótidos). Protege el 5' de las exonucleasas 5'.</p></div>
+<div><b class="k">2. Poliadenilación</b><p>Cola de <b>40-250 adeninas</b> en el extremo <b>3'</b>. Evita que las exonucleasas 3' degraden la región codificante. Participan dos enzimas (una de reconocimiento y otra de adición).</p></div>
+<div><b class="k">3. Splicing (corte y empalme)</b><p>El gen tiene <b>exones</b> (codificantes) e <b>intrones</b> (no codificantes). El transcrito primario también los tiene: se <b>cortan y eliminan los intrones</b> y se <b>empalman los exones</b>.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>Se eliminan los <b>intrones</b>, no los exones. Y en procariotas <b>no hay</b> maduración.</p></div>
+</div>
+</div>
+<div class="stage">
+<div><svg viewBox="0 0 400 125" role="img" aria-label="Splicing alternativo">
+<g font-size="11" fill="currentColor" text-anchor="middle">
+<line x1="20" y1="24" x2="370" y2="24" stroke="#8a919c" stroke-width="3"/>
+<rect x="20" y="15" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="50" y="28">E1</text>
+<rect x="115" y="15" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="145" y="28">E2</text>
+<rect x="210" y="15" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="240" y="28">E3</text>
+<rect x="305" y="15" width="60" height="18" fill="var(--p)" fill-opacity=".35"/><text x="335" y="28">E4</text>
+<line x1="150" y1="40" x2="90" y2="66" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="250" y1="40" x2="300" y2="66" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="20" y="74" width="45" height="18" fill="var(--p)" fill-opacity=".35"/><text x="42" y="87">E1</text>
+<rect x="65" y="74" width="45" height="18" fill="var(--p)" fill-opacity=".35"/><text x="87" y="87">E2</text>
+<rect x="110" y="74" width="45" height="18" fill="var(--p)" fill-opacity=".35"/><text x="132" y="87">E4</text>
+<rect x="225" y="74" width="45" height="18" fill="var(--p)" fill-opacity=".35"/><text x="247" y="87">E1</text>
+<rect x="270" y="74" width="45" height="18" fill="var(--p)" fill-opacity=".35"/><text x="292" y="87">E3</text>
+<rect x="315" y="74" width="45" height="18" fill="var(--p)" fill-opacity=".35"/><text x="337" y="87">E4</text>
+<text x="87" y="114" fill="var(--ok)">→ proteína A</text><text x="292" y="114" fill="var(--ok)">→ proteína B</text>
+</g></svg></div>
+<div class="facts">
+<h3>Splicing alternativo</h3>
+<p>Los intrones y exones son una <b>ventaja</b>: con un mismo gen se producen <b>distintas versiones</b> del ARNm y, por tanto, <b>distintas proteínas</b>.</p>
+<div><b class="k">Frase modelo</b><p>«Gracias al splicing alternativo, combinando de forma distinta los exones de un mismo transcrito primario, un solo gen puede originar varias proteínas.»</p></div>
+</div>
+</div>
+<h3 style="margin-top:20px">Transcripción inversa</h3>
+<p>Síntesis de <b>ADN a partir de ARN</b>, en algunos virus (<b>retrovirus</b>) gracias a la <b>transcriptasa inversa</b>. Usa el ARN vírico como molde y un <b>ARNt vírico como cebador</b>. El ADN de doble cadena se <b>inserta en el genoma</b> de la célula para usar su maquinaria y sintetizar las proteínas víricas.</p>
+</section>
+
+<section id="arn">
+<h2>Tipos de ARN</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>ARN</th><th>Cantidad</th><th>Función</th><th>Detalles que puntúan</th></tr></thead><tbody>
+<tr><td><b>ARNm</b> (mensajero)</td><td>5 %</td><td>Molde con la información para sintetizar la proteína</td><td>El más grande y heterogéneo. Madura en eucariotas (splicing). Policistrónico (&gt;1 proteína) o monocistrónico (1 proteína, la mayoría en eucariotas).</td></tr>
+<tr><td><b>ARNr</b> (ribosómico)</td><td>80 %</td><td>Estructura de los ribosomas</td><td>Procariotas 23S, 16S, 5S. Eucariotas 28S, 18S, 5.8S, 5S. Algunos son catalizadores (<b>ribozimas</b>).</td></tr>
+<tr><td><b>ARNt</b> (transferencia)</td><td>15 %</td><td>Adaptador: lleva un aminoácido específico al ribosoma</td><td>Un ARNt por aminoácido. Lleva el <b>anticodón</b>, complementario al codón del ARNm.</td></tr>
+<tr><td><b>miARN</b> (microARN)</td><td></td><td>Bloquea la traducción del ARNm</td><td>Precursores del genoma que forman horquillas con complementariedad imperfecta. Procesado por <b>Drosha (núcleo)</b> y <b>Dicer (citoplasma)</b>. Una hebra entra en un complejo tipo RISC: inhibe la traducción o induce la degradación.</td></tr>
+<tr><td><b>siARN</b> (interferencia)</td><td></td><td>Corta el ARNm: no se produce la proteína</td><td>Bicatenario, perfectamente complementario, ≈ 20-21 nt con 2 nt desemparejados en cada 3'. Lo produce <b>Dicer</b>. La hebra antisentido guía al <b>RISC</b> hasta el ARNm complementario: silenciamiento génico.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="codigo">
+<h2>El código genético</h2>
+<p><b>Definición:</b> relación entre la secuencia de bases del ADN (o de su ARNm) y la secuencia de aminoácidos de las proteínas.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Característica</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td><b>Tripletes (codones)</b></td><td>Grupos de 3 bases; cada codón codifica un aminoácido concreto.</td></tr>
+<tr><td><b>Sin comas ni solapamientos</b></td><td>Se lee sin dejar espacios; cada nucleótido pertenece a un solo codón.</td></tr>
+<tr><td><b>Degenerado</b></td><td>Un aminoácido puede estar codificado por varios codones, excepto la metionina (Met).</td></tr>
+<tr><td><b>Universal</b></td><td>Casi todos los organismos usan los mismos codones, en procariotas y eucariotas, con algunas excepciones.</td></tr>
+</tbody></table></div>
+<p><b>Lectura:</b> siempre 5'→3', empieza en el codón de inicio <b>AUG (metionina)</b> y continúa sin pausas hasta un codón <b>STOP: UAA, UAG, UGA</b>.</p>
+<p class="note">Truco: degenerado ≠ ambiguo. Varios codones → un aminoácido, sí; un codón → varios aminoácidos, nunca.</p>
+</section>
+
+<section id="traduccion">
+<h2>Traducción, etapa por etapa</h2>
+<p><b>Definición modelo:</b> la traducción es la síntesis de una proteína a partir de un molde de <b>ARNm</b>, que se lee en dirección <b>5'→3'</b> en los <b>ribosomas</b>; los <b>ARNt</b> llevan los aminoácidos en el orden que indican los codones y se unen por <b>enlaces peptídicos</b>, de <b>N-terminal a C-terminal</b>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Maquinaria</th><th>Papel</th></tr></thead><tbody>
+<tr><td>ARNm</td><td>Determina la secuencia de aminoácidos de la proteína</td></tr>
+<tr><td>ARNt</td><td>Vínculo entre ARNm y aminoácidos (anticodón ↔ codón)</td></tr>
+<tr><td>Ribosoma</td><td>Donde se lleva a cabo la traducción. Sitio <b>A</b> (aminoacil): entrada de los aminoacil-ARNt. Sitio <b>P</b> (peptidil): ARNt con la cadena en crecimiento; enlace peptídico. Sitio <b>E</b> (exit): salida del ARNt vacío.</td></tr>
+</tbody></table></div>
+<div class="rib" id="rib"></div>
+<div class="stage" style="border-top:0">
+<div class="facts">
+<div><b class="k">1. Inicio (procariotas)</b><ol style="margin:2px 0;padding-left:20px"><li>Unión del ARNm a la <b>subunidad pequeña</b>.</li><li>Unión del <b>ARNt iniciador</b> (Met) al <b>sitio P</b>.</li><li>Unión de la <b>subunidad grande</b>.</li></ol><p>Regulado por <b>factores de inicio</b>.</p></div>
+<div><b class="k">2. Elongación</b><ol style="margin:2px 0;padding-left:20px"><li>Entra el aminoacil-ARNt siguiente en el <b>sitio A</b>.</li><li>Se forma el <b>enlace peptídico</b> (sitio P, según el curso).</li><li><b>Translocación</b>: el ribosoma avanza un codón. A queda vacío, P lleva la cadena, el ARNt sin aminoácido sale por E.</li></ol></div>
+<div><b class="k">3. Terminación</b><ol style="margin:2px 0;padding-left:20px"><li>Llega al sitio A un codón que ningún ARNt reconoce: <b>codón STOP</b>.</li><li>Un <b>factor de liberación</b> (proteína) se une al sitio A y libera la cadena.</li><li>Se separan las subunidades.</li></ol></div>
+</div>
+<div class="facts">
+<div><b class="k">Eucariotas: qué cambia</b><ul><li>Ocurre <b>tras la maduración</b>; el ARNm maduro <b>sale del núcleo</b> al citoplasma.</li><li>Inicio más complicado: <b>12 factores de inicio (eIF)</b>.</li><li>Elongación y terminación <b>similares</b> a procariotas.</li><li>Todo muy controlado para no traducir ARNm dañado.</li></ul></div>
+<div><b class="k">Después de la traducción</b><ul><li><b>Polirribosomas</b>: en cuanto un ribosoma deja espacio en el 5', se une otro y sintetiza otra cadena a la vez.</li><li>Los polipéptidos son plegados por <b>chaperonas</b>.</li><li><b>Modificaciones postraduccionales</b>: fosforilaciones, puentes disulfuro, unión con otras subunidades…</li></ul></div>
+<div><b class="k">Palabras clave</b><div class="kw"><span>ribosoma</span><span>ARNt / anticodón</span><span>codón AUG</span><span>sitios A, P, E</span><span>enlace peptídico</span><span>translocación</span><span>codón STOP</span><span>factor de liberación</span><span>N-ter → C-ter</span><span>polirribosoma</span></div></div>
+<div class="trap"><b class="k">Trampa</b><p>El ARNt <b>iniciador</b> entra en <b>P</b>; todos los demás entran en <b>A</b>. Ningún ARNt reconoce el STOP.</p></div>
+</div>
+</div>
+<svg viewBox="0 0 400 115" role="img" aria-label="Polirribosoma" style="max-width:520px;width:100%;height:auto;display:block;color:var(--ink)" id="poly"></svg>
+</section>
+
+<section id="comparar">
+<h2>Replicación, transcripción y traducción</h2>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Replicación (T8)</th><th>Transcripción (T9)</th><th>Traducción (T10)</th></tr></thead><tbody>
+<tr><td>Qué se sintetiza</td><td>ADN</td><td>ARN</td><td>Proteína</td></tr>
+<tr><td>Molde</td><td>Las dos hebras de ADN</td><td>Una hebra de ADN (molde) de un gen</td><td>ARNm</td></tr>
+<tr><td>Enzima / maquinaria</td><td>ADN polimerasa (+ helicasa, primasa, ligasa)</td><td>ARN polimerasa (+ factores de transcripción)</td><td>Ribosoma + ARNt</td></tr>
+<tr><td>Cebador</td><td>Sí</td><td>No</td><td>No (empieza en AUG)</td></tr>
+<tr><td>Dirección</td><td>5'→3'</td><td>5'→3'</td><td>ARNm leído 5'→3'; proteína N-ter → C-ter</td></tr>
+<tr><td>Corrección de errores</td><td>Sí (exonucleasa)</td><td>No</td><td>Control para no traducir ARNm dañado</td></tr>
+<tr><td>Dónde (eucariotas)</td><td>Núcleo</td><td>Núcleo</td><td>Citoplasma (ribosomas)</td></tr>
+<tr><td>Cuándo</td><td>Fase S, una vez por ciclo</td><td>Muchas veces en la vida de la célula</td><td>Muchas veces</td></tr>
+<tr><td>Monómeros</td><td>Desoxirribonucleótidos (A, T, C, G)</td><td>Ribonucleótidos (A, U, C, G)</td><td>Aminoácidos</td></tr>
+<tr><td>Producto</td><td>2 moléculas de ADN (semiconservativa)</td><td>ARN monocatenario</td><td>Cadena polipeptídica</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="mutaciones">
+<h2>Alteraciones de la información: mutaciones</h2>
+<p>Una <b>mutación</b> es una alteración del ADN o del ARN. Puede ser beneficiosa o perjudicial; si afecta a un gen esencial puede ser letal (impide sintetizar una proteína vital o la produce defectuosa).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tipo</th><th>Qué cambia</th><th>Ejemplos / consecuencias</th></tr></thead><tbody>
+<tr><td><b>Génica (puntual)</b></td><td>La secuencia de un gen</td><td><b>Sustitución</b> de una base: <b>cambio de aminoácido</b>, <b>sin sentido</b> (aparece un codón STOP: proteína más corta) o <b>silenciosa</b> (otro codón del mismo aminoácido, gracias a la degeneración). <b>Inserción o deleción</b> de 1-2 nucleótidos: <b>cambio en la pauta de lectura</b>, cadena de tamaño distinto (la nueva pauta puede contener un STOP).</td></tr>
+<tr><td><b>Cromosómica</b></td><td>La estructura de un cromosoma (segmentos largos)</td><td>Inserciones o deleciones, duplicaciones, inversiones, traslocaciones. Pueden afectar a muchos genes.</td></tr>
+<tr><td><b>Genómica</b></td><td>El número de cromosomas</td><td>Aneuploidía: síndrome de Down (trisomía del 21).</td></tr>
+</tbody></table></div>
+<p class="note">Todas pueden afectar también a zonas no codificantes (promotores, intrones).</p>
+<div class="tpl" style="margin-top:14px">
+<p><em>Ejemplo clínico: distrofia muscular de Duchenne</em></p>
+<p>Mutación en el gen de la <b>distrofina</b>, proteína que conecta la fibra muscular con la matriz extracelular. Sin ella, las fibras se dañan con cada contracción y no se reparan: pérdida progresiva de masa y fuerza; con el tiempo afecta a la respiración y al corazón.</p>
+<p>El gen está en el <b>cromosoma X</b>, es uno de los más grandes (<b>79 exones</b>) y por eso es muy propenso a mutaciones.</p>
+<p>Fisioterapia: mantener movilidad y función, minimizar contracturas, mejorar la calidad de vida: ejercicio de bajo impacto (natación, estiramientos suaves), terapia respiratoria y órtesis.</p>
+</div>
+</section>
+
+<section id="ejercicio">
+<h2>Ejercicio de secuencias (infinito)</h2>
+<p>Reglas: la hebra molde se escribe 3'→5' y el ARNm 5'→3'; separa en tripletes; empieza en <b>AUG</b>; para en el primer <b>STOP</b>. El anticodón se escribe 3'→5' debajo de su codón.</p>
+<div class="box">
+<p style="margin-top:0" id="exq"></p>
+<div class="seq" id="exgiven"></div>
+<ol style="padding-left:20px"><li>Escribe la otra hebra de ADN.</li><li>Escribe el ARNm (5'→3').</li><li>Escribe los anticodones de los ARNt.</li><li>Escribe la secuencia de aminoácidos (N-ter → C-ter).</li></ol>
+<details><summary>Ver la solución</summary><div class="scroll"><table class="seq" id="exsol"></table></div></details>
+<p id="mutq" style="margin-bottom:6px"></p>
+<details><summary>Ver la solución de la mutación</summary><div id="mutsol"></div></details>
+<div class="chips"><button id="exnext">Nuevo ejercicio</button></div>
+</div>
+</section>
+
+<section id="vf">
+<h2>60 V/F justificados</h2>
+<div class="chips" id="vfchips"></div>
+<div class="box vf">
+<p class="note" id="vftopic" style="margin-top:0"></p>
+<p style="font-size:18px"><b id="vfs"></b></p>
+<div class="chips"><button id="vfV">Verdadero</button><button id="vfF">Falso</button></div>
+<div id="vfr"></div>
+<div class="chips"><button id="vfnext">Otra</button><span class="note" id="vfsc" style="align-self:center"></span></div>
+</div>
+<details><summary>Ver las 60 con su justificación</summary><div class="scroll"><table class="stack"><thead><tr><th>Afirmación</th><th>V/F</th><th>Justificación</th></tr></thead><tbody id="vfall"></tbody></table></div></details>
+</section>
+
+<section id="preguntas">
+<h2>Preguntas tipo con respuesta modelo</h2>
+<p>Intenta responder por escrito antes de abrir.</p>
+<div id="pq"></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+// --- ribosoma ---
+function rib(t,s){
+ const X={E:160,P:215,A:270};
+ let g=`<text x="10" y="16" font-size="12" font-weight="700">${t}</text>
+ <rect x="125" y="28" width="180" height="94" rx="30" fill="var(--m)" fill-opacity=".08" stroke="var(--m)"/>
+ <rect x="125" y="126" width="180" height="30" rx="14" fill="var(--m)" fill-opacity=".08" stroke="var(--m)"/>
+ <line x1="20" y1="140" x2="380" y2="140" stroke="var(--p)" stroke-width="3"/><text x="8" y="144" font-size="10" fill="var(--p)">5'</text><text x="384" y="144" font-size="10" fill="var(--p)">3'</text>`;
+ for(const k of ['E','P','A']){g+=`<text x="${X[k]}" y="44" font-size="12" text-anchor="middle" fill="var(--mute)">${k}</text>`;
+  const c=s.cod&&s.cod[k];if(c)g+=`<text x="${X[k]}" y="176" font-size="11" text-anchor="middle" class="mono" fill="var(--p)">${c}</text>`;
+  const r=s[k];if(!r)continue;
+  if(r==='FL'){g+=`<rect x="${X[k]-16}" y="72" width="32" height="56" rx="6" fill="var(--ok)" fill-opacity=".25" stroke="var(--ok)"/><text x="${X[k]}" y="104" font-size="10" text-anchor="middle">FL</text>`;continue}
+  g+=`<rect x="${X[k]-11}" y="74" width="22" height="58" rx="4" fill="none" stroke="currentColor"/>`;
+  const chain=(r.aa?[r.aa]:[]).concat(r.ch||[]);
+  chain.forEach((a,i)=>{const cx=X[k]-i*18,cy=64-i*9;g+=`<circle cx="${cx}" cy="${cy}" r="9" fill="var(--ok)" fill-opacity=".3" stroke="var(--ok)"/><text x="${cx}" y="${cy+3}" font-size="7" text-anchor="middle">${a}</text>`});
+ }
+ return `<svg viewBox="0 0 400 185" role="img" aria-label="${t}"><g fill="currentColor">${g}</g></svg>`;
+}
+const R=[
+ ['1. Inicio',{P:{aa:'Met'},cod:{P:'AUG',A:'GCU'}},'ARNm + subunidad pequeña; ARNt iniciador (Met) en P; se une la subunidad grande. A vacío.'],
+ ['2. Entra un aminoacil-ARNt en A',{P:{aa:'Met'},A:{aa:'Ala'},cod:{P:'AUG',A:'GCU'}},'El anticodón del ARNt se aparea con el codón del sitio A.'],
+ ['3. Enlace peptídico',{P:{},A:{aa:'Ala',ch:['Met']},cod:{P:'AUG',A:'GCU'}},'Met se une a Ala por enlace peptídico: la cadena pasa al ARNt del sitio A.'],
+ ['4. Translocación',{E:{},P:{aa:'Ala',ch:['Met']},cod:{E:'AUG',P:'GCU',A:'UUC'}},'El ribosoma avanza un codón: A vacío, P con la cadena, el ARNt vacío sale por E.'],
+ ['5. Terminación',{P:{aa:'Phe',ch:['Ala','Met']},A:'FL',cod:{P:'UUC',A:'UAA'}},'Codón STOP en A: ningún ARNt lo reconoce; el factor de liberación (FL) suelta la cadena.']
+];
+$('rib').innerHTML=R.map(([t,s,c])=>`<figure>${rib(t,s)}<figcaption>${c}</figcaption></figure>`).join('');
+// polirribosoma
+{let g='<g fill="currentColor"><line x1="20" y1="88" x2="380" y2="88" stroke="var(--p)" stroke-width="3"/><text x="6" y="92" font-size="10" fill="var(--p)">5\'</text><text x="384" y="92" font-size="10" fill="var(--p)">3\'</text>';
+ [[90,1],[170,3],[250,5],[330,7]].forEach(([x,n])=>{g+=`<ellipse cx="${x}" cy="76" rx="26" ry="16" fill="var(--m)" fill-opacity=".12" stroke="var(--m)"/>`;
+  for(let i=0;i<n;i++)g+=`<circle cx="${x+(i%2?6:-6)}" cy="${54-i*7}" r="4" fill="var(--ok)" fill-opacity=".5"/>`});
+ g+='<text x="20" y="110" font-size="11" fill="var(--mute)">Polirribosoma: varios ribosomas sobre un ARNm; la cadena es más larga cuanto más cerca del 3\' →</text></g>';
+ $('poly').innerHTML=g}
+
+// --- código genético ---
+const B='UCAG',AA1='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+const N3={F:'Phe',L:'Leu',S:'Ser',Y:'Tyr',C:'Cys',W:'Trp',P:'Pro',H:'His',Q:'Gln',R:'Arg',I:'Ile',M:'Met',T:'Thr',N:'Asn',K:'Lys',V:'Val',A:'Ala',D:'Asp',E:'Glu',G:'Gly','*':'STOP'};
+const aa=c=>N3[AA1[B.indexOf(c[0])*16+B.indexOf(c[1])*4+B.indexOf(c[2])]];
+const ALL=[];for(const a of B)for(const b of B)for(const c of B)ALL.push(a+b+c);
+const SENSE=ALL.filter(c=>aa(c)!=='STOP'),STOPS=ALL.filter(c=>aa(c)==='STOP');
+console.assert(aa('AUG')==='Met'&&aa('UGG')==='Trp'&&STOPS.join()==='UAA,UAG,UGA'&&ALL.filter(c=>aa(c)==='Met').length===1,'código genético');
+const cD={A:'T',T:'A',G:'C',C:'G'},cR={A:'U',U:'A',G:'C',C:'G'};
+const toDNA=s=>s.replace(/U/g,'T'),comp=(s,m)=>[...s].map(b=>m[b]).join('');
+const tri=s=>s.match(/.{1,3}/g)||[];
+function translate(rna){const i=rna.indexOf('AUG');if(i<0)return{p:[],stop:false};const p=[];
+ for(let j=i;j+3<=rna.length;j+=3){const a=aa(rna.slice(j,j+3));if(a==='STOP')return{p,stop:true};p.push(a)}return{p,stop:false}}
+
+function newEx(){
+ const n=4+Math.floor(Math.random()*3);
+ const cod=['AUG',...Array.from({length:n},()=>pick(SENSE)),pick(STOPS)];
+ const rna=cod.join(''),codif=toDNA(rna),molde=comp(codif,cD);
+ const given=pick(['molde','codif','rna']);
+ const G={molde:['la hebra <b>molde</b> de ADN',`3'- ${tri(molde).join(' ')} -5'`],codif:['la hebra <b>codificante</b> de ADN',`5'- ${tri(codif).join(' ')} -3'`],rna:['el <b>ARNm</b>',`5'- ${tri(rna).join(' ')} -3'`]};
+ $('exq').innerHTML=`Te dan ${G[given][0]}:`;$('exgiven').textContent=G[given][1];
+ const rows=[['ADN codificante 5\'→3\'',tri(codif)],['ADN molde 3\'→5\'',tri(molde)],['ARNm 5\'→3\'',cod],['Anticodón ARNt 3\'→5\'',cod.map(c=>aa(c)==='STOP'?'—':comp(c,cR))],['Aminoácido',cod.map(c=>aa(c))]];
+ $('exsol').innerHTML=rows.map(([h,a])=>`<tr><th>${h}</th>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+`<tr><td colspan="${cod.length+1}" class="note">Proteína: N- ${translate(rna).p.join('-')} -C</td></tr>`;
+ // mutación (nunca en el AUG ni en el STOP)
+ const type=pick(['sus','sus','sus','ins','del']);const k=1+Math.floor(Math.random()*n),pos=k*3+Math.floor(Math.random()*3);
+ const old=rna[pos];let mut,desc;
+ if(type==='sus'){const nb=pick([...'ACGU'].filter(b=>b!==old));mut=rna.slice(0,pos)+nb+rna.slice(pos+1);desc=`<b>sustitución</b> de la base n.º ${pos+1} del ARNm (${old} → ${nb}), en el codón ${k+1}`}
+ else if(type==='ins'){const nb=pick([...'ACGU']);mut=rna.slice(0,pos)+nb+rna.slice(pos);desc=`<b>inserción</b> de una ${nb} delante de la base n.º ${pos+1} del ARNm (codón ${k+1})`}
+ else{mut=rna.slice(0,pos)+rna.slice(pos+1);desc=`<b>deleción</b> de la base n.º ${pos+1} del ARNm (${old}, codón ${k+1})`}
+ $('mutq').innerHTML=`<b>Mutación:</b> se produce una ${desc}. ¿Qué tipo de mutación es y qué le pasa a la proteína?`;
+ const t0=translate(rna),t1=translate(mut);let cls;
+ if(type==='sus'){const a0=aa(cod[k]),c1=mut.slice(k*3,k*3+3),a1=aa(c1);
+  cls=a1===a0?`<b>Mutación silenciosa</b>: ${cod[k]} → ${c1} siguen codificando ${a0} (el código es degenerado). La proteína no cambia.`
+  :a1==='STOP'?`<b>Mutación sin sentido</b>: ${cod[k]} → ${c1} es un codón STOP. La traducción se para antes: proteína truncada (${t1.p.length} aminoácidos en vez de ${t0.p.length}).`
+  :`<b>Cambio de un aminoácido</b>: ${cod[k]} → ${c1}, ${a0} → ${a1}. El resto de la proteína no cambia.`}
+ else cls=`<b>Cambio en la pauta de lectura</b> (${type==='ins'?'inserción':'deleción'} de 1 nucleótido): los codones desde la mutación se leen desplazados y cambian los aminoácidos; ${t1.stop?'el STOP aparece en otra posición':'el STOP desaparece de la secuencia mostrada'}: cadena de tamaño distinto.`;
+ $('mutsol').innerHTML=`<p class="mono" style="overflow-x:auto;white-space:nowrap">ARNm mutado: 5'- ${tri(mut).map((c,i)=>i===k?`<mark>${c}</mark>`:c).join(' ')} -3'</p><p>Proteína original: N- ${t0.p.join('-')} -C<br>Proteína mutada: N- ${t1.p.join('-')}${t1.stop?'':' …'} -C</p><p>${cls}</p>`;
+ for(const d of document.querySelectorAll('#ejercicio details'))d.open=false;
+}
+$('exnext').addEventListener('click',newEx);newEx();
+
+// --- V/F ---
+const TOP={tr:'Transcripción',mad:'Maduración',arn:'Tipos de ARN',cod:'Código genético',trad:'Traducción',mut:'Mutaciones y genes'};
+const VF=[
+['tr','La transcripción necesita un cebador para empezar.',0,'La ARN polimerasa no requiere cebador: se une al promotor. Quien necesita cebador es la ADN polimerasa (replicación).'],
+['tr','La ARN polimerasa sintetiza el ARN en dirección 5\'→3\'.',1,'Siempre 5\'→3\', leyendo la hebra molde en sentido 3\'→5\'.'],
+['tr','Las dos hebras del ADN se transcriben a la vez.',0,'Solo una hebra actúa como molde: la hebra molde (−).'],
+['tr','El ARN tiene la misma secuencia que la hebra molde, cambiando T por U.',0,'Es complementario a la molde; tiene la secuencia de la hebra codificante (+) con U en lugar de T.'],
+['tr','La ARN polimerasa corrige sus propios errores.',0,'No tiene actividad exonucleasa: no corrige errores.'],
+['tr','En eucariotas la transcripción ocurre en el núcleo.',1,'En eucariotas en el núcleo; en procariotas en el citoplasma.'],
+['tr','En procariotas la transcripción ocurre en el núcleo.',0,'Las procariotas no tienen núcleo: ocurre en el citoplasma.'],
+['tr','En procariotas el factor sigma reconoce el promotor en −35 y −10.',1,'σ, subunidad de la ARN pol, reconoce −35 y −10 (caja de Pribnow).'],
+['tr','El factor sigma permanece unido a la ARN polimerasa durante toda la elongación.',0,'Se disocia cuando se han sintetizado unos 10 nucleótidos.'],
+['tr','En eucariotas la ARN polimerasa se une sola al promotor.',0,'Necesita factores de transcripción que reconocen la caja TATA y forman el complejo de inicio.'],
+['tr','La caja TATA está a unas −20 pb del inicio de la transcripción.',1,'Según el curso, a unas −20 pb; allí se une el complejo de factores y la ARN pol.'],
+['tr','En la burbuja de transcripción se forma un híbrido ADN/ARN de unos 8 pb.',1,'La región con la ARN pol y la hélice híbrida de ≈ 8 pb es la burbuja de transcripción.'],
+['tr','El superenrollamiento que provoca el avance de la burbuja lo resuelven las topoisomerasas.',1,'El ADN se desenrolla delante y se reenrolla detrás: superenrollamiento → topoisomerasas.'],
+['tr','La terminación independiente de rho se debe a una horquilla en el ARN.',1,'Una secuencia repetida invertida forma una horquilla que libera el ARN de la burbuja.'],
+['tr','En eucariotas la secuencia AAUAAA actúa como señal de corte del ARNm (ARN pol II).',1,'Al transcribir AAUAAA la pol II se para y el híbrido se vuelve inestable.'],
+['tr','La ARN pol III se detiene al reconocer una serie de timinas en el ADN.',1,'Pol III reconoce secuencias simples como TTTTT.'],
+['tr','Las procariotas tienen tres ARN polimerasas.',0,'Tienen una sola (6 subunidades). Las eucariotas tienen tres: I, II y III.'],
+['tr','En procariotas el ARNm empieza a traducirse mientras se transcribe.',1,'No hay núcleo que separe los dos procesos.'],
+['tr','La transcripción ocurre una sola vez en la vida de la célula.',0,'Ocurre múltiples veces; la que ocurre una vez por ciclo es la replicación.'],
+['tr','En eucariotas se puede transcribir todo el ADN.',0,'Solo se transcribe la eucromatina; en procariotas se puede transcribir todo.'],
+['mad','La maduración del ARNm ocurre en procariotas y en eucariotas.',0,'Solo en eucariotas; en procariotas el transcrito primario ya es funcional.'],
+['mad','El capping añade una guanina modificada en el extremo 3\'.',0,'La caperuza va en el extremo 5\'; en el 3\' va la cola poli-A.'],
+['mad','El capping se hace cuando el ARN ya está terminado.',0,'Ocurre durante la transcripción, cuando se han transcrito unos 20 nucleótidos.'],
+['mad','La cola poli-A tiene entre 40 y 250 adeninas y protege el extremo 3\'.',1,'Evita que las exonucleasas 3\' degraden la región codificante.'],
+['mad','El splicing elimina los exones y une los intrones.',0,'Al revés: corta y elimina los intrones (no codificantes) y empalma los exones.'],
+['mad','El splicing alternativo permite obtener varias proteínas de un mismo gen.',1,'Combinando distintos exones se obtienen distintos ARNm y proteínas.'],
+['mad','El transcrito primario eucariota es funcional sin maduración.',0,'Debe madurar (capping, poli-A, splicing) en el núcleo.'],
+['arn','El ARN ribosómico es el más abundante de la célula.',1,'ARNr 80 %, ARNt 15 %, ARNm 5 %.'],
+['arn','El ARN mensajero es el ARN más abundante.',0,'Solo el 5 %; es el más grande y heterogéneo.'],
+['arn','El ARNt lleva el codón.',0,'Lleva el anticodón; el codón está en el ARNm.'],
+['arn','La mayoría de los ARNm eucariotas son policistrónicos.',0,'Son monocistrónicos (una proteína); los policistrónicos son típicos de procariotas.'],
+['arn','Algunos ARNr actúan como catalizadores (ribozimas).',1,'Catalizan la síntesis de proteínas.'],
+['arn','El siARN es un ARN bicatenario de unos 20-21 nt que corta el ARNm.',1,'Lo produce Dicer; guía al complejo RISC hasta el ARNm complementario.'],
+['arn','El miARN es procesado por Drosha en el citoplasma y Dicer en el núcleo.',0,'Al revés: Drosha en el núcleo y Dicer en el citoplasma.'],
+['cod','El código genético es degenerado.',1,'Un aminoácido puede tener varios codones, excepto la metionina.'],
+['cod','Un mismo codón puede codificar varios aminoácidos.',0,'Cada codón codifica un único aminoácido; degenerado no significa ambiguo.'],
+['cod','Los codones se solapan.',0,'Sin comas ni solapamientos: cada nucleótido pertenece a un solo codón.'],
+['cod','AUG es el codón de inicio y codifica metionina.',1,'La traducción siempre empieza en AUG (Met).'],
+['cod','UAA, UAG y UGA codifican aminoácidos poco frecuentes.',0,'Son codones STOP: ningún ARNt los reconoce.'],
+['cod','El código genético es universal sin ninguna excepción.',0,'Casi universal: existen algunas excepciones.'],
+['trad','El ARNm se lee 5\'→3\' y la proteína se sintetiza de N-terminal a C-terminal.',1,'Las dos direcciones son fijas.'],
+['trad','Los aminoacil-ARNt entran en el ribosoma por el sitio P.',0,'Entran por el sitio A (aminoacil); solo el ARNt iniciador ocupa directamente el P.'],
+['trad','El ARNt iniciador se coloca en el sitio A.',0,'Se une al sitio P.'],
+['trad','El ARNt sin aminoácido sale por el sitio E.',1,'E = exit.'],
+['trad','En la terminación un ARNt reconoce el codón STOP.',0,'Ningún ARNt lo reconoce: un factor de liberación (proteína) se une al sitio A.'],
+['trad','En la translocación el ribosoma avanza un codón sobre el ARNm.',1,'A queda vacío, P lleva la cadena y el ARNt vacío pasa a E.'],
+['trad','La iniciación eucariota implica 12 factores de inicio (eIF).',1,'Es más complicada que la procariota.'],
+['trad','La elongación y la terminación son muy diferentes en procariotas y eucariotas.',0,'Son similares; la diferencia principal está en el inicio.'],
+['trad','Un mismo ARNm puede ser traducido a la vez por varios ribosomas.',1,'Polirribosoma: cada ribosoma sintetiza su propia cadena.'],
+['trad','Las chaperonas forman los enlaces peptídicos.',0,'El enlace se forma en el ribosoma; las chaperonas pliegan el polipéptido.'],
+['trad','En eucariotas la traducción ocurre antes de la maduración del ARNm.',0,'Ocurre tras la maduración, cuando el ARNm maduro sale al citoplasma.'],
+['mut','Una mutación silenciosa cambia el aminoácido.',0,'El nuevo codón codifica el mismo aminoácido (código degenerado).'],
+['mut','Una mutación sin sentido crea un codón STOP y da una proteína más corta.',1,'La traducción se detiene antes.'],
+['mut','La inserción de un nucleótido cambia la pauta de lectura.',1,'Todos los codones siguientes se leen desplazados.'],
+['mut','El síndrome de Down es una mutación cromosómica.',0,'Es genómica: altera el número de cromosomas (trisomía 21).'],
+['mut','El gen de la distrofina está en el cromosoma X.',1,'Es uno de los genes más grandes (79 exones), muy propenso a mutaciones.'],
+['mut','Las mutaciones solo tienen efecto si afectan a regiones codificantes.',0,'También pueden afectar a promotores o intrones.'],
+['mut','La transcriptasa inversa sintetiza ARN a partir de ADN.',0,'Sintetiza ADN a partir de ARN (retrovirus), con un ARNt vírico como cebador.'],
+['mut','Los genes constitutivos solo se expresan en presencia de una molécula inductora.',0,'Se expresan de forma constante; los inducibles dependen de una molécula (ej. oxitocina).'],
+['mut','Un gen tiene promotor, secuencia codificante y región de terminación.',1,'Son las tres partes de un gen según el curso.']
+];
+console.assert(VF.length===60,'60 V/F');
+let cur='all',vq,vok=0,vtot=0,vdone=false;
+const pool=()=>VF.filter(v=>cur==='all'||v[0]===cur);
+$('vfchips').innerHTML=[['all','Todas'],...Object.entries(TOP)].map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===cur}">${n}</button>`).join('');
+$('vfchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;for(const c of $('vfchips').children)c.setAttribute('aria-pressed',c.dataset.g===cur);vfNext()});
+function vfNext(){vq=pick(pool());vdone=false;$('vftopic').textContent=TOP[vq[0]];$('vfs').textContent=vq[1];$('vfr').innerHTML=''}
+function vfAns(v){if(vdone)return;vdone=true;vtot++;const good=v===vq[2];if(good)vok++;
+ $('vfr').innerHTML=`<p><span class="${good?'V':'F'}">${good?'Correcto':'Incorrecto'}</span> · es <b>${vq[2]?'Verdadero':'Falso'}</b>. ${vq[3]}</p>`;$('vfsc').textContent=`${vok} / ${vtot}`}
+$('vfV').addEventListener('click',()=>vfAns(1));$('vfF').addEventListener('click',()=>vfAns(0));$('vfnext').addEventListener('click',vfNext);vfNext();
+$('vfall').innerHTML=VF.map(v=>`<tr><td>${v[1]}</td><td class="${v[2]?'V':'F'}">${v[2]?'V':'F'}</td><td>${v[3]}</td></tr>`).join('');
+
+// --- preguntas tipo ---
+const PQ=[
+['Define transcripción y describe sus etapas en eucariotas.',['La transcripción es la síntesis de un ARN monocatenario a partir de la hebra molde de un gen, catalizada por la ARN polimerasa, uniendo ribonucleótidos (A, G, C, U) por complementariedad, en dirección 5\'→3\' y sin cebador; en eucariotas ocurre en el núcleo.','<b>Inicio:</b> los factores de transcripción reconocen la caja TATA (≈ −20 pb) y reclutan a la ARN pol II: complejo de inicio. La doble hélice se abre.','<b>Elongación:</b> la ARN pol añade nucleótidos complementarios a la molde; se forma un híbrido ADN/ARN de ≈ 8 pb dentro de la burbuja de transcripción; las topoisomerasas resuelven el superenrollamiento.','<b>Terminación:</b> al transcribir AAUAAA la pol II se para, el híbrido se vuelve inestable, se disocia y la ARN pol se libera.','<b>Maduración:</b> capping 5\', cola poli-A 3\' y splicing de intrones; el ARNm maduro sale al citoplasma.']],
+['Cita y explica cuatro diferencias entre la transcripción procariota y eucariota.',['En procariotas ocurre en el citoplasma; en eucariotas en el núcleo.','Procariotas: una sola ARN pol (σ reconoce −35/−10); eucariotas: tres ARN pol (I, II, III) que necesitan factores de transcripción (caja TATA).','En procariotas el transcrito primario es funcional y se traduce mientras se transcribe; en eucariotas debe madurar y salir al citoplasma.','Procariotas: ARNm policistrónico; eucariotas: casi siempre monocistrónico.','Terminación: procariotas por horquilla (sin rho) o por rho; eucariotas suele ser AAUAAA.']],
+['Explica la maduración del ARNm y la función de cada proceso.',['Solo ocurre en eucariotas, en el núcleo, y convierte el transcrito primario en ARNm maduro.','<b>Capping:</b> guanina modificada en el 5\', añadida durante la transcripción (~20 nt); protege de las exonucleasas 5\'.','<b>Poliadenilación:</b> cola de 40-250 A en el 3\'; protege la región codificante de las exonucleasas 3\'.','<b>Splicing:</b> se cortan los intrones y se empalman los exones. El splicing alternativo permite obtener varias proteínas de un mismo gen.']],
+['Diferencias entre replicación y transcripción.',['Producto: la replicación sintetiza ADN; la transcripción, ARN.','Molde: las dos hebras en la replicación; una sola hebra (molde) de un gen en la transcripción.','Enzima: ADN polimerasa (necesita cebador y corrige errores) frente a ARN polimerasa (sin cebador, sin corrección).','Momento: la replicación una vez por ciclo (fase S); la transcripción muchas veces.','Monómeros: desoxirribonucleótidos con T frente a ribonucleótidos con U. Las dos van en dirección 5\'→3\'.']],
+['Describe las características del código genético.',['Es la relación entre la secuencia de bases del ARNm y la de aminoácidos.','Tripletes: cada codón de 3 bases codifica un aminoácido.','Sin comas ni solapamientos: se lee de forma continua y cada nucleótido pertenece a un solo codón.','Degenerado: un aminoácido puede tener varios codones (salvo Met).','Universal (con excepciones). Empieza en AUG (Met) y acaba en UAA, UAG o UGA.']],
+['Explica las etapas de la traducción y el papel de los sitios A, P y E.',['Síntesis de proteínas a partir del ARNm en los ribosomas; ARNm leído 5\'→3\'; proteína N-ter → C-ter.','<b>Inicio:</b> el ARNm se une a la subunidad pequeña, el ARNt iniciador (Met) al sitio P y luego se une la subunidad grande (factores de inicio; 12 eIF en eucariotas).','<b>Elongación:</b> entra el aminoacil-ARNt en A, se forma el enlace peptídico y el ribosoma se trasloca un codón; el ARNt vacío sale por E.','<b>Terminación:</b> un codón STOP en A no es reconocido por ningún ARNt; un factor de liberación libera la cadena y las subunidades se separan.','Sitios: A = entrada del aminoacil-ARNt; P = ARNt con la cadena en crecimiento; E = salida del ARNt vacío.']],
+['Clasifica las mutaciones y explica sus efectos sobre la proteína.',['Mutación: alteración del ADN o ARN; puede ser beneficiosa, perjudicial o letal.','Génicas: sustitución (cambio de aminoácido, sin sentido con STOP prematuro, o silenciosa) e inserción/deleción de 1-2 nt (cambio de pauta de lectura).','Cromosómicas: inserciones, deleciones, duplicaciones, inversiones, traslocaciones de segmentos largos.','Genómicas: cambio en el número de cromosomas (aneuploidía, síndrome de Down).','Ejemplo: Duchenne, mutación del gen de la distrofina (cromosoma X, 79 exones).']],
+['Diferencias entre miARN y siARN.',['Ambos silencian la expresión génica a través de un complejo RISC.','miARN: viene de precursores del genoma que forman horquillas con complementariedad imperfecta; procesado por Drosha (núcleo) y Dicer (citoplasma); inhibe la traducción o induce la degradación según la complementariedad.','siARN: ARN bicatenario perfectamente complementario de ≈ 20-21 nt, cortado por Dicer; corta el ARNm diana.']],
+['¿Qué es un polirribosoma y qué le pasa a la proteína tras la traducción?',['Varios ribosomas que traducen a la vez un mismo ARNm: cuando uno deja espacio en el 5\', se une otro y sintetiza otra cadena.','Las cadenas son plegadas por chaperonas.','Pueden sufrir modificaciones postraduccionales: fosforilaciones, puentes disulfuro, unión con otras subunidades.']],
+['¿Qué es la transcripción inversa?',['Síntesis de ADN a partir de un molde de ARN.','La realiza la transcriptasa inversa de los retrovirus, usando un ARNt vírico como cebador.','El ADN bicatenario se inserta en el genoma de la célula, que con su maquinaria sintetiza las proteínas víricas.']]
+];
+$('pq').innerHTML=PQ.map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><div class="model">${a.map(x=>`<p>${x}</p>`).join('')}</div></details>`).join('');
+}
+</script>
+</body>
+</html>
