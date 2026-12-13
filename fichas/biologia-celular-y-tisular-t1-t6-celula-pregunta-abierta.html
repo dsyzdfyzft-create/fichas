@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temas 1-6. La célula: pregunta abierta</title>
+<meta name="claude:search" content="Ficha para la pregunta abierta de biología celular, temas 1 a 6: diferencias entre célula eucariota y procariota, eritrocito en solución salina (ósmosis, hipotónica, isotónica, hipertónica, hemólisis, crenación), dibujo del cilio o flagelo (axonema 9+2, zona de transición, cuerpo basal), tabla del citoesqueleto (microtúbulos, filamentos intermedios, actina, miosina), clasificación de cromosomas (metacéntrico, submetacéntrico, acrocéntrico, brazos p y q), enlace covalente del N2 en términos de electrones, proteínas de adhesión (cadherinas, integrinas, selectinas, inmunoglobulinas) y uniones, estructura y composición de los ribosomas. Respuestas modelo, esquemas y V/F justificados.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#15181d,#e9ebef);--mute:light-dark(#646b78,#9aa1ad);--line:light-dark(#e3e5ea,#2a2f37);--p:light-dark(#d1242f,#ff6b73);--m:light-dark(#1f5fbf,#6aa8ff);--soft:light-dark(#f6f7f9,#1a1e24);--ok:light-dark(#1a7f37,#4ac26b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--m)}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.1;font-weight:700;margin:8px 0 10px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;font-weight:700;margin:56px 0 12px}
+h3{font-size:clamp(19px,2.2vw,22px);line-height:1.2;margin:0 0 8px}
+p{max-width:72ch}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
+nav{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{text-decoration:none;font-size:15px}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.note{font-size:14px;color:var(--mute)}
+.q{border-left:3px solid var(--p);padding:4px 0 4px 14px;font-style:italic;max-width:84ch}
+.q b{font-style:normal;color:var(--p);font-size:13px;display:block}
+.tpl{background:var(--soft);padding:16px 18px;border-radius:8px;max-width:84ch}
+.tpl p{margin:6px 0}
+.tpl em{color:var(--p);font-style:normal;font-weight:600}
+.stage{border-top:1px solid var(--line);padding:24px 0 14px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:12px 32px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block;color:var(--ink)}
+.cap{font-size:13px;color:var(--mute);margin:6px 0 0}
+.facts{display:grid;gap:12px}
+.facts b.k{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.facts ul{margin:2px 0 0;padding-left:20px}
+.facts p{margin:0}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.kw span{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.trap b.k{color:var(--p)}
+.model{background:var(--soft);border-radius:8px;padding:10px 14px}
+.model p{margin:6px 0}
+.model ul{margin:4px 0;padding-left:20px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--m);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.box{background:var(--soft);border-radius:10px;padding:18px}
+.V{color:var(--ok);font-weight:700}.F{color:var(--p);font-weight:700}
+.vf p{margin:6px 0}
+.trio{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:12px}
+.trio figure{margin:0}.trio figcaption{font-size:14px;margin-top:4px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a919c"/></marker></defs></svg>
+<main>
+<p class="note"><a href="../index.html">← Biblioteca</a> · Biología celular y tisular · Temas 1 a 6 · Pregunta abierta</p>
+<h1>La célula (temas 1-6): responder la pregunta abierta</h1>
+<p class="lead">Las 8 preguntas abiertas que ya han caído en los exámenes de los temas 1 a 6, cada una con su enunciado real, el esquema que hay que dibujar, las palabras clave, la trampa típica y una respuesta modelo. Al final, V/F justificados por pregunta.</p>
+
+<nav class="scroll"><a href="#metodo">Método</a><a href="#q1">Eucariota/procariota</a><a href="#q2">Eritrocito</a><a href="#q3">Cilio</a><a href="#q4">Citoesqueleto</a><a href="#q5">Cromosomas</a><a href="#q6">N₂</a><a href="#q7">Adhesión</a><a href="#q8">Ribosomas</a><a href="#vf">V/F</a></nav>
+
+<section id="metodo">
+<h2>Método</h2>
+<div class="tpl">
+<p><em>«Enumera / diferencias…»</em> Tabla de dos columnas, mínimo 6 filas, siempre por pares: «en procariotas… mientras que en eucariotas…».</p>
+<p><em>«Dibuja…»</em> El dibujo puntúa por las <b>etiquetas</b>: rotula cada parte y escribe al lado la cifra clave (9+2, 9 tripletes…). Un dibujo sin nombres vale poco.</p>
+<p><em>«Haz una tabla resumen…»</em> Mismas filas para cada elemento: subunidad, diámetro, estructura, polaridad, proteínas motoras, tipos, funciones.</p>
+<p><em>Caso clínico («Celia…»)</em> Nombra el fenómeno (ósmosis), explica la dirección del agua y da la consecuencia para cada tipo de solución.</p>
+<p><em>«Pon un ejemplo»</em> Si lo piden, sin ejemplo no hay punto completo.</p>
+</div>
+<p class="note">Las preguntas 2 (ósmosis) y 6 (enlace del N₂) no se desarrollan en las diapositivas de los temas 1-6: las respuestas aplican la permeabilidad selectiva y el transporte pasivo del tema 2, y química básica. Lo demás sale de los temas del curso.</p>
+</section>
+
+<!-- 1 -->
+<section id="q1">
+<h2>1. Diferencias entre célula eucariota y procariota</h2>
+<p class="q"><b>Exámenes 4 y 22-23 (ha caído dos veces)</b>Enumera las diferencias que existen entre una célula eucariota y una célula procariota.</p>
+<div class="stage">
+<div><svg viewBox="0 0 420 210" role="img" aria-label="Célula procariota frente a célula eucariota"><g font-size="11" fill="currentColor">
+<text x="80" y="16" text-anchor="middle" font-weight="700">Procariota (1-10 µm)</text>
+<rect x="20" y="40" width="120" height="70" rx="34" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M50 70 q15 -18 30 0 t30 0" fill="none" stroke="var(--p)" stroke-width="2"/>
+<g fill="var(--m)"><circle cx="40" cy="62" r="2.5"/><circle cx="62" cy="92" r="2.5"/><circle cx="100" cy="94" r="2.5"/><circle cx="122" cy="62" r="2.5"/><circle cx="84" cy="52" r="2.5"/></g>
+<text x="80" y="128" text-anchor="middle" fill="var(--p)">ADN libre (nucleoide)</text>
+<text x="80" y="143" text-anchor="middle" fill="var(--m)">ribosomas 70S</text>
+<text x="80" y="158" text-anchor="middle" fill="var(--mute)">sin endomembranas</text>
+<text x="300" y="16" text-anchor="middle" font-weight="700">Eucariota (10-100 µm)</text>
+<rect x="200" y="28" width="210" height="170" rx="24" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="300" cy="110" r="38" fill="var(--p)" fill-opacity=".08" stroke="var(--p)" stroke-width="2"/><circle cx="310" cy="102" r="10" fill="var(--p)" fill-opacity=".3"/>
+<text x="300" y="138" text-anchor="middle" fill="var(--p)">núcleo</text>
+<ellipse cx="236" cy="60" rx="20" ry="10" fill="none" stroke="var(--ok)" stroke-width="2"/><path d="M222 60 q7 -8 14 0 t14 0" fill="none" stroke="var(--ok)"/>
+<text x="236" y="84" text-anchor="middle" fill="var(--ok)">mitocondria</text>
+<path d="M350 50 q12 6 24 0 M350 60 q12 6 24 0 M350 70 q12 6 24 0" fill="none" stroke="var(--m)" stroke-width="2"/><text x="362" y="90" text-anchor="middle" fill="var(--m)">Golgi</text>
+<path d="M340 150 q10 -12 20 0 q10 12 20 0 q10 -12 20 0" fill="none" stroke="var(--m)" stroke-width="2"/><text x="360" y="176" text-anchor="middle" fill="var(--m)">RE</text>
+<g fill="var(--m)"><circle cx="230" cy="150" r="2.5"/><circle cx="244" cy="168" r="2.5"/><circle cx="260" cy="176" r="2.5"/></g><text x="246" y="190" text-anchor="middle" fill="var(--m)">80S</text>
+</g></svg>
+<p class="cap">La diferencia de fondo: el <b>sistema de endomembranas</b>, que crea compartimentos (núcleo, orgánulos) solo en eucariotas.</p></div>
+<div class="facts">
+<div><b class="k">Palabras clave</b><div class="kw"><span>sistema de endomembranas</span><span>compartimentos</span><span>núcleo</span><span>1-10 / 10-100 µm</span><span>bipartición</span><span>mitosis y meiosis</span><span>70S / 80S</span></div></div>
+<div class="trap"><b class="k">Trampa</b><p>«Las procariotas no tienen orgánulos»: no tienen orgánulos <b>membranosos</b>, pero sí ribosomas (orgánulos no membranosos, 70S). En el test del examen 4 la respuesta correcta era «no tienen orgánulos»: en el test márcala, en la abierta matiza.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>Los hongos son <b>eucariotas</b>; las bacterias, procariotas. El tamaño procariota es <b>menor</b>.</p></div>
+</div>
+</div>
+<details><summary>Respuesta modelo</summary><div class="model">
+<p>Ambas son células: tienen membrana plasmática, citoplasma, ADN y ribosomas. La diferencia fundamental es que la <b>eucariota</b> tiene un <b>sistema de endomembranas</b> que define compartimentos (núcleo, vacuolas y orgánulos), mientras que la <b>procariota</b> carece de él.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Característica</th><th>Procariota</th><th>Eucariota</th></tr></thead><tbody>
+<tr><td>Organismos</td><td>Bacterias</td><td>Hongos, plantas, animales</td></tr>
+<tr><td>Tamaño</td><td>1-10 µm</td><td>10-100 µm</td></tr>
+<tr><td>Núcleo</td><td>No: ADN libre en el citoplasma</td><td>Sí: ADN separado por la envoltura nuclear</td></tr>
+<tr><td>Membranas internas</td><td>Muy pocas (sin endomembranas)</td><td>Muchas: RE, Golgi, lisosomas, mitocondrias…</td></tr>
+<tr><td>Ribosomas</td><td>70S</td><td>80S (70S en mitocondrias)</td></tr>
+<tr><td>Cantidad de ADN</td><td>Menor</td><td>Mayor; estructura más compleja</td></tr>
+<tr><td>División celular</td><td>Bipartición</td><td>Mitosis y meiosis</td></tr>
+<tr><td>Número de células</td><td>Unicelulares</td><td>En general pluricelulares</td></tr>
+</tbody></table></div>
+<p>Según la teoría actual, ambas evolucionaron de un único ancestro común universal (árbol de tres dominios de Woese, basado en el ARNr).</p>
+</div></details>
+</section>
+
+<!-- 2 -->
+<section id="q2">
+<h2>2. El eritrocito en una solución salina</h2>
+<p class="q"><b>Examen 4</b>Celia acude al hospital para realizarse una analítica. El enfermero se equivoca e introduce la sangre en una solución salina. ¿Qué les ocurre a los glóbulos rojos?</p>
+<div class="trio" id="osm"></div>
+<div class="stage">
+<div class="facts">
+<div><b class="k">Ósmosis</b><p>Paso <b>pasivo</b> (sin gasto de energía) de <b>agua</b> a través de una membrana semipermeable, desde la solución con <b>menos soluto</b> hacia la que tiene <b>más soluto</b>. El agua atraviesa la bicapa y sobre todo las <b>acuaporinas</b> (difusión facilitada, tema 2).</p></div>
+<div><b class="k">Por qué se mueve el agua y no la sal</b><p><b>Permeabilidad selectiva</b>: la membrana es permeable al H₂O pero impide el paso libre de los iones (Na⁺, Cl⁻), que necesitan proteínas transportadoras.</p></div>
+</div>
+<div class="facts">
+<div><b class="k">Palabras clave</b><div class="kw"><span>ósmosis</span><span>permeabilidad selectiva</span><span>acuaporinas</span><span>hipotónica → hemólisis</span><span>isotónica (NaCl 0,9 %)</span><span>hipertónica → crenación</span><span>sin pared celular</span></div></div>
+<div class="trap"><b class="k">Trampa</b><p>«Solución salina» no dice la concentración: contesta los <b>tres casos</b>. Y es el <b>agua</b> la que se mueve, no la sal.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>Hipotónica = <b>menos</b> soluto fuera que dentro → el agua <b>entra</b>. Hipertónica = <b>más</b> soluto fuera → el agua <b>sale</b>.</p></div>
+</div>
+</div>
+<details><summary>Respuesta modelo</summary><div class="model">
+<p>Lo que ocurre depende de la concentración de la solución salina respecto al interior del eritrocito. La membrana plasmática tiene <b>permeabilidad selectiva</b>: deja pasar el agua (por la bicapa y por las acuaporinas) pero no los iones del NaCl. Por eso el agua se mueve por <b>ósmosis</b>, de forma pasiva, desde donde hay menos soluto hacia donde hay más.</p>
+<ul>
+<li><b>Solución isotónica</b> (suero fisiológico, NaCl 0,9 %): igual concentración dentro y fuera. Entra y sale la misma cantidad de agua: el eritrocito <b>no cambia</b> y conserva su forma de disco bicóncavo.</li>
+<li><b>Solución hipotónica</b> (más diluida, p. ej. agua): el agua <b>entra</b> en el eritrocito, que se hincha. Como las células animales no tienen pared celular, la membrana acaba rompiéndose: <b>hemólisis</b> (se libera la hemoglobina).</li>
+<li><b>Solución hipertónica</b> (más concentrada): el agua <b>sale</b> del eritrocito, que se arruga: <b>crenación</b>.</li>
+</ul>
+<p>En los dos últimos casos la muestra ya no sirve para la analítica.</p>
+</div></details>
+</section>
+
+<!-- 3 -->
+<section id="q3">
+<h2>3. Dibujar el cilio o flagelo</h2>
+<p class="q"><b>Examen 4</b>Dibuja la estructura típica de los microtúbulos que forman los cilios o flagelos. En el dibujo deben aparecer las diferentes estructuras típicas (axonema, zona de transición y cuerpo basal) y la disposición de los microtúbulos en cada una de ellas.</p>
+<div class="stage">
+<div><svg id="cilio" viewBox="0 0 420 470" role="img" aria-label="Cilio en corte longitudinal con los tres cortes transversales"></svg>
+<p class="cap">Izquierda: corte longitudinal. Derecha: corte transversal de cada zona. Dibuja siempre las tres secciones.</p></div>
+<div class="facts">
+<div><b class="k">Axonema (eje)</b><p><b>9 dobletes</b> periféricos + <b>2 microtúbulos centrales</b> (9+2) rodeados por la <b>vaina central</b>. En cada doblete, los túbulos A y B comparten parte de la pared. Lo estabilizan la vaina central, los <b>puentes</b> entre túbulos A y B de dobletes vecinos y las <b>fibras radiales</b> que unen los dobletes con la vaina central. Su flexión produce el movimiento (dineína, sin actina-miosina).</p></div>
+<div><b class="k">Zona de transición</b><p>Entre el cuerpo basal y el axonema: <b>9 dobletes sin par central</b>. Contiene la <b>placa basal</b>, que forma el par central.</p></div>
+<div><b class="k">Cuerpo basal (corpúsculo basal, kinetosoma)</b><p>En la base, bajo la membrana plasmática; estructura igual que un centriolo: <b>9 tripletes</b>, sin par central. De él polimerizan los microtúbulos del cilio. Su parte interna se ancla al citoesqueleto por las <b>raíces ciliares</b>.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>Solo el axonema es 9+2. El cuerpo basal tiene <b>tripletes</b> (como el centriolo), no dobletes. Y el cilio está <b>rodeado de membrana plasmática</b>; el cuerpo basal queda debajo.</p></div>
+</div>
+</div>
+<details><summary>Respuesta modelo (texto que acompaña al dibujo)</summary><div class="model">
+<p>Cilios y flagelos son proyecciones celulares limitadas por membrana plasmática que contienen <b>microtúbulos estables</b>. Tienen tres partes:</p>
+<ul>
+<li><b>Axonema</b>: eje del cilio. 9 dobletes periféricos (túbulos A y B que comparten parte de su pared) y 2 túbulos centrales rodeados por una vaina central: disposición <b>9+2</b>. La estructura se mantiene gracias a la vaina central, los puentes entre los túbulos A y B de dobletes vecinos y las fibras radiales. Su flexión permite el movimiento.</li>
+<li><b>Zona de transición</b>: 9 dobletes <b>sin par central</b>; en ella está la placa basal, a partir de la cual se forma el par central.</li>
+<li><b>Cuerpo basal</b> (kinetosoma): en la base, bajo la membrana; <b>9 tripletes</b>, como un centriolo. Es el origen de la polimerización de los microtúbulos y se une al citoesqueleto mediante las raíces ciliares.</li>
+</ul>
+<p>Diferencia cilio / flagelo: el flagelo es más largo y hay menos por célula; su función principal es desplazar la célula. Los cilios son cortos y numerosos y mueven fluidos sobre la superficie.</p>
+</div></details>
+</section>
+
+<!-- 4 -->
+<section id="q4">
+<h2>4. Tabla resumen del citoesqueleto</h2>
+<p class="q"><b>Exámenes 4 y 22-23 (ha caído dos veces)</b>Haz una tabla resumen con las características básicas de todos los elementos del citoesqueleto.</p>
+<div class="stage">
+<div><svg viewBox="0 0 420 170" role="img" aria-label="Tres filamentos del citoesqueleto a escala"><g font-size="11" fill="currentColor">
+<g fill="none" stroke="var(--m)" stroke-width="2"><circle cx="70" cy="70" r="50"/><circle cx="70" cy="70" r="36"/></g>
+<g fill="var(--m)" fill-opacity=".35" id="mt13"></g>
+<text x="70" y="140" text-anchor="middle" fill="var(--m)">Microtúbulo · 25 nm</text><text x="70" y="155" text-anchor="middle" fill="var(--mute)">hueco, 13 protofilamentos</text>
+<g fill="var(--ok)" fill-opacity=".45" stroke="var(--ok)"><circle cx="210" cy="70" r="20"/></g>
+<text x="210" y="140" text-anchor="middle" fill="var(--ok)">F. intermedio · 8-10 nm</text><text x="210" y="155" text-anchor="middle" fill="var(--mute)">como una cuerda</text>
+<g fill="var(--p)" fill-opacity=".5"><circle cx="336" cy="62" r="8"/><circle cx="350" cy="76" r="8"/></g>
+<text x="345" y="140" text-anchor="middle" fill="var(--p)">Actina · 8 nm</text><text x="345" y="155" text-anchor="middle" fill="var(--mute)">2 cadenas de actina G</text>
+</g></svg>
+<p class="cap">Cortes transversales aproximadamente a escala. La miosina forma el filamento grueso que se desliza sobre la actina.</p></div>
+<div class="facts">
+<div><b class="k">Palabras clave</b><div class="kw"><span>heterodímero α/β tubulina</span><span>13 protofilamentos</span><span>extremo + / −</span><span>MTOC</span><span>8 protofilamentos</span><span>actina G → actina F</span><span>miosina II</span></div></div>
+<div class="trap"><b class="k">Trampa</b><p>Los filamentos intermedios <b>no tienen polaridad</b> y son los <b>más estables</b>. Los microtúbulos son los <b>más gruesos</b>, no los más pequeños.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>Microtúbulos: <b>hetero</b>dímeros α + β, no homodímeros de α. Su función no es la contracción (eso es actina-miosina).</p></div>
+</div>
+</div>
+<details open><summary>Respuesta modelo: la tabla</summary><div class="scroll"><table class="stack"><thead><tr><th>Característica</th><th>Microtúbulos</th><th>Filamentos intermedios</th><th>Microfilamentos de actina</th><th>Filamentos de miosina</th></tr></thead><tbody>
+<tr><td>Subunidad</td><td>Heterodímero de tubulina α + β (con GTP)</td><td>Proteínas fibrosas: monómero → dímero paralelo → tetrámero antiparalelo → protofilamento</td><td>Actina G (globular, con ATP) → actina F</td><td>Miosina II: 2 cadenas pesadas (cabezas), cadenas ligeras (cuello), colas en α-hélice</td></tr>
+<tr><td>Estructura</td><td>Cilindro rígido y <b>hueco</b> de <b>13 protofilamentos</b></td><td>Fibras como cuerdas; <b>8 protofilamentos</b></td><td>Dos cadenas enrolladas como collares de perlas; haces y redes</td><td>Muchas moléculas unidas por las colas; las cabezas quedan fuera</td></tr>
+<tr><td>Diámetro</td><td>25 nm (pared de 5 nm)</td><td>8-10 nm</td><td>8 nm (los más finos)</td><td>Filamento grueso</td></tr>
+<tr><td>Polaridad</td><td>Sí: extremo + crece, extremo − se despolimeriza</td><td>No</td><td>Sí: + crece rápido, − despacio</td><td>—</td></tr>
+<tr><td>Dinámica</td><td>Lábiles (polimerizan según la concentración crítica) y estables</td><td>Los más estables</td><td>Dinámicos</td><td>—</td></tr>
+<tr><td>Actividad enzimática</td><td>GTPasa</td><td>Ninguna</td><td>ATPasa</td><td>Las cabezas hidrolizan ATP</td></tr>
+<tr><td>Proteínas asociadas</td><td>MAPs (p. ej. katanina); motoras: cinesinas y dineínas</td><td>Plaquinas</td><td>Proteínas de unión a actina; motora: miosina</td><td>—</td></tr>
+<tr><td>Tipos / dónde</td><td>Lábiles: huso mitótico, desde el MTOC (centrosoma). Estables: centriolos, cilios, flagelos</td><td>Queratina (epitelio), vimentina (alrededor del núcleo), desmina (músculo), neurofilamentos (neuronas). Solo en animales</td><td>Todos los eucariotas</td><td>Muy abundante en músculo</td></tr>
+<tr><td>Funciones</td><td>Posición de orgánulos, transporte intracelular, división (huso), movimiento de cilios y flagelos</td><td>Resistencia al estrés mecánico, soporte estructural; desmosomas y hemidesmosomas</td><td>Forma de la superficie, contracción (con miosina), pseudópodos, microvellosidades, uniones adherentes y focales, anillo contráctil</td><td>Contracción, citocinesis, migración celular</td></tr>
+</tbody></table></div></details>
+</section>
+
+<!-- 5 -->
+<section id="q5">
+<h2>5. Clasificar cromosomas: brazos p y q</h2>
+<p class="q"><b>Examen 4</b>Clasifica los siguientes cromosomas en: metacéntricos, acrocéntricos y submetacéntricos. Señala la morfología de los brazos p y q.</p>
+<div class="trio" id="crom3"></div>
+<div class="stage">
+<div class="facts">
+<div><b class="k">Partes del cromosoma metafásico</b><ul>
+<li><b>Cromátidas</b>: dos, simétricas, cada una una molécula de ADN con la misma información.</li>
+<li><b>Centrómero</b> (constricción primaria): une las cromátidas; zona más delgada, ADN muy repetitivo. Allí está el <b>cinetocoro</b>, que se une a los microtúbulos del huso.</li>
+<li><b>Telómeros</b>: extremos; estabilidad y replicación.</li>
+<li><b>Constricción secundaria</b>: organizador nucleolar (genes del ARNr). Separa el <b>satélite</b>.</li>
+</ul></div>
+<div><b class="k">Brazos</b><p><b>p</b> = brazo <b>corto</b> (se dibuja arriba). <b>q</b> = brazo <b>largo</b>. La posición del centrómero decide la clase.</p></div>
+</div>
+<div class="facts">
+<div><b class="k">Palabras clave</b><div class="kw"><span>centrómero</span><span>constricción primaria</span><span>cinetocoro</span><span>p corto / q largo</span><span>satélite</span><span>telómero</span></div></div>
+<div class="trap"><b class="k">Trampa</b><p>En el <b>metacéntrico</b> p = q (no hay brazo «corto» real). En el <b>acrocéntrico</b> p es tan corto que a veces casi no se ve; ahí suelen ir los satélites.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>Cinetocoro ≠ centrómero ≠ centrosoma. El cinetocoro es la placa proteica del centrómero que conecta con los microtúbulos.</p></div>
+</div>
+</div>
+<div class="box">
+<h3>Practica: ¿qué tipo es?</h3>
+<div id="crq" style="max-width:220px"></div>
+<div class="chips" id="crbtn"><button data-t="meta">Metacéntrico</button><button data-t="sub">Submetacéntrico</button><button data-t="acro">Acrocéntrico</button></div>
+<div id="crr"></div>
+<div class="chips"><button id="crnext">Otro</button></div>
+</div>
+<details><summary>Respuesta modelo</summary><div class="model">
+<p>Los cromosomas se clasifican según la <b>posición del centrómero</b> (constricción primaria), que divide cada cromátida en un brazo corto <b>p</b> y un brazo largo <b>q</b>:</p>
+<ul>
+<li><b>Metacéntrico</b>: centrómero en el centro; brazos p y q de igual longitud.</li>
+<li><b>Submetacéntrico</b>: centrómero algo desplazado; brazo p más corto que q.</li>
+<li><b>Acrocéntrico</b>: centrómero muy cerca de un extremo; brazo p muy corto y q muy largo. Pueden llevar <b>satélites</b> separados por una constricción secundaria.</li>
+</ul>
+<p>En cada dibujo: rotular las dos cromátidas, el centrómero, p arriba, q abajo y los telómeros.</p>
+</div></details>
+</section>
+
+<!-- 6 -->
+<section id="q6">
+<h2>6. El enlace covalente del N₂ en términos de electrones</h2>
+<p class="q"><b>Examen 5</b>El nitrógeno tiene número atómico 7 y tiende a formar enlaces covalentes consigo mismo, produciendo N₂. Explica la unión covalente del N en términos de electrones.</p>
+<div class="stage">
+<div><svg viewBox="0 0 420 200" role="img" aria-label="Estructura de Lewis del N2 con triple enlace"><g font-size="12" fill="currentColor">
+<text x="10" y="20" font-weight="700">N (Z = 7): 1s² 2s² 2p³ → 5 e⁻ de valencia</text>
+<g font-size="34" font-weight="700"><text x="130" y="110" text-anchor="middle">N</text><text x="290" y="110" text-anchor="middle">N</text></g>
+<g fill="var(--m)"><circle cx="100" cy="92" r="4"/><circle cx="100" cy="106" r="4"/><circle cx="320" cy="92" r="4"/><circle cx="320" cy="106" r="4"/></g>
+<ellipse cx="210" cy="99" rx="46" ry="34" fill="var(--p)" fill-opacity=".08" stroke="var(--p)" stroke-dasharray="4 3"/>
+<g fill="var(--p)"><circle cx="198" cy="80" r="4"/><circle cx="222" cy="80" r="4"/><circle cx="198" cy="99" r="4"/><circle cx="222" cy="99" r="4"/><circle cx="198" cy="118" r="4"/><circle cx="222" cy="118" r="4"/></g>
+<text x="210" y="150" text-anchor="middle" fill="var(--p)">3 pares compartidos = triple enlace</text>
+<text x="100" y="150" text-anchor="middle" fill="var(--m)">par libre</text><text x="320" y="150" text-anchor="middle" fill="var(--m)">par libre</text>
+<text x="210" y="186" text-anchor="middle" font-size="20" font-weight="700">:N ≡ N:</text>
+</g></svg>
+<p class="cap">Cada N aporta 3 electrones (rojos) y conserva un par libre (azul): 2 + 6 = 8 electrones a su alrededor.</p></div>
+<div class="facts">
+<div><b class="k">Palabras clave</b><div class="kw"><span>Z = 7</span><span>1s² 2s² 2p³</span><span>5 e⁻ de valencia</span><span>regla del octeto</span><span>compartir</span><span>triple enlace</span><span>apolar</span><span>par libre</span></div></div>
+<div class="trap"><b class="k">Trampa</b><p>Covalente = electrones <b>compartidos</b>, no cedidos (eso es iónico). En el N₂ los dos átomos tienen la misma electronegatividad: enlace covalente <b>apolar</b>.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>No es un enlace simple: cada N necesita <b>3</b> electrones, por eso comparte <b>3 pares</b> (6 electrones).</p></div>
+</div>
+</div>
+<details><summary>Respuesta modelo</summary><div class="model">
+<p>Un enlace <b>covalente</b> se forma cuando dos átomos <b>comparten</b> pares de electrones para completar su capa de valencia (regla del octeto).</p>
+<p>El nitrógeno tiene número atómico 7, es decir, 7 electrones: configuración <b>1s² 2s² 2p³</b>. Su última capa tiene <b>5 electrones de valencia</b>, así que le faltan <b>3</b> para llegar a 8.</p>
+<p>Al unirse dos átomos de N, cada uno aporta sus <b>3 electrones desapareados</b> (los del 2p) y se forman <b>3 pares compartidos</b>: un <b>enlace covalente triple</b> (N≡N). Cada átomo conserva además un <b>par de electrones no compartido</b> (par libre). Así cada N queda rodeado de 8 electrones (6 compartidos + 2 propios).</p>
+<p>Como los dos átomos son iguales y atraen los electrones con la misma fuerza, el enlace es <b>covalente apolar</b>. El triple enlace es muy fuerte, por eso el N₂ es una molécula muy estable y poco reactiva.</p>
+</div></details>
+</section>
+
+<!-- 7 -->
+<section id="q7">
+<h2>7. Proteínas de adhesión celular y sus uniones</h2>
+<p class="q"><b>Examen 5</b>Tipos de proteínas de adhesión celular. ¿En qué tipo de unión media cada una? Pon un ejemplo.</p>
+<div class="stage">
+<div><svg viewBox="0 0 450 330" role="img" aria-label="Dos células epiteliales con sus uniones de apical a basal"><g font-size="11" fill="currentColor">
+<rect x="30" y="20" width="150" height="250" fill="var(--soft)" stroke="currentColor"/><rect x="190" y="20" width="150" height="250" fill="var(--soft)" stroke="currentColor"/>
+<text x="185" y="14" text-anchor="middle" fill="var(--mute)">superficie apical (luz)</text>
+<rect x="20" y="270" width="330" height="12" fill="var(--m)" fill-opacity=".25"/><text x="185" y="300" text-anchor="middle" fill="var(--m)">membrana basal (laminina, colágeno IV)</text>
+<g stroke="var(--p)" stroke-width="3"><line x1="172" y1="34" x2="198" y2="34"/><line x1="172" y1="40" x2="198" y2="40"/><line x1="172" y1="46" x2="198" y2="46"/></g>
+<g stroke="var(--ok)" stroke-width="2"><line x1="172" y1="72" x2="198" y2="72"/><line x1="172" y1="78" x2="198" y2="78"/></g><g stroke="var(--ok)" stroke-width="2" stroke-dasharray="3 2"><line x1="120" y1="75" x2="172" y2="75"/><line x1="198" y1="75" x2="250" y2="75"/></g>
+<rect x="168" y="112" width="34" height="22" fill="var(--m)" fill-opacity=".25" stroke="var(--m)"/><g stroke="var(--m)"><path d="M168 118 q-30 -10 -50 6 M168 128 q-30 10 -50 -4 M202 118 q30 -10 50 6 M202 128 q30 10 50 -4" fill="none"/></g>
+<g fill="var(--mute)"><rect x="176" y="168" width="18" height="6"/><rect x="176" y="178" width="18" height="6"/><rect x="176" y="188" width="18" height="6"/></g>
+<rect x="60" y="256" width="30" height="10" fill="var(--m)" fill-opacity=".35" stroke="var(--m)"/><path d="M75 256 q-10 -30 10 -50 M75 256 q10 -30 -5 -55" fill="none" stroke="var(--m)"/>
+<line x1="250" y1="266" x2="290" y2="266" stroke="var(--ok)" stroke-width="3"/><path d="M270 264 L250 220 M270 264 L290 220" stroke="var(--ok)" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="350" y="44" fill="var(--p)">u. estrecha</text>
+<text x="350" y="80" fill="var(--ok)">zónula adherens</text>
+<text x="350" y="127" fill="var(--m)">desmosoma</text>
+<text x="350" y="185" fill="var(--mute)">unión gap</text>
+<text x="10" y="320" fill="var(--m)">hemidesmosoma</text>
+<text x="250" y="320" fill="var(--ok)">unión focal</text>
+<text x="100" y="230" fill="var(--mute)" font-size="10">F. intermedios</text><text x="222" y="210" fill="var(--mute)" font-size="10">actina</text>
+</g></svg>
+<p class="cap">Verde = anclan <b>actina</b>; azul = anclan <b>filamentos intermedios</b>.</p></div>
+<div class="facts">
+<div><b class="k">Palabras clave</b><div class="kw"><span>cadherinas (Ca²⁺)</span><span>cateninas</span><span>integrinas</span><span>selectinas</span><span>inmunoglobulinas</span><span>claudina / ocludina</span><span>conexinas</span><span>célula-célula / célula-matriz</span></div></div>
+<div class="trap"><b class="k">Trampa</b><p><b>Cadherinas</b> = célula-célula. <b>Integrinas</b> = célula-matriz. Hemidesmosoma = integrinas + filamentos intermedios (no cadherinas). Unión focal = integrinas + actina.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>La adhesión intercelular <b>dependiente de calcio</b> es la de las <b>cadherinas</b> (pregunta de test del examen 5).</p></div>
+</div>
+</div>
+<details open><summary>Respuesta modelo: tabla</summary><div class="scroll"><table class="stack"><thead><tr><th>Proteína</th><th>Tipo de unión</th><th>Entre</th><th>Citoesqueleto</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><b>Cadherinas</b> (dependientes de Ca²⁺), con cateninas dentro de la célula</td><td>Zónula adherens; desmosomas</td><td>Célula-célula</td><td>Actina (zónula adherens); filamentos intermedios (desmosoma)</td><td>Epitelios: la zónula adherens permite el movimiento coordinado para cerrar una herida. Pénfigo: enfermedad autoinmune contra los desmosomas</td></tr>
+<tr><td><b>Integrinas</b></td><td>Uniones focales; hemidesmosomas</td><td>Célula-matriz (se unen a fibronectina, laminina)</td><td>Actina (focal); filamentos intermedios (hemidesmosoma)</td><td>Fijación del epitelio a la membrana basal</td></tr>
+<tr><td><b>Selectinas</b> (dependientes de Ca²⁺, reconocen glúcidos)</td><td>Adhesión transitoria, sin unión estable</td><td>Célula-célula</td><td>—</td><td>Leucocitos que se adhieren al endotelio para salir hacia una zona infectada</td></tr>
+<tr><td><b>Inmunoglobulinas</b> (CAM, independientes de Ca²⁺)</td><td>Adhesión célula-célula</td><td>Célula-célula</td><td>—</td><td>N-CAM entre neuronas; ICAM del endotelio, que se une a integrinas de los leucocitos</td></tr>
+<tr><td>Claudina y ocludina</td><td>Unión estrecha (zona occludens)</td><td>Célula-célula: sellado</td><td>—</td><td>Epitelio intestinal: barrera hermética</td></tr>
+<tr><td>Conexinas</td><td>Unión gap (comunicante)</td><td>Célula-célula: canales</td><td>—</td><td>Paso de pequeñas moléculas y señales entre células vecinas</td></tr>
+</tbody></table></div>
+<div class="model" style="margin-top:10px"><p>Frase de introducción: las proteínas de adhesión son proteínas <b>transmembrana</b> que unen una célula con sus vecinas o con la matriz extracelular y, por dentro, con el citoesqueleto. Las cuatro familias son <b>cadherinas, integrinas, selectinas e inmunoglobulinas</b>.</p></div></details>
+</section>
+
+<!-- 8 -->
+<section id="q8">
+<h2>8. Estructura y composición de los ribosomas</h2>
+<p class="q"><b>Examen 5</b>Estructura y composición de los ribosomas.</p>
+<div class="stage">
+<div><svg viewBox="0 0 420 230" role="img" aria-label="Ribosoma 80S con sus dos subunidades"><g font-size="11" fill="currentColor">
+<path d="M90 40 h240 a40 40 0 0 1 40 40 v30 h-320 v-30 a40 40 0 0 1 40 -40z" fill="var(--m)" fill-opacity=".12" stroke="var(--m)" stroke-width="2"/>
+<rect x="70" y="118" width="280" height="44" rx="22" fill="var(--ok)" fill-opacity=".12" stroke="var(--ok)" stroke-width="2"/>
+<text x="210" y="70" text-anchor="middle" font-weight="700" fill="var(--m)">Subunidad mayor 60S</text><text x="210" y="88" text-anchor="middle">ARNr 28S + 5,8S + 5S · 49 proteínas</text>
+<text x="210" y="138" text-anchor="middle" font-weight="700" fill="var(--ok)">Subunidad menor 40S</text><text x="210" y="154" text-anchor="middle">ARNr 18S · 33 proteínas</text>
+<line x1="20" y1="114" x2="400" y2="114" stroke="var(--p)" stroke-width="3"/><text x="10" y="118" fill="var(--p)" font-size="10">5'</text><text x="404" y="118" fill="var(--p)" font-size="10">3'</text>
+<g fill="var(--mute)" text-anchor="middle"><text x="160" y="108">E</text><text x="210" y="108">P</text><text x="260" y="108">A</text></g>
+<text x="210" y="190" text-anchor="middle" font-weight="700">Ribosoma 80S (eucariota)</text>
+<text x="210" y="210" text-anchor="middle" fill="var(--mute)">70S en bacterias, mitocondrias y cloroplastos</text>
+</g></svg>
+<p class="cap">Las dos subunidades están separadas en el citosol y se unen sobre el ARNm para traducir. 60 + 40 ≠ 80: los valores S no se suman.</p></div>
+<div class="facts">
+<div><b class="k">Palabras clave</b><div class="kw"><span>no membranoso</span><span>ARNr + proteínas</span><span>subunidad mayor / menor</span><span>80S = 60S + 40S</span><span>70S</span><span>nucléolo</span><span>poros nucleares</span><span>polirribosoma</span><span>RER</span></div></div>
+<div class="trap"><b class="k">Trampa</b><p>El ARNr se sintetiza en el <b>núcleo</b> (nucléolo), pero las <b>proteínas</b> ribosómicas se fabrican en el <b>citoplasma</b> y migran al núcleo; el ensamblaje de cada subunidad ocurre en el nucléolo y el ribosoma completo solo se forma en el citoplasma.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>Los ribosomas no tienen membrana: no forman parte del sistema de endomembranas aunque se adhieran al RER.</p></div>
+</div>
+</div>
+<details><summary>Respuesta modelo</summary><div class="model">
+<p>Los ribosomas son <b>orgánulos no membranosos</b> donde se sintetizan las proteínas. Están compuestos por <b>ARN ribosómico (ARNr)</b> y <b>proteínas ribosómicas</b>: son ribonucleoproteínas.</p>
+<p><b>Estructura</b>: dos subunidades, <b>mayor y menor</b>, que permanecen separadas en el citosol y se unen sobre el ARNm para la síntesis proteica.</p>
+<ul>
+<li><b>80S</b> (eucariotas): subunidad mayor <b>60S</b> (ARNr 28S + 5,8S + 5S y 49 proteínas) y subunidad menor <b>40S</b> (ARNr 18S y 33 proteínas).</li>
+<li><b>70S</b>: propio de bacterias, mitocondrias y cloroplastos.</li>
+</ul>
+<p><b>Síntesis</b>: el ARNr se sintetiza en el núcleo; las proteínas ribosómicas, en el citoplasma, y migran al núcleo. Las dos subunidades se ensamblan en el <b>nucléolo</b>, salen al citoplasma por los <b>poros nucleares</b> y allí se unen.</p>
+<p><b>Localización</b>: libres en el citoplasma, unidos al RER, o en hileras de 5 a 20 sobre un mismo ARNm (<b>polirribosomas</b>).</p>
+<p><b>Función</b>: síntesis de proteínas (traducción), con los sitios A, P y E.</p>
+</div></details>
+</section>
+
+<section id="vf">
+<h2>V/F justificados</h2>
+<div class="chips" id="vfchips"></div>
+<div class="box vf">
+<p class="note" id="vftopic" style="margin-top:0"></p>
+<p style="font-size:18px"><b id="vfs"></b></p>
+<div class="chips"><button id="vfV">Verdadero</button><button id="vfF">Falso</button></div>
+<div id="vfr"></div>
+<div class="chips"><button id="vfnext">Otra</button><span class="note" id="vfsc" style="align-self:center"></span></div>
+</div>
+<details><summary id="vfallsum">Ver todas con su justificación</summary><div class="scroll"><table class="stack"><thead><tr><th>Afirmación</th><th>V/F</th><th>Justificación</th></tr></thead><tbody id="vfall"></tbody></table></div></details>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+// --- ósmosis: 3 eritrocitos ---
+const OSM=[
+ ['Hipotónica','entra','se hincha → <b>hemólisis</b>',`<circle cx="110" cy="80" r="52" fill="var(--p)" fill-opacity=".15" stroke="var(--p)" stroke-width="2" stroke-dasharray="7 4"/>`,[[14,80,52,80],[206,80,168,80],[110,6,110,24]]],
+ ['Isotónica (0,9 %)','entra = sale','<b>sin cambios</b>: disco bicóncavo',`<ellipse cx="110" cy="80" rx="58" ry="34" fill="var(--p)" fill-opacity=".15" stroke="var(--p)" stroke-width="2"/><ellipse cx="110" cy="80" rx="26" ry="12" fill="none" stroke="var(--p)" stroke-opacity=".5"/>`,[[20,70,48,70],[48,90,20,90],[200,70,172,70],[172,90,200,90]]],
+ ['Hipertónica','sale','se arruga → <b>crenación</b>',`<path d="M110 44 l10 12 14 -4 2 14 14 6 -8 12 8 12 -14 6 -2 14 -14 -4 -10 12 -10 -12 -14 4 -2 -14 -14 -6 8 -12 -8 -12 14 -6 2 -14 14 4z" fill="var(--p)" fill-opacity=".15" stroke="var(--p)" stroke-width="2"/>`,[[74,80,28,80],[146,80,192,80],[110,38,110,8]]]
+];
+$('osm').innerHTML=OSM.map(([t,w,res,cell,arrows])=>`<figure><svg viewBox="0 0 220 160" role="img" aria-label="Eritrocito en solución ${t}"><g font-size="12" fill="currentColor">${cell}${arrows.map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--m)" stroke-width="2.5" marker-end="url(#ar)"/>`).join('')}<text x="110" y="150" text-anchor="middle" fill="var(--m)">H₂O ${w}</text></g></svg><figcaption><b>${t}</b>: ${res}</figcaption></figure>`).join('');
+
+// --- cilio: corte longitudinal + 3 cortes transversales ---
+function ring(cx,cy,R,n,central){ // n túbulos por grupo: 2 = doblete, 3 = triplete
+ let g='';const r=5.2,tilt=n===3?.5:0;
+ for(let i=0;i<9;i++){const a=i*2*Math.PI/9-Math.PI/2,tx=-Math.sin(a+tilt),ty=Math.cos(a+tilt);
+  for(let k=0;k<n;k++){const off=(k-(n-1)/2)*r*1.7,x=cx+R*Math.cos(a)+tx*off,y=cy+R*Math.sin(a)+ty*off;
+   g+=`<circle class="tub" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${k===0?'var(--m)':'none'}" fill-opacity=".35" stroke="var(--m)" stroke-width="1.5"/>`}
+  if(central){ // fibra radial + brazo de dineína
+   g+=`<line x1="${(cx+(R-7)*Math.cos(a)).toFixed(1)}" y1="${(cy+(R-7)*Math.sin(a)).toFixed(1)}" x2="${(cx+16*Math.cos(a)).toFixed(1)}" y2="${(cy+16*Math.sin(a)).toFixed(1)}" stroke="var(--mute)" stroke-width="1"/>`;
+   const x=cx+R*Math.cos(a)+tx*-6,y=cy+R*Math.sin(a)+ty*-6;g+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+tx*-8).toFixed(1)}" y2="${(y+ty*-8).toFixed(1)}" stroke="var(--p)" stroke-width="2"/>`}}
+ if(central)g+=`<circle cx="${cx}" cy="${cy}" r="15" fill="none" stroke="var(--mute)" stroke-dasharray="2 2"/><circle class="tub" cx="${cx-6}" cy="${cy}" r="${r}" fill="var(--m)" fill-opacity=".35" stroke="var(--m)"/><circle class="tub" cx="${cx+6}" cy="${cy}" r="${r}" fill="var(--m)" fill-opacity=".35" stroke="var(--m)"/>`;
+ return g}
+{
+ let g='<g font-size="11" fill="currentColor">';
+ g+=`<path d="M40 330 V60 a30 30 0 0 1 60 0 V330" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 330 H40 M100 330 H122" stroke="currentColor" stroke-width="2"/>`;
+ for(const x of [52,60,80,88])g+=`<line x1="${x}" y1="330" x2="${x}" y2="66" stroke="var(--m)" stroke-width="2.5"/>`;
+ for(const x of [67,73])g+=`<line x1="${x}" y1="280" x2="${x}" y2="70" stroke="var(--p)" stroke-width="2"/>`;
+ g+=`<line x1="44" y1="280" x2="96" y2="280" stroke="var(--ok)" stroke-width="3"/>`;
+ g+=`<rect x="48" y="336" width="44" height="78" rx="3" fill="var(--m)" fill-opacity=".15" stroke="var(--m)" stroke-width="2"/>`;
+ g+=`<path d="M56 414 l-22 30 M84 414 l22 30" stroke="var(--mute)" stroke-width="2"/>`;
+ g+=`<text x="106" y="150" fill="var(--m)">axonema</text><text x="106" y="284" fill="var(--ok)">placa basal</text><text x="106" y="306">zona de</text><text x="106" y="319">transición</text><text x="100" y="380" fill="var(--m)">cuerpo</text><text x="100" y="393" fill="var(--m)">basal</text><text x="106" y="452" fill="var(--mute)">raíces</text><text x="6" y="346" fill="var(--mute)" font-size="10">membrana</text><text x="108" y="70" fill="var(--p)" font-size="10">par central</text>`;
+ g+=ring(320,85,52,2,true)+`<text x="320" y="162" text-anchor="middle" font-weight="700" fill="var(--m)">Axonema: 9 dobletes + 2</text><text x="320" y="176" text-anchor="middle" fill="var(--mute)">vaina central, fibras radiales</text>`;
+ g+=ring(320,240,44,2,false)+`<text x="320" y="304" text-anchor="middle" font-weight="700">Zona de transición</text><text x="320" y="318" text-anchor="middle" fill="var(--mute)">9 dobletes, sin par central</text>`;
+ g+=ring(320,385,44,3,false)+`<text x="320" y="450" text-anchor="middle" font-weight="700" fill="var(--m)">Cuerpo basal: 9 tripletes</text><text x="320" y="464" text-anchor="middle" fill="var(--mute)">como un centriolo, sin par central</text>`;
+ g+=`<g stroke="#8a919c" stroke-dasharray="3 3"><line x1="160" y1="146" x2="262" y2="100"/><line x1="160" y1="310" x2="272" y2="250"/><line x1="140" y1="386" x2="272" y2="386"/></g></g>`;
+ $('cilio').innerHTML=g;
+ console.assert($('cilio').querySelectorAll('.tub').length===9*2+2+9*2+9*3,'túbulos del cilio');
+}
+// microtúbulo: 13 protofilamentos
+$('mt13').innerHTML=Array.from({length:13},(_,i)=>{const a=i*2*Math.PI/13;return `<circle cx="${(70+43*Math.cos(a)).toFixed(1)}" cy="${(70+43*Math.sin(a)).toFixed(1)}" r="6.5"/>`}).join('');
+
+// --- cromosomas ---
+const CT={meta:'Metacéntrico',sub:'Submetacéntrico',acro:'Acrocéntrico'};
+function chrom(f,sat,lab){ // f = fracción de la longitud que ocupa el brazo p
+ const y0=24,L=170,yc=y0+L*f,y1=y0+L;let g='<g fill="currentColor" font-size="12">';
+ for(const x of [88,112]){
+  if(yc-y0>8)g+=`<rect x="${x-10}" y="${y0}" width="20" height="${(yc-y0-3).toFixed(1)}" rx="9" fill="var(--m)" fill-opacity=".25" stroke="var(--m)" stroke-width="1.5"/>`;
+  g+=`<rect x="${x-10}" y="${(yc+3).toFixed(1)}" width="20" height="${(y1-yc-3).toFixed(1)}" rx="9" fill="var(--m)" fill-opacity=".25" stroke="var(--m)" stroke-width="1.5"/>`;
+  if(sat)g+=`<line x1="${x}" y1="${y0-1}" x2="${x}" y2="${y0-8}" stroke="var(--m)"/><circle cx="${x}" cy="${y0-12}" r="5" fill="var(--m)" fill-opacity=".25" stroke="var(--m)"/>`}
+ g+=`<ellipse cx="100" cy="${yc.toFixed(1)}" rx="6" ry="4" fill="var(--p)"/>`;
+ if(lab){g+=`<text x="130" y="${((y0+yc)/2+4).toFixed(1)}" fill="var(--m)">p</text><text x="130" y="${((yc+y1)/2+4).toFixed(1)}" fill="var(--m)">q</text><text x="72" y="${(yc+4).toFixed(1)}" fill="var(--p)" text-anchor="end">centrómero</text>`;
+  if(sat)g+=`<text x="124" y="${y0-8}" fill="var(--mute)">satélite</text>`}
+ return `<svg viewBox="0 0 200 210" role="img" aria-label="Cromosoma">${g}</g></svg>`}
+$('crom3').innerHTML=[[.5,0,'meta','p = q, centrómero central'],[.33,0,'sub','p algo más corto que q'],[.1,1,'acro','p muy corto, q muy largo; satélites']].map(([f,s,t,c])=>`<figure>${chrom(f,s,1)}<figcaption><b>${CT[t]}</b>: ${c}</figcaption></figure>`).join('');
+let crT;
+function crNew(){crT=pick(Object.keys(CT));const f={meta:.47+Math.random()*.06,sub:.28+Math.random()*.08,acro:.06+Math.random()*.06}[crT];
+ $('crq').innerHTML=chrom(f,crT==='acro'&&Math.random()<.5,0);$('crr').innerHTML=''}
+$('crbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.t===crT;
+ $('crr').innerHTML=`<p><span class="${ok?'V':'F'}">${ok?'Correcto':'Incorrecto'}</span> · es <b>${CT[crT]}</b>. ${{meta:'Centrómero en el centro: p y q iguales.',sub:'Centrómero desplazado: p más corto que q.',acro:'Centrómero casi en el extremo: p mínimo.'}[crT]}</p>`});
+$('crnext').addEventListener('click',crNew);crNew();
+
+// --- V/F ---
+const TOP={euk:'Eucariota / procariota',osm:'Eritrocito y ósmosis',cil:'Cilio y flagelo',cit:'Citoesqueleto',crom:'Cromosomas',n2:'Enlace del N₂',adh:'Adhesión',rib:'Ribosomas'};
+const VF=[
+['euk','Las procariotas carecen de sistema de endomembranas.',1,'No definen compartimentos: sin núcleo ni orgánulos membranosos.'],
+['euk','Los hongos son procariotas.',0,'Hongos, plantas y animales son eucariotas; las bacterias, procariotas.'],
+['euk','Las procariotas miden 10-100 µm.',0,'Procariotas 1-10 µm; eucariotas 10-100 µm.'],
+['euk','Las procariotas se dividen por bipartición.',1,'Las eucariotas, por mitosis y meiosis.'],
+['euk','Las procariotas no tienen ningún tipo de ribosoma.',0,'Tienen ribosomas 70S, orgánulos no membranosos.'],
+['euk','Las eucariotas tienen más ADN y son estructuralmente más complejas.',1,'Idea clave del tema 1.'],
+['euk','Los virus son células procariotas.',0,'No son células: parásitos intracelulares obligados sin metabolismo propio.'],
+['osm','En la ósmosis se mueve el agua, no el soluto.',1,'El agua atraviesa la membrana; los iones no pasan libremente (permeabilidad selectiva).'],
+['osm','La ósmosis es un transporte activo.',0,'Es pasivo: a favor de gradiente, sin gasto de energía.'],
+['osm','En una solución hipotónica el eritrocito pierde agua y se arruga.',0,'En hipotónica el agua entra: se hincha y puede romperse (hemólisis). Se arruga en hipertónica.'],
+['osm','En suero fisiológico (NaCl 0,9 %) el eritrocito conserva su forma.',1,'Es isotónico: entra y sale la misma cantidad de agua.'],
+['osm','La crenación ocurre en una solución hipertónica.',1,'El agua sale del eritrocito, que se arruga.'],
+['osm','El eritrocito no estalla porque tiene pared celular.',0,'Las células animales no tienen pared: por eso pueden sufrir hemólisis.'],
+['osm','El agua puede atravesar la membrana por las acuaporinas.',1,'Canales proteicos de la difusión facilitada (tema 2).'],
+['cil','El axonema tiene 9 dobletes periféricos y 2 microtúbulos centrales.',1,'Disposición 9+2, con vaina central.'],
+['cil','El cuerpo basal tiene 9 dobletes y un par central.',0,'Tiene 9 tripletes y ningún par central, como un centriolo.'],
+['cil','La zona de transición tiene 9 dobletes sin par central.',1,'La placa basal, en esta zona, forma el par central.'],
+['cil','Los cilios y flagelos están formados por microtúbulos lábiles.',0,'Son microtúbulos estables; los lábiles forman el huso mitótico.'],
+['cil','Las fibras radiales unen los dobletes con la vaina central.',1,'Junto con la vaina y los puentes entre dobletes, mantienen el axonema.'],
+['cil','Los flagelos son más cortos y numerosos que los cilios.',0,'Al revés: los flagelos son más largos y hay menos por célula.'],
+['cil','El movimiento de cilios y flagelos necesita actina y miosina.',0,'Se debe a los microtúbulos (dineína), sin actina-miosina.'],
+['cit','Los microtúbulos están formados por 13 protofilamentos.',1,'Cilindro hueco de 25 nm con 13 protofilamentos paralelos.'],
+['cit','Los microtúbulos son homodímeros de tubulina α.',0,'Heterodímeros α + β.'],
+['cit','Los filamentos intermedios tienen polaridad.',0,'No tienen polaridad; son los más estables.'],
+['cit','Los filamentos intermedios miden 8-10 nm.',1,'Intermedios entre la actina (fina) y la miosina (gruesa).'],
+['cit','La desmina es el filamento intermedio de las células musculares.',1,'Queratina: epitelio; vimentina: alrededor del núcleo; neurofilamentos: neuronas.'],
+['cit','La actina F está formada por dos cadenas de actina G.',1,'Enrolladas como dos collares de perlas.'],
+['cit','El extremo − de la actina crece más rápido que el +.',0,'El + crece rápido y el − despacio.'],
+['cit','Las cinesinas y dineínas son motores de los filamentos de actina.',0,'Son motores de los microtúbulos; el de la actina es la miosina.'],
+['cit','El centrosoma es un MTOC.',1,'De él parte el huso acromático (microtúbulos lábiles).'],
+['crom','En un cromosoma metacéntrico los brazos p y q miden lo mismo.',1,'El centrómero está en el centro.'],
+['crom','El brazo q es el brazo corto.',0,'p es el corto y q el largo.'],
+['crom','En un submetacéntrico el brazo p es algo más corto que el q.',1,'El centrómero está ligeramente desplazado del centro.'],
+['crom','En un acrocéntrico el centrómero está muy cerca de un extremo.',1,'Brazo p muy corto; puede llevar satélites.'],
+['crom','El centrómero es la constricción secundaria.',0,'Es la constricción primaria; las secundarias son organizadores nucleolares.'],
+['crom','El cinetocoro une el centrómero a los microtúbulos del huso.',1,'Región especializada del centrómero.'],
+['crom','Las constricciones secundarias contienen genes del ARNr.',1,'Son organizadores nucleolares.'],
+['crom','Las dos cromátidas de un cromosoma tienen información distinta.',0,'Son simétricas: cada una es una molécula de ADN con igual información.'],
+['n2','El nitrógeno tiene 5 electrones de valencia.',1,'Z = 7: 1s² 2s² 2p³.'],
+['n2','En el N₂ un átomo cede 3 electrones al otro.',0,'Eso sería iónico; en el covalente se comparten.'],
+['n2','El N₂ tiene un enlace covalente triple.',1,'3 pares compartidos (N≡N).'],
+['n2','El enlace del N₂ es covalente polar.',0,'Átomos iguales, misma electronegatividad: apolar.'],
+['n2','Cada N del N₂ conserva un par de electrones no compartido.',1,'2 propios + 6 compartidos = 8 (octeto).'],
+['n2','El N₂ es muy reactivo porque su enlace es débil.',0,'El triple enlace es muy fuerte: el N₂ es muy estable.'],
+['adh','Las cadherinas median la adhesión intercelular dependiente de calcio.',1,'Pregunta de test del examen 5.'],
+['adh','Las integrinas unen la célula a la matriz extracelular.',1,'Uniones focales (actina) y hemidesmosomas (filamentos intermedios).'],
+['adh','Los hemidesmosomas usan cadherinas y filamentos intermedios.',0,'Usan integrinas y filamentos intermedios.'],
+['adh','La zónula adherens ancla la actina mediante cadherinas y cateninas.',1,'Permite el movimiento coordinado de las células.'],
+['adh','Las uniones gap están formadas por conexinas.',1,'Forman canales que comunican células vecinas.'],
+['adh','Las uniones estrechas se basan en integrinas.',0,'En claudina y ocludina; sellan la superficie intercelular.'],
+['adh','Las uniones focales anclan filamentos intermedios.',0,'Anclan actina a la matriz mediante integrinas.'],
+['adh','Las inmunoglobulinas de adhesión son independientes de calcio.',1,'A diferencia de cadherinas y selectinas.'],
+['rib','Los ribosomas son orgánulos membranosos.',0,'Son no membranosos: ARNr + proteínas.'],
+['rib','El ribosoma eucariota es 80S: 60S + 40S.',1,'Los valores S no se suman aritméticamente.'],
+['rib','La subunidad 40S contiene el ARNr 18S.',1,'Y 33 proteínas.'],
+['rib','La subunidad 60S contiene ARNr 28S, 5,8S y 5S.',1,'Y 49 proteínas.'],
+['rib','Las proteínas ribosómicas se sintetizan en el nucléolo.',0,'Se sintetizan en el citoplasma y migran al núcleo; en el nucléolo se ensamblan con el ARNr.'],
+['rib','Las mitocondrias tienen ribosomas 70S.',1,'Como las bacterias y los cloroplastos.'],
+['rib','El ribosoma completo se ensambla dentro del núcleo.',0,'Las subunidades salen por separado por los poros y se unen en el citoplasma.'],
+['rib','Un polirribosoma son varios ribosomas sobre un mismo ARNm.',1,'Hileras de 5 a 20.']
+];
+console.assert(VF.length===60&&VF.every(v=>TOP[v[0]]&&(v[2]===0||v[2]===1)),'V/F');
+$('vfallsum').textContent=`Ver las ${VF.length} con su justificación`;
+let cur='all',vq,vok=0,vtot=0,vdone=false;
+const pool=()=>VF.filter(v=>cur==='all'||v[0]===cur);
+$('vfchips').innerHTML=[['all','Todas'],...Object.entries(TOP)].map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===cur}">${n}</button>`).join('');
+$('vfchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;for(const c of $('vfchips').children)c.setAttribute('aria-pressed',c.dataset.g===cur);vfNext()});
+function vfNext(){vq=pick(pool());vdone=false;$('vftopic').textContent=TOP[vq[0]];$('vfs').textContent=vq[1];$('vfr').innerHTML=''}
+function vfAns(v){if(vdone)return;vdone=true;vtot++;const good=v===vq[2];if(good)vok++;
+ $('vfr').innerHTML=`<p><span class="${good?'V':'F'}">${good?'Correcto':'Incorrecto'}</span> · es <b>${vq[2]?'Verdadero':'Falso'}</b>. ${vq[3]}</p>`;$('vfsc').textContent=`${vok} / ${vtot}`}
+$('vfV').addEventListener('click',()=>vfAns(1));$('vfF').addEventListener('click',()=>vfAns(0));$('vfnext').addEventListener('click',vfNext);vfNext();
+$('vfall').innerHTML=VF.map(v=>`<tr><td>${v[1]}</td><td class="${v[2]?'V':'F'}">${v[2]?'V':'F'}</td><td>${v[3]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

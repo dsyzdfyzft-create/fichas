@@ -120,6 +120,16 @@
     "secciones": 12
   },
   {
+    "slug": "biologia-celular-y-tisular-t1-t6-celula-pregunta-abierta",
+    "titulo": "Temas 1-6. La célula: pregunta abierta",
+    "subtitulo": "Las 8 preguntas abiertas de exámenes anteriores (eucariota/procariota, eritrocito y ósmosis, cilio 9+2, tabla del citoesqueleto, cromosomas p y q, enlace del N₂, adhesión, ribosomas) con esquema, respuesta modelo y 60 V/F justificados.",
+    "curso": "Biología celular y tisular",
+    "tema": 6,
+    "fecha": "2026-12-13",
+    "preguntas": 60,
+    "secciones": 10
+  },
+  {
     "slug": "biologia-celular-y-tisular-t11-introduccion-a-la-histologia",
     "titulo": "Introducción a la Histología",
     "subtitulo": "De la célula al sistema: qué estudia la histología, qué es un tejido, cuáles son los cuatro tejidos básicos y por qué la estructura celular refleja su función.",
