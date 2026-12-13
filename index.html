@@ -23,6 +23,8 @@
 .filtre{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:34px 0 0}
 .filtre input{flex:1;min-width:200px}
 section.cours{margin-top:44px;--h:248}
+section.cours.sous{margin-top:22px;padding-left:18px;border-left:2px dashed var(--acento)}
+section.cours.sous h2{font-size:1.15em}
 .cours-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .cours-tete h2{border-left:4px solid var(--acento);padding-left:12px}
 .avance{height:8px;border-radius:4px;background:var(--linea);overflow:hidden;margin:10px 0 6px}
@@ -58,9 +60,11 @@ section.cours{margin-top:44px;--h:248}
   const {esc,tono,json,score,errores,leer,ficha,md}=FI;
   const [F,Q]=await Promise.all([json('data/fichas.json'),json('data/qcm.json')]);
   const cursos=[...new Set(F.map(f=>f.curso||'Sans cours'))];
+  // « Matière · Sous-catégorie » : rangée sous sa matière, sans QCM ni score
+  const base=c=>c.split(' · ')[0], sous=c=>c.includes(' · ')?c.split(' · ').slice(1).join(' · '):null;
   const sc=F.map(f=>score(f.slug)).filter(x=>x!=null);
   document.getElementById('k1').textContent=F.length;
-  if(F.length) document.getElementById('resume').textContent=`${F.length} fiches dans ${cursos.length} matières. Chaque fiche finit par un QCM de 15 questions.`;
+  if(F.length) document.getElementById('resume').textContent=`${F.length} fiches dans ${new Set(cursos.map(base)).size} matières. Chaque fiche finit par un QCM de 15 questions.`;
   document.getElementById('k2').textContent=sc.length;
   document.getElementById('k3').textContent=sc.length?(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1).replace('.',','):'–';
   const nErr=errores.lista().length;
@@ -81,6 +85,10 @@ section.cours{margin-top:44px;--h:248}
       if(!l.length) continue;
       const faits=tous.filter(f=>score(f.slug)!=null).length, mait=tous.filter(f=>score(f.slug)>=12).length;
       const gq=Q.filter(x=>x.curso===c);
+      const etiq=f=>f.temas?'Temas '+esc(f.temas):f.tema!=null?'Tema '+esc(f.tema):'Tema';
+      if(sous(c)){html+=`<section class="cours sous tono" style="--h:${tono(base(c))}"><div class="cours-tete"><h2>${esc(sous(c))}</h2></div>
+        <div class="avance-txt">${esc(base(c))} · pour la question ouverte de l’examen</div>
+        <div class="grille">${l.map(f=>`<a class="fiche" href="fichas/${esc(f.slug)}.html"><span class="t">${etiq(f)}</span><h3>${esc(f.titulo)}</h3><p>${esc(f.subtitulo||'')}</p><div class="pied"><span class="chip gris">Pregunta abierta</span><span style="color:var(--suave);font-size:.8rem">${esc(f.fecha||'')}</span></div></a>`).join('')}</div></section>`;continue}
       html+=`<section class="cours tono" style="--h:${tono(c)}"><div class="cours-tete"><h2>${esc(c)}</h2>
         <span style="display:flex;gap:8px;flex-wrap:wrap"><a class="bot sec peq" href="examen.html#${encodeURIComponent(c)}">Examen blanc</a><button class="bot sec peq" data-anki="${esc(c)}">Télécharger pour Anki</button></span></div>
         <div class="avance"><i style="width:${tous.length?mait/tous.length*100:0}%"></i></div>

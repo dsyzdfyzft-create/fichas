@@ -70,26 +70,6 @@
     "secciones": 7
   },
   {
-    "slug": "biologia-celular-y-tisular-t7-metodo-vf-mitosis-meiosis",
-    "titulo": "Tema 7. Método V/F con foto: mitosis y meiosis",
-    "subtitulo": "Las 16 fases una por una: qué se ve en la foto, recuentos, confusiones y 66 afirmaciones V/F corregidas para la pregunta abierta.",
-    "curso": "Biología celular y tisular",
-    "tema": 7,
-    "fecha": "2026-12-13",
-    "preguntas": 0,
-    "secciones": 16
-  },
-  {
-    "slug": "biologia-celular-y-tisular-t7-gametogenesis-sangre-pregunta-abierta",
-    "titulo": "Gametogénesis, fecundación, ciclo celular y sangre: pregunta abierta",
-    "subtitulo": "Ovogénesis y espermatogénesis con la ploidía, dibujos del espermatozoide y del ciclo celular, fecundación, tabla de células sanguíneas, frotis del examen 3, actividad de tejido hematopoyético 2025-26 y 52 V/F justificados.",
-    "curso": "Biología celular y tisular",
-    "tema": 7,
-    "fecha": "2026-12-13",
-    "preguntas": 52,
-    "secciones": 9
-  },
-  {
     "slug": "biologia-celular-y-tisular-t8-tema-8-replicacion-del-adn",
     "titulo": "Tema 8. Replicación del ADN",
     "subtitulo": "Cómo la célula copia su ADN antes de dividirse: proceso semiconservativo, bidireccional y semidiscontinuo, catalizado por el replisoma, con diferencias entre procariotas, eucariotas y mitocondrias.",
@@ -120,26 +100,6 @@
     "secciones": 7
   },
   {
-    "slug": "biologia-celular-y-tisular-t9-t10-transcripcion-traduccion-pregunta-abierta",
-    "titulo": "Tema 9-10. Transcripción y traducción: pregunta abierta",
-    "subtitulo": "Cada etapa con esquema, palabras clave, frase modelo y trampas; comparaciones, mutaciones, ejercicios de secuencias infinitos, 60 V/F justificados y 10 preguntas tipo con respuesta modelo.",
-    "curso": "Biología celular y tisular",
-    "tema": 10,
-    "fecha": "2026-12-13",
-    "preguntas": 60,
-    "secciones": 12
-  },
-  {
-    "slug": "biologia-celular-y-tisular-t1-t6-celula-pregunta-abierta",
-    "titulo": "Temas 1-6. La célula: pregunta abierta",
-    "subtitulo": "Las 8 preguntas abiertas de exámenes anteriores (eucariota/procariota, eritrocito y ósmosis, cilio 9+2, tabla del citoesqueleto, cromosomas p y q, enlace del N₂, adhesión, ribosomas) con esquema, respuesta modelo y 60 V/F justificados.",
-    "curso": "Biología celular y tisular",
-    "tema": 6,
-    "fecha": "2026-12-13",
-    "preguntas": 60,
-    "secciones": 10
-  },
-  {
     "slug": "biologia-celular-y-tisular-t11-introduccion-a-la-histologia",
     "titulo": "Introducción a la Histología",
     "subtitulo": "De la célula al sistema: qué estudia la histología, qué es un tejido, cuáles son los cuatro tejidos básicos y por qué la estructura celular refleja su función.",
@@ -148,16 +108,6 @@
     "fecha": "2026-11-12",
     "preguntas": 15,
     "secciones": 6
-  },
-  {
-    "slug": "biologia-celular-y-tisular-t11-identificar-tejidos-con-foto",
-    "titulo": "Tema 11-19. Identificar tejidos con foto",
-    "subtitulo": "25 tejidos con fotos reales del curso: qué tejido es, cómo identificarlo (claves), dónde se encuentra, confusiones, respuesta modelo y test con fotos.",
-    "curso": "Biología celular y tisular",
-    "tema": 11,
-    "fecha": "2026-12-13",
-    "preguntas": 0,
-    "secciones": 25
   },
   {
     "slug": "biologia-celular-y-tisular-t12-tema-12-tejido-epitelial",
@@ -210,16 +160,6 @@
     "secciones": 5
   },
   {
-    "slug": "biologia-celular-y-tisular-t16-t18-hueso-musculo-pregunta-abierta",
-    "titulo": "Tema 16-18. Hueso y músculo: pregunta abierta",
-    "subtitulo": "Las preguntas abiertas ya caídas (osificación, compacto/esponjoso, osteona, células óseas, sarcómero, proteínas miofibrilares) con esquema, respuesta modelo y trampas; placa epifisaria, fracturas, 61 V/F justificados.",
-    "curso": "Biología celular y tisular",
-    "tema": 16,
-    "fecha": "2026-12-13",
-    "preguntas": 61,
-    "secciones": 15
-  },
-  {
     "slug": "biologia-celular-y-tisular-t17-tema-17-osteogenesis",
     "titulo": "Tema 17. Osteogénesis",
     "subtitulo": "Cómo se forma el hueso (osificación intramembranosa y endocondral), cómo crece en longitud y grosor, cómo se remodela según la carga (ley de Wolff) y cómo se repara tras una fractura.",
@@ -248,6 +188,72 @@
     "fecha": "2026-11-29",
     "preguntas": 15,
     "secciones": 6
+  },
+  {
+    "slug": "biologia-celular-y-tisular-t1-t6-celula-pregunta-abierta",
+    "titulo": "La célula: pregunta abierta",
+    "subtitulo": "Las 8 preguntas abiertas de exámenes anteriores (eucariota/procariota, eritrocito y ósmosis, cilio 9+2, tabla del citoesqueleto, cromosomas p y q, enlace del N₂, adhesión, ribosomas) con esquema, respuesta modelo y 60 V/F justificados.",
+    "curso": "Biología celular y tisular · Preguntas abiertas",
+    "tema": 6,
+    "fecha": "2026-12-13",
+    "preguntas": 60,
+    "secciones": 10,
+    "temas": "1-6"
+  },
+  {
+    "slug": "biologia-celular-y-tisular-t7-metodo-vf-mitosis-meiosis",
+    "titulo": "Método V/F con foto: mitosis y meiosis",
+    "subtitulo": "Las 16 fases una por una: qué se ve en la foto, recuentos, confusiones y 66 afirmaciones V/F corregidas para la pregunta abierta.",
+    "curso": "Biología celular y tisular · Preguntas abiertas",
+    "tema": 7,
+    "fecha": "2026-12-13",
+    "preguntas": 0,
+    "secciones": 16,
+    "temas": "7"
+  },
+  {
+    "slug": "biologia-celular-y-tisular-t7-gametogenesis-sangre-pregunta-abierta",
+    "titulo": "Gametogénesis, fecundación, ciclo celular y sangre: pregunta abierta",
+    "subtitulo": "Ovogénesis y espermatogénesis con la ploidía, dibujos del espermatozoide y del ciclo celular, fecundación, tabla de células sanguíneas, frotis del examen 3, actividad de tejido hematopoyético 2025-26 y 52 V/F justificados.",
+    "curso": "Biología celular y tisular · Preguntas abiertas",
+    "tema": 7,
+    "fecha": "2026-12-13",
+    "preguntas": 52,
+    "secciones": 9,
+    "temas": "7"
+  },
+  {
+    "slug": "biologia-celular-y-tisular-t9-t10-transcripcion-traduccion-pregunta-abierta",
+    "titulo": "Transcripción y traducción: pregunta abierta",
+    "subtitulo": "Cada etapa con esquema, palabras clave, frase modelo y trampas; comparaciones, mutaciones, ejercicios de secuencias infinitos, 60 V/F justificados y 10 preguntas tipo con respuesta modelo.",
+    "curso": "Biología celular y tisular · Preguntas abiertas",
+    "tema": 10,
+    "fecha": "2026-12-13",
+    "preguntas": 60,
+    "secciones": 12,
+    "temas": "8-10"
+  },
+  {
+    "slug": "biologia-celular-y-tisular-t11-identificar-tejidos-con-foto",
+    "titulo": "Identificar tejidos con foto",
+    "subtitulo": "25 tejidos con fotos reales del curso: qué tejido es, cómo identificarlo (claves), dónde se encuentra, confusiones, respuesta modelo y test con fotos.",
+    "curso": "Biología celular y tisular · Preguntas abiertas",
+    "tema": 11,
+    "fecha": "2026-12-13",
+    "preguntas": 0,
+    "secciones": 25,
+    "temas": "11-19"
+  },
+  {
+    "slug": "biologia-celular-y-tisular-t16-t18-hueso-musculo-pregunta-abierta",
+    "titulo": "Hueso y músculo: pregunta abierta",
+    "subtitulo": "Las preguntas abiertas ya caídas (osificación, compacto/esponjoso, osteona, células óseas, sarcómero, proteínas miofibrilares) con esquema, respuesta modelo y trampas; placa epifisaria, fracturas, 61 V/F justificados.",
+    "curso": "Biología celular y tisular · Preguntas abiertas",
+    "tema": 16,
+    "fecha": "2026-12-13",
+    "preguntas": 61,
+    "secciones": 15,
+    "temas": "16-18"
   },
   {
     "slug": "drenaje-linfatico-t1-tema-1-introduccion-al-drenaje-linfatico-manual",

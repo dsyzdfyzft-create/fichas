@@ -33,7 +33,7 @@
 <script>
 (async function(){
   const {esc,md,json,ficha,quiz,barajar,itemsDeFicha,errores,tono,leer,escribir}=FI;
-  const F=await json('data/fichas.json'), cursos=[...new Set(F.map(f=>f.curso).filter(Boolean))];
+  const F=await json('data/fichas.json'), cursos=[...new Set(F.map(f=>f.curso).filter(c=>c&&!c.includes(' · ')))];
   const sel=document.getElementById('curso'), zona=document.getElementById('zona');
   const pre=decodeURIComponent(location.hash.slice(1));
   sel.innerHTML=cursos.map(c=>`<option ${c===pre?'selected':''}>${esc(c)}</option>`).join('');
