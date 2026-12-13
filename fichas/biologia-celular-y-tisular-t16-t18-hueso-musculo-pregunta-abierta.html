@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hueso y músculo: pregunta abierta</title>
+<meta name="claude:search" content="Ficha para la pregunta abierta de biología tisular sobre tejido óseo (tema 16), osteogénesis (tema 17) y tejido muscular (tema 18): células óseas y funciones, matriz ósea, periostio y endostio, hueso compacto frente a esponjoso, osteona dibujada, osificación intramembranosa y endocondral con sus etapas, placa epifisaria y sus zonas, crecimiento en diámetro, remodelación y ley de Wolff, consolidación de fracturas, organización del músculo esquelético, sarcómero y sus bandas, proteínas miofibrilares, tríada y contracción, tipos de músculo, V/F justificados y preguntas de examen con respuesta modelo.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#15181d,#e9ebef);--mute:light-dark(#646b78,#9aa1ad);--line:light-dark(#e3e5ea,#2a2f37);--p:light-dark(#d1242f,#ff6b73);--m:light-dark(#1f5fbf,#6aa8ff);--soft:light-dark(#f6f7f9,#1a1e24);--ok:light-dark(#1a7f37,#4ac26b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--m)}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.1;font-weight:700;margin:8px 0 10px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;font-weight:700;margin:56px 0 12px}
+h3{font-size:clamp(19px,2.2vw,22px);line-height:1.2;margin:0 0 8px}
+p{max-width:72ch}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
+nav{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{text-decoration:none;font-size:15px}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.note{font-size:14px;color:var(--mute)}
+.tpl{background:var(--soft);padding:16px 18px;border-radius:8px;max-width:84ch}
+.tpl p{margin:6px 0}
+.tpl em{color:var(--p);font-style:normal;font-weight:600}
+.stage{border-top:1px solid var(--line);padding:24px 0 14px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:12px 32px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage svg,.wide svg{width:100%;height:auto;display:block;color:var(--ink)}
+.wide{max-width:780px;margin:14px 0}
+.cap{font-size:13px;color:var(--mute);margin:6px 0 0}
+.facts{display:grid;gap:12px}
+.facts b.k{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.facts ul,.facts ol{margin:2px 0 0;padding-left:20px}
+.facts p{margin:0}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.kw span{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.trap b.k{color:var(--p)}
+.model{background:var(--soft);border-radius:8px;padding:10px 14px}
+.model p{margin:4px 0}
+.ex{font-size:12px;font-weight:700;color:var(--p);border:1px solid var(--p);border-radius:999px;padding:0 8px;margin-left:8px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;font-weight:600}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--m);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.box{background:var(--soft);border-radius:10px;padding:18px}
+.V{color:var(--ok);font-weight:700}.F{color:var(--p);font-weight:700}
+.nolbl .lbl{visibility:hidden}
+.vf p{margin:6px 0}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a919c"/></marker><pattern id="trab" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0L9 9M9 0L0 9" stroke="#c08a3e" stroke-width="1.6"/></pattern></defs></svg>
+<main>
+<p class="note"><a href="../index.html">← Biblioteca</a> · Biología celular y tisular · Temas 16, 17 y 18 · Pregunta abierta</p>
+<h1>Hueso y músculo: responder la pregunta abierta</h1>
+<p class="lead">Las preguntas abiertas que ya han caído en los exámenes de Bio tisular sobre hueso y músculo, cada una con su esquema para dibujar, palabras clave, respuesta modelo y trampas. Después: V/F justificados. Todo sale de los temas 16 (tejido óseo), 17 (osteogénesis) y 18 (tejido muscular).</p>
+
+<nav class="scroll"><a href="#metodo">Método</a><a href="#celulas">Células óseas</a><a href="#matriz">Matriz y periostio</a><a href="#tipos">Compacto / esponjoso</a><a href="#osteona">Osteona</a><a href="#osif">Osificación</a><a href="#crec">Crecimiento</a><a href="#remod">Remodelación</a><a href="#fractura">Fractura</a><a href="#musculo">Músculo</a><a href="#sarcomero">Sarcómero</a><a href="#proteinas">Proteínas</a><a href="#tiposm">Tipos de músculo</a><a href="#vf">V/F</a><a href="#preguntas">Preguntas de examen</a></nav>
+
+<section id="metodo">
+<h2>Método: lo que ya ha caído y cómo contestar</h2>
+<div class="tpl">
+<p><em>Ya caído en examen:</em> ¿Cómo se forma el hueso? Describe los dos tipos de osificación · Explica la osificación endocondral y enumera sus etapas · Diferencias entre hueso esponjoso y compacto (<b>2 veces</b>) · Dibuja una osteona · Células óseas y funciones · Organización de las miofibrillas, dibuja un sarcómero · Proteínas miofibrilares y su función.</p>
+<p><em>«Describe / explica…»</em> Primero una definición de una frase (qué es, a partir de qué, dónde), luego las etapas numeradas con 2 palabras clave cada una.</p>
+<p><em>«Dibuja…»</em> Dibujo grande, a lápiz, con <b>todas las flechas de nombres</b> por fuera del dibujo. Un dibujo sin nombres no puntúa.</p>
+<p><em>«Diferencias…»</em> Tabla o pares de frases («en el compacto… mientras que en el esponjoso…»), mínimo 4 criterios: estructura, unidad, médula, localización.</p>
+<p><em>«V/F, justifica»</em> V o F + la regla del curso + corrige la frase si es falsa.</p>
+</div>
+</section>
+
+<section id="celulas">
+<h2>Células óseas y sus funciones <span class="ex">examen</span></h2>
+<div class="stage">
+<div><svg viewBox="0 0 420 240" role="img" aria-label="Linaje de las células óseas">
+<g font-size="10.5" fill="currentColor" text-anchor="middle">
+<rect x="4" y="30" width="94" height="36" rx="6" fill="none" stroke="#8a919c"/><text x="51" y="52">Cél. mesenquimal</text>
+<rect x="110" y="30" width="94" height="36" rx="6" fill="none" stroke="var(--m)" stroke-width="2"/><text x="157" y="52">Osteoprogenitora</text>
+<rect x="216" y="30" width="94" height="36" rx="6" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="263" y="52" font-weight="700">Osteoblasto</text>
+<rect x="322" y="30" width="94" height="36" rx="6" fill="none" stroke="#c08a3e" stroke-width="2"/><text x="369" y="52" font-weight="700">Osteocito</text>
+<line x1="98" y1="48" x2="108" y2="48" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/><line x1="204" y1="48" x2="214" y2="48" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/><line x1="310" y1="48" x2="320" y2="48" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>
+<g font-size="9.5" fill="var(--mute)"><text x="51" y="82">célula madre</text><text x="157" y="82">precursora</text><text x="157" y="94">periostio · endostio</text><text x="157" y="106">canales de Havers</text><text x="263" y="82">SINTETIZA osteoide</text><text x="263" y="94">polaridad</text><text x="263" y="106">vesículas de matriz</text><text x="369" y="82">MANTIENE la matriz</text><text x="369" y="94">laguna + canalículos</text><text x="369" y="106">calcemia · mecanosensor</text></g>
+<text x="316" y="20" font-size="9.5" fill="var(--mute)">rodeado de matriz mineralizada</text>
+<rect x="110" y="160" width="94" height="36" rx="6" fill="none" stroke="#8a919c"/><text x="157" y="176">Monocito</text><text x="157" y="189" font-size="9.5" fill="var(--mute)">(derivados, sangre)</text>
+<line x1="204" y1="178" x2="244" y2="178" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/><text x="224" y="170" font-size="9.5" fill="var(--mute)">fusión</text>
+<rect x="246" y="156" width="150" height="44" rx="6" fill="var(--p)" fill-opacity=".08" stroke="var(--p)" stroke-width="2"/><text x="321" y="176" font-weight="700">Osteoclasto</text><text x="321" y="190" font-size="9.5" fill="var(--mute)">2-50 núcleos · borde festoneado</text>
+<text x="321" y="216" font-size="9.5" fill="var(--mute)">RESORBE hueso en las lagunas de Howship</text>
+</g></svg>
+<p class="cap">Dos linajes: el formador (mesénquima → osteoblasto → osteocito) y el destructor (monocitos → osteoclasto).</p></div>
+<div class="facts">
+<div><b class="k">Células osteoprogenitoras</b><p>Proceden de células madre mesenquimales; son las <b>precursoras de los osteoblastos</b>. Están en la <b>capa interna del periostio</b>, el <b>endostio</b> y recubriendo los <b>canales de Havers</b>.</p></div>
+<div><b class="k">Osteoblastos: síntesis</b><p>Sintetizan y secretan los componentes <b>orgánicos</b> de la matriz (osteoide: colágeno I, glicoproteínas, proteoglicanos) y liberan <b>vesículas de matriz</b> que inician la mineralización. Forman laminillas del grosor de una célula en la superficie donde se fabrica hueso nuevo. Tienen <b>polaridad</b>.</p></div>
+<div><b class="k">Osteocitos: mantenimiento</b><p>Las células óseas <b>más abundantes</b>. Son osteoblastos rodeados del osteoide que sintetizaron, aislados en <b>lagunas</b>; casi inactivos. Sus filopodios los conectan por <b>canalículos</b>. Mantienen la matriz, controlan la <b>calcemia y fosfatemia</b> y son <b>sensores mecánicos</b> (Ley de Wolff).</p></div>
+<div><b class="k">Osteoclastos: resorción</b><p>Grandes, <b>multinucleados (2-50 núcleos)</b>, formados por <b>fusión de derivados de monocitos</b> sanguíneos. Con capacidad fagocítica, se sitúan en las <b>lagunas de Howship</b> y resorben hueso con su <b>borde festoneado</b>.</p></div>
+<div class="kw"><span>precursor</span><span>síntesis</span><span>mantenimiento</span><span>resorción</span><span>lagunas de Howship</span><span>canalículos</span></div>
+<div class="trap"><b class="k">Trampa</b><p>El osteoclasto <b>no</b> viene de la célula osteoprogenitora: viene de los monocitos (linaje sanguíneo).</p></div>
+</div>
+</div>
+</section>
+
+<section id="matriz">
+<h2>Matriz ósea, periostio y endostio</h2>
+<div class="stage">
+<div><table class="stack"><thead><tr><th>Componente</th><th>Qué contiene</th></tr></thead><tbody>
+<tr><td><b>Osteoide (35 %)</b></td><td>Parte orgánica: 50 % del volumen y 30 % del peso. Colágeno <b>tipo I</b> (y algo de tipo V). Proteínas no colágenas (10 %): GAGs (condroitín sulfato, keratán sulfato, ácido hialurónico), glicoproteínas (<b>osteocalcina, osteonectina</b>), factores de crecimiento y citoquinas.</td></tr>
+<tr><td><b>Mineral óseo (65 %)</b></td><td>70 % del peso. Sobre todo <b>calcio y fosfato</b>, que forman cristales de <b>hidroxiapatita</b> Ca₁₀(PO₄)₆(OH)₂; también bicarbonato, citrato, Mg²⁺, K⁺, Na⁺.</td></tr>
+</tbody></table>
+<p class="cap">Mineralización: los osteoblastos secretan osteoide y liberan vesículas de matriz con proteínas que inician la mineralización; los primeros cristales de hidroxiapatita crecen rápido uniéndose a los vecinos.</p></div>
+<div class="facts">
+<div><b class="k">Características y funciones del tejido óseo</b><p>Tejido conectivo especializado con <b>MEC mineralizada</b>, vascularizado e inervado, en constante renovación. Funciones <b>mecánicas</b> (soporte, locomoción, protección) y <b>metabólicas</b> (almacén de Ca²⁺ y fosfato, homeostasis del calcio, médula hematopoyética).</p></div>
+<div><b class="k">Periostio</b><p>Recubre la superficie <b>externa</b> del hueso. Capa externa de conjuntivo denso (<b>nutrición</b>) y capa interna de células osteoprogenitoras (<b>suministro de células</b>). Muy vascularizado; unido al hueso por las <b>fibras de Sharpey</b>.</p></div>
+<div><b class="k">Endostio</b><p>Capa de células osteoprogenitoras que recubre las <b>cavidades internas</b>.</p></div>
+<div><b class="k">Médula ósea</b><p>Roja (hematopoyética) y amarilla (adiposa, en el adulto). La amarilla puede volver a ser roja ante una pérdida de sangre.</p></div>
+</div>
+</div>
+</section>
+
+<section id="tipos">
+<h2>Hueso compacto frente a esponjoso <span class="ex">examen ×2</span></h2>
+<div class="stage">
+<div><svg viewBox="0 0 400 330" role="img" aria-label="Hueso largo: epífisis esponjosa, diáfisis compacta">
+<g font-size="11" fill="currentColor">
+<ellipse cx="120" cy="62" rx="46" ry="40" fill="url(#trab)" stroke="#c08a3e" stroke-width="3"/>
+<ellipse cx="120" cy="268" rx="46" ry="40" fill="url(#trab)" stroke="#c08a3e" stroke-width="3"/>
+<path d="M78 46 A46 40 0 0 1 162 46" fill="none" stroke="var(--m)" stroke-width="6"/>
+<path d="M78 284 A46 40 0 0 0 162 284" fill="none" stroke="var(--m)" stroke-width="6"/>
+<rect x="96" y="84" width="48" height="162" fill="#c08a3e"/>
+<rect x="108" y="96" width="24" height="138" fill="#e8c95a" fill-opacity=".55"/>
+<line x1="80" y1="90" x2="160" y2="90" stroke="var(--m)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="92" y="84" width="56" height="162" fill="none" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<g stroke="#8a919c"><line x1="150" y1="40" x2="215" y2="22"/><line x1="150" y1="66" x2="215" y2="56"/><line x1="160" y1="90" x2="215" y2="92"/><line x1="144" y1="140" x2="215" y2="132"/><line x1="128" y1="170" x2="215" y2="170"/><line x1="148" y1="205" x2="215" y2="208"/><line x1="132" y1="226" x2="215" y2="244"/></g>
+<text x="220" y="26">Cartílago articular (hialino)</text>
+<text x="220" y="60">Epífisis: hueso <tspan font-weight="700">esponjoso</tspan></text><text x="220" y="73" font-size="9.5" fill="var(--mute)">trabéculas + médula roja</text>
+<text x="220" y="96">Placa / línea epifisaria</text>
+<text x="220" y="136">Diáfisis: hueso <tspan font-weight="700">compacto</tspan></text><text x="220" y="149" font-size="9.5" fill="var(--mute)">osteonas (cortical)</text>
+<text x="220" y="174">Cavidad medular</text><text x="220" y="187" font-size="9.5" fill="var(--mute)">médula amarilla (adulto)</text>
+<text x="220" y="212" fill="var(--ok)">Periostio</text>
+<text x="220" y="248">Endostio (recubre la cavidad)</text>
+</g></svg>
+<p class="cap">Hueso largo maduro: los dos tipos son hueso <b>laminar</b>; cambian según la densidad de la MEC.</p></div>
+<div class="facts">
+<table class="stack"><thead><tr><th>Criterio</th><th>Compacto (cortical)</th><th>Esponjoso (trabecular)</th></tr></thead><tbody>
+<tr><td>Estructura</td><td>Masa densa de <b>osteonas</b> (láminas concéntricas alrededor del conducto de Havers) + láminas intersticiales</td><td>Red de láminas finas e irregulares: <b>trabéculas o espículas</b>, con lagunas y osteocitos</td></tr>
+<tr><td>Espacios</td><td>Casi sin espacios; canales de Havers y de Volkmann</td><td>Espacios interconectados con <b>médula ósea</b></td></tr>
+<tr><td>Tipo</td><td>Siempre secundario (laminar)</td><td>Primario o secundario</td></tr>
+<tr><td>Recubrimiento</td><td>Periostio por fuera</td><td>Trabéculas cubiertas de <b>endostio</b></td></tr>
+<tr><td>Localización</td><td>Gruesos cilindros de la <b>diáfisis</b>, fina cubierta sobre la epífisis, superficie de los huesos planos del cráneo</td><td>Centro de la <b>epífisis</b> de huesos largos, <b>huesos cortos</b>, entre las láminas del cráneo (<b>diploe</b>)</td></tr>
+</tbody></table>
+<div class="trap"><b class="k">Trampa</b><p>No confundir <b>compacto/esponjoso</b> (según la densidad) con <b>laminar/no laminar</b> (según la estructura). El no laminar (primario) es inmaduro: fibras de colágeno I desorganizadas, más osteocitos al azar, menos mineralizado; aparece en el embrión y tras una fractura (callo).</p></div>
+</div>
+</div>
+<table class="stack"><thead><tr><th>Tipo de hueso</th><th>Aspecto histológico</th><th>Distribución</th></tr></thead><tbody>
+<tr><td>No laminar (primario)</td><td>Irregular, células y fibras al azar</td><td>Hueso en desarrollo y callo óseo</td></tr>
+<tr><td>Laminar (secundario)</td><td>Haces paralelos de colágeno en láminas finas (paralelas o concéntricas)</td><td>Casi todo el cuerpo (el más abundante en el adulto)</td></tr>
+<tr><td>Compacto (cortical)</td><td>Osteonas empaquetadas con láminas intersticiales</td><td>Región externa y gruesa de los huesos</td></tr>
+<tr><td>Esponjoso (trabecular)</td><td>Trabéculas cubiertas de endostio</td><td>Canal medular, epífisis</td></tr>
+</tbody></table>
+</section>
+
+<section id="osteona">
+<h2>Dibujar una osteona <span class="ex">examen</span></h2>
+<div class="stage">
+<div id="ostfig"><div id="ostsvg"></div>
+<div class="chips"><button id="ostlbl" aria-pressed="false">Ocultar nombres</button></div>
+<p class="cap">Corte transversal de hueso compacto. Oculta los nombres y nómbralos tú.</p></div>
+<div class="facts">
+<div><b class="k">Elementos que hay que nombrar</b><ol><li><b>Conducto de Havers</b>: canal central con vasos sanguíneos y nervios.</li><li><b>Laminillas concéntricas</b> de matriz ósea alrededor del conducto.</li><li><b>Lagunas</b> con <b>osteocitos</b>, en anillos entre las laminillas.</li><li><b>Canalículos</b>: unen las lagunas entre sí y con el conducto central; contienen las prolongaciones de los osteocitos.</li><li><b>Línea (sustancia) cementante</b>: límite de la osteona.</li><li><b>Conductos de Volkmann</b>: perpendiculares, comunican los conductos de Havers.</li><li><b>Láminas intersticiales</b>: restos de osteonas antiguas entre las recientes.</li></ol></div>
+<div><b class="k">Cómo se forma (frase extra que suma)</b><p>Empieza como un canal ancho; los osteoblastos de la periferia depositan lamelas sucesivas, el diámetro del conducto se reduce y los osteoblastos quedan atrapados como <b>osteocitos</b> en lagunas.</p></div>
+<table class="stack"><thead><tr><th>Conducto</th><th>Orientación</th><th>Contiene</th></tr></thead><tbody>
+<tr><td>Havers</td><td>Central, paralelo al eje del hueso</td><td>Vasos y nervios de la osteona</td></tr>
+<tr><td>Volkmann</td><td>Perpendicular (transversal)</td><td>Vasos que comunican conductos de Havers entre sí</td></tr>
+<tr><td>Canalículo</td><td>Radial, microscópico</td><td>Prolongaciones citoplasmáticas de los osteocitos</td></tr>
+</tbody></table>
+<div class="trap"><b class="k">Trampa de examen</b><p>«Los vasos y nervios pasan por…» → <b>canal de Havers</b>, no por el canal de Howship (eso es una laguna de resorción de osteoclastos).</p></div>
+</div>
+</div>
+</section>
+
+<section id="osif">
+<h2>Osteogénesis: cómo se forma el hueso <span class="ex">examen</span></h2>
+<p><b>Definición modelo:</b> la osteogénesis u osificación es la formación de tejido óseo a partir de células mesenquimales, que se agrupan en un <b>centro de osificación</b> y se diferencian en células óseas; el hueso se produce por <b>síntesis y secreción de osteoide</b> con su posterior <b>mineralización</b>. Primero se genera hueso <b>no laminar (primario)</b> que madura a <b>laminar</b>. Hay dos tipos: <b>intramembranosa</b> (directa, sobre una lámina de mesénquima) y <b>endocondral</b> (indirecta, sobre un molde de cartílago).</p>
+
+<div class="stage">
+<div><div id="intrasvg"></div><p class="cap">Osificación intramembranosa, paso a paso.</p></div>
+<div class="facts">
+<h3>Intramembranosa (directa)</h3>
+<div><b class="k">Dónde</b><p>Huesos <b>planos del cráneo</b>, <b>mandíbula</b> y <b>clavícula</b>. También permite el crecimiento de huesos cortos y el aumento de <b>diámetro</b> de los huesos largos (crecimiento <b>aposicional</b>).</p></div>
+<div><b class="k">Etapas</b><ol><li>Las células mesenquimales se agrupan en el centro de osificación → <b>células osteoprogenitoras</b> → <b>osteoblastos</b>.</li><li>Los osteoblastos segregan <b>osteoide</b> hasta quedar rodeados.</li><li>Rodeados de matriz, se transforman en <b>osteocitos</b>, con lagunas y canalículos.</li><li>El depósito de calcio y sales minerales endurece la matriz en unos días (<b>mineralización</b>).</li><li>Aparecen <b>trabéculas o espículas</b> que se <b>fusionan</b> en una red: <b>hueso esponjoso</b>. Los centros cercanos se fusionan.</li></ol></div>
+<div class="trap"><b class="k">Trampa de examen</b><p>«La primera fase de la osificación intramembranosa es…» → la <b>diferenciación de células osteoprogenitoras en osteoblastos</b> (no la secreción de osteoide, ni los osteoclastos).</p></div>
+</div>
+</div>
+
+<h3 style="margin-top:28px">Endocondral (indirecta) <span class="ex">examen: enumera las etapas</span></h3>
+<div class="wide" id="endosvg"></div>
+<p class="cap">Azul = cartílago hialino · marrón = hueso · rojo = arteria nutricia.</p>
+<div class="stage">
+<div class="facts">
+<div><b class="k">Dónde y cuándo</b><p>La <b>mayoría de los huesos</b> (largos, cortos, vértebras). Empieza en el <b>2º trimestre de vida fetal</b> y continúa hasta la <b>adolescencia</b> en la placa epifisaria.</p></div>
+<div><b class="k">Las 6 etapas (respuesta de examen)</b><ol><li><b>Molde de cartílago hialino</b>: las células mesenquimales se diferencian en condrogénicas y condroblastos; el molde está rodeado de pericondrio.</li><li><b>Crecimiento del molde</b> por crecimiento intersticial y aposicional.</li><li><b>Collar óseo</b>: en la diáfisis el pericondrio se transforma en <b>periostio</b> y forma un anillo de hueso alrededor del cartílago.</li><li><b>Centro de osificación primario</b> (diáfisis): los condrocitos centrales mueren y calcifican su matriz; la <b>arteria nutricia</b> invade la zona con células osteoprogenitoras que reemplazan el cartílago por hueso; se forma la cavidad medular.</li><li><b>Centros de osificación secundarios</b> en las <b>epífisis</b>, después del nacimiento.</li><li>Solo queda cartílago en el <b>cartílago articular</b> y en la <b>placa epifisaria</b> (crecimiento en longitud).</li></ol></div>
+<p class="note">El curso lo resume en 4 pasos: modelo cartilaginoso → collar óseo → centro primario → centros secundarios.</p>
+</div>
+<div class="facts">
+<table class="stack"><thead><tr><th></th><th>Intramembranosa</th><th>Endocondral</th></tr></thead><tbody>
+<tr><td>Punto de partida</td><td>Lámina de mesénquima</td><td>Molde de cartílago hialino</td></tr>
+<tr><td>Centros primarios</td><td>Múltiples, se fusionan</td><td>Único (diáfisis)</td></tr>
+<tr><td>Rasgos</td><td>Calcificación, formación de trabéculas, desarrollo del periostio</td><td>Osificación 2ria de la epífisis, cavidad medular, cartílago articular y placas epifisarias</td></tr>
+<tr><td>Huesos</td><td>Planos del cráneo, mandíbula, clavícula</td><td>Largos, cortos, vértebras</td></tr>
+</tbody></table>
+<div class="kw"><span>centro de osificación</span><span>osteoide</span><span>mineralización</span><span>molde de cartílago</span><span>collar óseo</span><span>arteria nutricia</span><span>centro 1rio / 2rio</span><span>placa epifisaria</span></div>
+<div class="trap"><b class="k">Trampa</b><p>El centro <b>primario</b> está en la <b>diáfisis</b>; los <b>secundarios</b> en las <b>epífisis</b> y aparecen <b>tras el nacimiento</b>.</p></div>
+</div>
+</div>
+</section>
+
+<section id="crec">
+<h2>Crecimiento del hueso: longitud y diámetro</h2>
+<div class="stage">
+<div><div id="placasvg"></div><p class="cap">Placa epifisaria: de la epífisis (arriba) a la diáfisis (abajo).</p></div>
+<div class="facts">
+<div><b class="k">Crecimiento en longitud</b><p>Por la <b>placa epifisaria</b> (cartílago de crecimiento), entre diáfisis y epífisis: proliferación de los condrocitos epifisarios, controlada por la <b>hormona del crecimiento</b>. Desde el 2º trimestre de vida hasta la pubertad.</p></div>
+<div><b class="k">Las 5 zonas (epífisis → diáfisis)</b><ol><li><b>Reserva</b>: condroblastos dispersos que <b>no proliferan</b>.</li><li><b>Proliferación</b>: condroblastos algo mayores, <b>apilados</b>, en mitosis activa.</li><li><b>Hipertrofia</b>: condrocitos <b>grandes</b> en columnas.</li><li><b>Degeneración o calcificación</b>: mueren los condrocitos hipertrofiados y se <b>calcifica</b> la matriz.</li><li><b>Osteogénica</b>: la zona se vuelve frágil y la invaden células osteoprogenitoras (→ osteoblastos) y capilares; el cartílago reabsorbido se reemplaza por hueso esponjoso.</li></ol></div>
+<div><b class="k">Dato clave</b><p>Zona de proliferación ≈ zona osteogénica: el <b>grosor de la placa es constante</b>.</p></div>
+<div><b class="k">Crecimiento en diámetro (aposicional)</b><ol><li>Las osteoprogenitoras del <b>periostio</b> se diferencian en osteoblastos en la superficie externa.</li><li>Forman <b>crestas óseas</b> a ambos lados de los vasos periósticos.</li><li>Las crestas se fusionan en un túnel que encierra el vaso (futuro conducto de Havers).</li><li>Los osteoblastos del túnel forman láminas concéntricas hacia dentro: nueva <b>osteona</b>.</li></ol><p>A la vez, los <b>osteoclastos</b> destruyen hueso por dentro y agrandan la cavidad medular.</p></div>
+</div>
+</div>
+<table class="stack"><thead><tr><th>Factores</th><th>Ejemplos del curso</th></tr></thead><tbody>
+<tr><td>Vitaminas</td><td>C, D, K, A</td></tr>
+<tr><td>Hormonas</td><td>Paratohormona (PTH), calcitonina, hormona del crecimiento (GH), hormonas sexuales</td></tr>
+<tr><td>Otros</td><td>Minerales, edad, ejercicio físico</td></tr>
+<tr><td>Patología</td><td><b>Raquitismo</b>: déficit de calcio o vitamina D durante el crecimiento, los huesos no calcifican bien. <b>Osteomalacia</b>: descalcificación de la matriz en el adulto. <b>Osteoporosis</b>: menos formación y más resorción.</td></tr>
+</tbody></table>
+</section>
+
+<section id="remod">
+<h2>Remodelación ósea y Ley de Wolff</h2>
+<div class="stage">
+<div id="remsvg"></div>
+<div class="facts">
+<div><b class="k">Remodelación</b><p>Renovación continua del hueso (destrucción y formación) durante toda la vida, necesaria para formar hueso maduro; repara microfracturas y regula la calcemia. Lamelas y osteonas son estructuras <b>temporales</b>.</p></div>
+<div><b class="k">Ley de Wolff</b><p>La estructura y densidad del hueso se adaptan a las <b>cargas mecánicas</b>. Los <b>osteocitos</b> son los sensores (mecanotransducción).</p><ul><li><b>Carga</b> (impacto, fuerza): activa osteoblastos e inhibe osteoclastos → más masa ósea y trabéculas más gruesas.</li><li><b>Sin carga</b> (inmovilización, sedentarismo): dominan los osteoclastos → atrofia, <b>osteoporosis por desuso</b>.</li></ul><p>El ejercicio terapéutico es fundamental para la salud ósea.</p></div>
+<div><b class="k">Vascularización (4 sistemas)</b><p>Nutricias (agujero nutricio de la diáfisis: médula y esponjoso), epifisarias, metafisarias (zona de crecimiento) y periósticas (cortical externa).</p></div>
+</div>
+</div>
+</section>
+
+<section id="fractura">
+<h2>Consolidación de una fractura</h2>
+<div class="wide" id="fracsvg"></div>
+<div class="stage">
+<div class="facts">
+<div><b class="k">Dos tipos de reparación</b><ul><li><b>Directa (primaria)</b>: estabilidad absoluta (cirugía con placas y tornillos). <b>Sin callo</b> visible: osteonas que cruzan la fractura (remodelado interno).</li><li><b>Indirecta (secundaria)</b>: tratamiento conservador (yeso) con micromovimiento. Forma un <b>callo de fractura</b> con respuesta del periostio.</li></ul></div>
+<div><b class="k">Fases de la reparación indirecta</b><ol><li><b>Hematoma</b> (días 1-7): rotura de vasos, inflamación, limpieza del tejido muerto, nuevos vasos.</li><li><b>Callo blando</b> (semanas 2-3): fibroblastos y células del periostio → condroblastos: colágeno y <b>fibrocartílago</b>. Une los extremos pero es flexible y débil.</li><li><b>Callo duro</b> (semanas 4-12): los osteoblastos reemplazan el cartílago por <b>hueso esponjoso inmaduro</b> (osificación endocondral). Fractura clínicamente estable.</li><li><b>Remodelación</b> (meses-años): el hueso inmaduro se sustituye por <b>hueso laminar compacto</b>; se recupera la forma y el canal medular.</li></ol></div>
+</div>
+<div class="facts">
+<div><b class="k">Para el fisio: carga post-fractura</b><ul><li><b>Callo blando</b>: movilidad controlada sin dolor para evitar rigidez; <b>carga de peso contraindicada</b>.</li><li><b>Callo duro</b>: introducir <b>carga progresiva</b>; orienta las trabéculas en la dirección de la fuerza (Ley de Wolff).</li></ul></div>
+<div class="trap"><b class="k">Trampa</b><p>El callo blando es de <b>fibrocartílago</b>, no de hueso; el hueso del callo duro es <b>no laminar</b> (primario), que luego se remodela.</p></div>
+</div>
+</div>
+</section>
+
+<section id="musculo">
+<h2>Organización del músculo esquelético <span class="ex">examen</span></h2>
+<div class="stage">
+<div><div id="mussvg"></div><p class="cap">Corte transversal de un músculo: tres envolturas de tejido conjuntivo.</p></div>
+<div class="facts">
+<div><b class="k">De lo grande a lo pequeño</b><p><b>Músculo</b> (epimisio) → <b>fascículos</b> (perimisio) → <b>fibras musculares</b> = células (endomisio) → <b>miofibrillas</b> → <b>sarcómeros</b> → <b>filamentos</b> finos (actina) y gruesos (miosina).</p></div>
+<div><b class="k">Envolturas</b><ul><li><b>Epimisio</b>: conjuntivo denso alrededor de todo el músculo.</li><li><b>Perimisio</b>: envuelve los fascículos; por aquí viajan vasos y nervios grandes.</li><li><b>Endomisio</b>: capa fina de fibras reticulares alrededor de cada fibra.</li></ul><p>Convergen en el tendón (<b>unión miotendinosa</b>).</p></div>
+<div><b class="k">La fibra muscular</b><p>Célula cilíndrica larga no ramificada (Ø 10-100 μm), <b>multinucleada</b> con núcleos <b>periféricos</b> (fusión de mioblastos → miotubos → fibras). Estriada. Crece por <b>hipertrofia</b> (no se divide). <b>Células satélite</b> de reserva a su lado.</p></div>
+<div><b class="k">Organización de las miofibrillas (respuesta de examen)</b><p>Cada fibra contiene muchas miofibrillas <b>paralelas</b>. Cada miofibrilla es una serie de unidades funcionales repetidas, los <b>sarcómeros</b>, con un patrón de bandas perpendicular al eje longitudinal. Entre las miofibrillas hay mitocondrias y gránulos de glucógeno (energía).</p></div>
+<div><b class="k">Vocabulario</b><p>Sarcolema = membrana; sarcoplasma = citoplasma; retículo sarcoplásmico = REL especializado en almacenar Ca²⁺.</p></div>
+</div>
+</div>
+</section>
+
+<section id="sarcomero">
+<h2>Dibujar un sarcómero y describir sus bandas <span class="ex">examen</span></h2>
+<div class="stage">
+<div id="sarfig"><div id="sarsvg"></div>
+<div class="chips"><button id="sarR" aria-pressed="true">Relajado</button><button id="sarC" aria-pressed="false">Contraído</button><button id="sarlbl" aria-pressed="false">Ocultar nombres</button></div>
+<p class="cap">Azul = filamentos finos (actina) · negro = filamentos gruesos (miosina). Pulsa «Contraído»: A no cambia, I se acorta, H desaparece.</p></div>
+<div class="facts">
+<div><b class="k">El sarcómero</b><p>Unidad contráctil básica del músculo estriado, de un <b>disco Z</b> al siguiente.</p></div>
+<table class="stack"><thead><tr><th>Zona</th><th>Qué contiene</th><th>En la contracción</th></tr></thead><tbody>
+<tr><td><b>Banda A</b> (oscura)</td><td>Filamentos gruesos de miosina (y extremos de actina); parte central</td><td>Longitud <b>constante</b></td></tr>
+<tr><td><b>Banda H</b></td><td>Centro de la banda A, <b>sin filamentos finos</b> (solo miosina)</td><td><b>Desaparece</b></td></tr>
+<tr><td><b>Línea M</b></td><td>Centro de la banda H: proteína que une los filamentos de miosina</td><td>—</td></tr>
+<tr><td><b>Banda I</b> (clara)</td><td>Solo filamentos finos de actina</td><td>Se <b>acorta</b></td></tr>
+<tr><td><b>Disco Z</b></td><td>Separa un sarcómero de otro; anclaje de la actina</td><td>Los Z se acercan</td></tr>
+</tbody></table>
+<div><b class="k">Filamentos deslizantes</b><p>Con la energía del <b>ATP</b>, los filamentos de actina se deslizan sobre los de miosina hacia la línea M → el sarcómero se acorta. Los filamentos <b>no cambian de longitud</b>.</p></div>
+<div class="trap"><b class="k">Trampa de examen</b><p>«Zona en el medio de la banda A, solo miosina» → <b>banda H</b> (no línea M: la M es la línea del centro de la H).</p></div>
+</div>
+</div>
+</section>
+
+<section id="proteinas">
+<h2>Proteínas miofibrilares y su función <span class="ex">examen</span></h2>
+<div class="stage">
+<div><svg viewBox="0 0 420 220" role="img" aria-label="Proteínas del medio sarcómero: actina, tropomiosina, troponina, nebulina, miosina, titina">
+<g font-size="10.5" fill="currentColor">
+<path d="M22 30 l8 10 l-16 10 l16 10 l-16 10 l16 10 l-16 10 l16 10 l-16 10 l16 10 l-8 10" fill="none" stroke="var(--p)" stroke-width="3"/>
+<line x1="392" y1="30" x2="392" y2="150" stroke="#8a919c" stroke-width="2" stroke-dasharray="4 3"/>
+<g id="actrow"></g>
+<path d="M26 54 C60 46 90 62 120 54 S180 46 210 54 S250 62 262 54" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
+<g fill="#e0a030" stroke="#a06a10"><circle cx="70" cy="45" r="4"/><circle cx="78" cy="42" r="3.5"/><circle cx="74" cy="37" r="3"/><circle cx="160" cy="45" r="4"/><circle cx="168" cy="42" r="3.5"/><circle cx="164" cy="37" r="3"/><circle cx="240" cy="45" r="4"/><circle cx="248" cy="42" r="3.5"/><circle cx="244" cy="37" r="3"/></g>
+<line x1="26" y1="66" x2="262" y2="66" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="130" y1="118" x2="392" y2="118" stroke="currentColor" stroke-width="7"/>
+<g stroke="currentColor" stroke-width="2"><path d="M140 114 l-6 -14 M160 114 l-6 -14 M180 114 l-6 -14 M200 114 l-6 -14 M220 114 l-6 -14 M240 114 l-6 -14 M260 114 l-6 -14 M280 114 l-6 -14 M300 114 l-6 -14 M320 114 l-6 -14"/></g>
+<path d="M30 118 l8 -6 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -6" fill="none" stroke="#0aa" stroke-width="2"/>
+<line x1="130" y1="126" x2="392" y2="126" stroke="#0aa" stroke-width="1.5"/>
+<g class="lbl">
+<text x="6" y="20" fill="var(--p)">Disco Z</text><text x="350" y="20" fill="var(--mute)">Línea M</text>
+<text x="275" y="48" fill="var(--m)">Actina F (actina G en</text><text x="275" y="60" fill="var(--m)">doble hélice)</text>
+<text x="120" y="25" fill="#a06a10">Troponina (TnT · TnC · TnI)</text>
+<text x="26" y="84" fill="var(--ok)">Tropomiosina (en el surco de la actina)</text>
+<text x="26" y="97" fill="#9b59b6">Nebulina (a lo largo de la actina)</text>
+<text x="200" y="96">Miosina: cabezas hacia la actina</text>
+<text x="26" y="146" fill="#0aa">Titina: del disco Z a la línea M (muelle)</text>
+</g>
+<g font-size="9.5" fill="var(--mute)"><text x="6" y="176">Filamento fino = actina + tropomiosina + troponina (+ nebulina)</text><text x="6" y="192">Filamento grueso = miosina (colas al centro, cabezas a los extremos)</text><text x="6" y="208">Las cabezas de miosina se unen a la actina cuando hay Ca²⁺</text></g>
+</g></svg>
+<p class="cap">Medio sarcómero, del disco Z a la línea M.</p></div>
+<div class="facts">
+<table class="stack"><thead><tr><th>Proteína</th><th>Función</th></tr></thead><tbody>
+<tr><td><b>Actina</b></td><td>Filamento <b>fino</b>: la actina G (globular) polimeriza en actina F; dos filamentos enrollados en doble hélice. Anclada en el disco Z. Tiene los sitios de unión para la miosina.</td></tr>
+<tr><td><b>Miosina</b></td><td>Filamento <b>grueso</b>: haz de moléculas con colas en el centro y <b>cabezas</b> en los extremos, que se unen a la actina y, con ATP, la hacen deslizar.</td></tr>
+<tr><td><b>Tropomiosina</b></td><td><b>Proteína reguladora</b>: alargada; en reposo <b>bloquea los sitios activos</b> de la actina e impide que la miosina se una.</td></tr>
+<tr><td><b>Troponina</b></td><td>Complejo de 3: <b>TnT</b> se une a la tropomiosina, <b>TnC</b> fija el Ca²⁺, <b>TnI</b> inhibe la unión actina-miosina.</td></tr>
+<tr><td><b>Titina</b>*</td><td><b>Estabiliza la posición de los filamentos de miosina</b> (del Z a la M).</td></tr>
+<tr><td><b>Nebulina</b>*</td><td>Ayuda a alinear los filamentos de actina en el sarcómero.</td></tr>
+</tbody></table>
+<p class="note">* Titina y nebulina no están en las diapositivas del tema 18, pero salieron en el examen 3 (respuesta oficial: la titina estabiliza la miosina; proteína reguladora = tropomiosina). La función de la nebulina se deduce de esa pregunta.</p>
+<div><b class="k">Mecanismo (frase modelo)</b><p>El Ca²⁺ liberado por el retículo sarcoplásmico se une a la <b>TnC</b> → la troponina cambia de forma → desplaza la <b>tropomiosina</b> → quedan libres los sitios de la actina → la miosina se une y, con ATP, los filamentos se deslizan.</p></div>
+</div>
+</div>
+<div class="stage">
+<div><div id="contsvg"></div><p class="cap">De la señal nerviosa a la contracción.</p></div>
+<div class="facts">
+<div><b class="k">¿Cómo se libera el calcio?</b><ul><li><b>Túbulos T</b>: invaginaciones del sarcolema que llevan el potencial de acción al interior.</li><li><b>Retículo sarcoplásmico</b>: almacén de Ca²⁺; forma <b>cisternas terminales</b> junto a los túbulos T.</li><li><b>Tríada</b> = 1 túbulo T + 2 cisternas terminales: ahí el impulso eléctrico libera el Ca²⁺.</li></ul></div>
+<div class="trap"><b class="k">Trampa</b><p>Músculo esquelético = <b>tríadas</b> (en la unión de las bandas A e I); cardíaco = <b>díadas</b> (1 túbulo T + 1 cisterna, a la altura de la línea Z); liso = sin túbulos T (caveolas).</p></div>
+</div>
+</div>
+</section>
+
+<section id="tiposm">
+<h2>Los tres tipos de músculo</h2>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Esquelético</th><th>Cardíaco</th><th>Liso</th></tr></thead><tbody>
+<tr><td>Aspecto / control</td><td>Estriado, voluntario</td><td>Estriado, involuntario</td><td>No estriado, involuntario</td></tr>
+<tr><td>Células</td><td>Gruesas, largas, cilíndricas, no ramificadas (Ø 10-100 μm)</td><td>Cilíndricas ramificadas (85-100 μm)</td><td>Pequeñas, fusiformes (20-500 μm)</td></tr>
+<tr><td>Núcleos</td><td>Muchos, periféricos</td><td>1-2, centrales</td><td>1, central</td></tr>
+<tr><td>Retículo sarcoplásmico</td><td>Muy organizado, rodea las miofibrillas</td><td>Menos organizado, menor</td><td>Muy poco organizado</td></tr>
+<tr><td>Túbulos T</td><td>Tríadas (unión A-I)</td><td>Díadas (línea Z), mayores y más numerosos</td><td>No; caveolas con Ca²⁺ extracelular</td></tr>
+<tr><td>Uniones</td><td>Placas motoras terminales</td><td><b>Discos intercalares</b> (desmosomas + uniones GAP)</td><td>Uniones GAP; cuerpos densos y placas de adhesión</td></tr>
+<tr><td>Contracción</td><td>Contundente, corta, unidades motoras</td><td>Continua, espontánea, fuerte (40 % mitocondrias)</td><td>Lenta, larga, baja fuerza, en todas direcciones</td></tr>
+<tr><td>Dónde</td><td>Asociado a huesos</td><td>Solo el corazón</td><td>Vísceras huecas, vasos, iris, piloerector</td></tr>
+<tr><td>Regeneración</td><td>Limitada: <b>células satélite</b>; si el daño es masivo, cicatriz</td><td>Prácticamente nula (sin células satélite): infarto → cicatriz fibrosa</td><td>Mayor: las células se dividen (<b>hiperplasia</b>)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="vf">
+<h2>V/F justificados</h2>
+<div class="chips" id="vfchips"></div>
+<div class="box vf">
+<p class="note" id="vftopic" style="margin-top:0"></p>
+<p style="font-size:18px"><b id="vfs"></b></p>
+<div class="chips"><button id="vfV">Verdadero</button><button id="vfF">Falso</button></div>
+<div id="vfr"></div>
+<div class="chips"><button id="vfnext">Otra</button><span class="note" id="vfsc" style="align-self:center"></span></div>
+</div>
+<details><summary>Ver todas con su justificación</summary><div class="scroll"><table class="stack"><thead><tr><th>Afirmación</th><th>V/F</th><th>Justificación</th></tr></thead><tbody id="vfall"></tbody></table></div></details>
+</section>
+
+<section id="preguntas">
+<h2>Preguntas de examen con respuesta modelo</h2>
+<p>Las marcadas <span class="ex">examen</span> ya han caído. Intenta responder por escrito (y dibujar) antes de abrir.</p>
+<div id="pq"></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const B='#c08a3e';
+const svg=(vb,label,g)=>`<svg viewBox="${vb}" role="img" aria-label="${label}"><g fill="currentColor">${g}</g></svg>`;
+const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/>`;
+
+// --- diagrama de flujo vertical ---
+function flow(items,col){
+ let g='';
+ items.forEach((t,i)=>{const y=6+i*46;
+  g+=`<rect x="20" y="${y}" width="380" height="32" rx="6" fill="${col}" fill-opacity=".08" stroke="${col}"/><text x="210" y="${y+20}" text-anchor="middle" font-size="12">${t}</text>`;
+  if(i<items.length-1)g+=arrow(210,y+33,210,y+44)});
+ return svg(`0 0 420 ${items.length*46}`,items.join(' → '),g);
+}
+
+// --- osteona ---
+function osteon(){
+ const cx=165,cy=150;let g='',T={};
+ for(const r of [45,55,65])g+=`<circle cx="10" cy="300" r="${r}" fill="none" stroke="${B}" stroke-opacity=".7"/>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="104" fill="${B}" fill-opacity=".10" stroke="${B}" stroke-width="2.5" stroke-dasharray="6 3"/>`;
+ for(const r of [30,44,58,72,86,100])g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${B}" stroke-opacity=".75"/>`;
+ [37,51,65,79,93].forEach((r,i)=>{const n=6+2*i;
+  for(let k=0;k<n;k++){const a=k/n*2*Math.PI+i*0.3,c=Math.cos(a),s=Math.sin(a),x=cx+r*c,y=cy+r*s,d=a*180/Math.PI+90;
+   g+=`<line x1="${(cx+(r-7)*c).toFixed(1)}" y1="${(cy+(r-7)*s).toFixed(1)}" x2="${(cx+(r+7)*c).toFixed(1)}" y2="${(cy+(r+7)*s).toFixed(1)}" stroke="currentColor" stroke-width=".6"/>`;
+   const hot=i===2&&k===0;
+   g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="2.6" transform="rotate(${d.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${hot?'var(--p)':'currentColor'}" fill-opacity="${hot?1:.75}"/>`;
+   if(hot)T.lac=[x,y];
+   if(i===3&&k===0)T.can=[cx+(r+6)*c,cy+(r+6)*s];}});
+ g+=`<rect x="0" y="144" width="${cx-16}" height="12" fill="var(--bg)" stroke="${B}"/><line x1="0" y1="150" x2="${cx-16}" y2="150" stroke="var(--p)" stroke-width="2"/>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="18" fill="var(--bg)" stroke="${B}" stroke-width="2"/><circle cx="${cx-5}" cy="${cy}" r="6" fill="var(--p)"/><circle cx="${cx+7}" cy="${cy+3}" r="3.5" fill="#e0a030"/>`;
+ const L=[['Conducto de Havers',38,[cx+4,cy-14]],['(vaso + nervio)',51,null],['Laminillas concéntricas',84,[cx+41,cy-41]],['Osteocito en su laguna',130,T.lac],['Canalículos',176,T.can],['Línea cementante',222,[cx+104*Math.cos(.55),cy+104*Math.sin(.55)]]];
+ let l='';
+ for(const [t,y,p] of L){l+=`<text x="290" y="${y}" font-size="11"${p?'':' fill="var(--mute)"'}>${t}</text>`;if(p)l+=`<line x1="286" y1="${y-4}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#8a919c"/>`}
+ l+=`<text x="4" y="136" font-size="11">Conducto de Volkmann</text><text x="4" y="222" font-size="11">Láminas intersticiales</text>`;
+ return svg('0 0 440 300','Osteona en corte transversal',g+`<g class="lbl">${l}</g>`);
+}
+
+// --- osificación endocondral: 6 etapas ---
+function endo(){
+ const C='var(--m)';let g='';
+ const caps=[['Molde de','cartílago'],['Crece el','molde'],['Collar','óseo'],['Centro','1rio'],['Centros','2rios'],['Placa epif. +','c. articular']];
+ for(let s=1;s<=6;s++){const x=(s-1)*90+5,m=x+40;
+  const shape=`<path d="M${x+24} 40 Q${x+10} 40 ${x+12} 26 Q${x+16} 6 ${m} 6 Q${x+64} 6 ${x+68} 26 Q${x+70} 40 ${x+56} 40 L${x+56} 150 Q${x+70} 150 ${x+68} 164 Q${x+64} 184 ${m} 184 Q${x+16} 184 ${x+12} 164 Q${x+10} 150 ${x+24} 150 Z" fill="${C}" fill-opacity=".15" stroke="${C}"/>`;
+  g+=s===1?`<g transform="translate(${m} 95) scale(.8) translate(${-m} -95)">${shape}</g>`:shape;
+  if(s>=3){const y1=s>=5?44:70,y2=s>=5?146:120;g+=`<rect x="${x+22}" y="${y1}" width="6" height="${y2-y1}" fill="${B}"/><rect x="${x+52}" y="${y1}" width="6" height="${y2-y1}" fill="${B}"/>`}
+  if(s===4)g+=`<rect x="${x+28}" y="78" width="24" height="34" fill="${B}" fill-opacity=".4"/>`;
+  if(s>=5)g+=`<rect x="${x+28}" y="${s===6?44:54}" width="24" height="${s===6?102:82}" fill="url(#trab)"/>`;
+  if(s>=4)g+=`<line x1="${x}" y1="96" x2="${m}" y2="96" stroke="var(--p)" stroke-width="2"/>`;
+  if(s===5)g+=`<circle cx="${m}" cy="24" r="8" fill="${B}"/><circle cx="${m}" cy="166" r="8" fill="${B}"/>`;
+  if(s===6)g+=`<circle cx="${m}" cy="23" r="15" fill="url(#trab)" stroke="${B}" stroke-width="2"/><circle cx="${m}" cy="167" r="15" fill="url(#trab)" stroke="${B}" stroke-width="2"/><line x1="${x+20}" y1="42" x2="${x+60}" y2="42" stroke="${C}" stroke-width="4"/><line x1="${x+20}" y1="148" x2="${x+60}" y2="148" stroke="${C}" stroke-width="4"/><path d="M${x+18} 14 Q${m} -6 ${x+62} 14" fill="none" stroke="${C}" stroke-width="4"/>`;
+  g+=`<text x="${m}" y="204" text-anchor="middle" font-size="12" font-weight="700">${s}</text><text x="${m}" y="218" text-anchor="middle" font-size="9.5">${caps[s-1][0]}</text><text x="${m}" y="230" text-anchor="middle" font-size="9.5">${caps[s-1][1]}</text>`;
+ }
+ return svg('0 0 545 236','Seis etapas de la osificación endocondral',g);
+}
+
+// --- placa epifisaria ---
+function placa(){
+ const Z=[['Epífisis','hueso esponjoso',0,30],['Zona de reserva','condroblastos dispersos, no proliferan',30,75],['Zona de proliferación','apilados, en mitosis activa',75,135],['Zona de hipertrofia','condrocitos grandes en columnas',135,195],['Zona de degeneración','mueren, la matriz se calcifica',195,240],['Zona osteogénica','osteoblastos + capilares → hueso',240,300]];
+ const cols=[45,85,125,165];let g='';
+ g+=`<rect x="20" y="0" width="180" height="30" fill="url(#trab)"/><rect x="20" y="30" width="180" height="210" fill="var(--m)" fill-opacity=".10"/>`;
+ for(let i=0;i<10;i++)g+=`<circle cx="${30+(i*47)%165}" cy="${38+(i*11)%30}" r="3" fill="none" stroke="var(--m)"/>`;
+ for(const c of cols){
+  for(let y=80;y<=130;y+=7)g+=`<ellipse cx="${c}" cy="${y}" rx="9" ry="2.6" fill="none" stroke="var(--m)"/>`;
+  for(const y of [146,166,186])g+=`<circle cx="${c}" cy="${y}" r="8.5" fill="none" stroke="var(--m)"/>`;
+  for(const y of [205,225])g+=`<circle cx="${c}" cy="${y}" r="8" fill="none" stroke="var(--m)" stroke-dasharray="2 2"/>`;
+  g+=`<rect x="${c-4}" y="242" width="8" height="58" fill="${B}"/><circle cx="${c-6}" cy="258" r="2.5" fill="var(--ok)"/><circle cx="${c+6}" cy="278" r="2.5" fill="var(--ok)"/>`;
+ }
+ for(const x of [65,105,145])g+=`<rect x="${x-5}" y="197" width="10" height="40" fill="#8a919c" fill-opacity=".45"/>`;
+ g+=`<path d="M25 300 C40 270 30 255 65 245 S95 270 105 250 S140 262 150 248 S190 270 195 300" fill="none" stroke="var(--p)" stroke-width="1.5"/>`;
+ for(const [n,d,y1,y2] of Z){g+=`<line x1="20" y1="${y2}" x2="210" y2="${y2}" stroke="var(--line)"/><text x="218" y="${(y1+y2)/2-1}" font-size="11" font-weight="600">${n}</text><text x="218" y="${(y1+y2)/2+12}" font-size="9.5" fill="var(--mute)">${d}</text>`}
+ g+=`<text x="110" y="318" text-anchor="middle" font-size="11">Diáfisis ↓</text>`;
+ return svg('0 0 420 325','Placa epifisaria y sus cinco zonas',g);
+}
+
+// --- fractura ---
+function fractura(){
+ const P=[['1. Hematoma','días 1-7'],['2. Callo blando','semanas 2-3'],['3. Callo duro','semanas 4-12'],['4. Remodelación','meses-años']];let g='';
+ P.forEach(([t,d],i)=>{const c=65+i*130;
+  if(i===3)g+=`<ellipse cx="${c}" cy="75" rx="18" ry="14" fill="${B}"/><rect x="${c-14}" y="10" width="28" height="130" fill="${B}"/>`;
+  else g+=`<rect x="${c-14}" y="10" width="28" height="56" fill="${B}" transform="rotate(4 ${c} 66)"/><rect x="${c-14}" y="84" width="28" height="56" fill="${B}"/>`;
+  if(i===0)g+=`<ellipse cx="${c}" cy="75" rx="28" ry="17" fill="var(--p)" fill-opacity=".4"/>`;
+  if(i===1)g+=`<ellipse cx="${c}" cy="75" rx="30" ry="24" fill="var(--m)" fill-opacity=".28" stroke="var(--m)"/>`;
+  if(i===2)g+=`<ellipse cx="${c}" cy="75" rx="30" ry="24" fill="url(#trab)" stroke="${B}"/>`;
+  g+=`<text x="${c}" y="160" text-anchor="middle" font-size="11" font-weight="600">${t}</text><text x="${c}" y="174" text-anchor="middle" font-size="9.5" fill="var(--mute)">${d}</text>`;
+ });
+ return svg('0 0 520 180','Fases de consolidación de una fractura',g);
+}
+
+// --- corte de músculo ---
+function musculo(){
+ let g=`<circle cx="140" cy="150" r="122" fill="var(--p)" fill-opacity=".05" stroke="var(--p)" stroke-width="5"/>`;
+ const F=[[95,105],[185,105],[95,195],[185,195]];
+ for(const [x,y] of F){g+=`<circle cx="${x}" cy="${y}" r="41" fill="none" stroke="var(--m)" stroke-width="2.5"/>`;
+  for(const dx of [-19,0,19])for(const dy of [-19,0,19])g+=`<circle cx="${x+dx}" cy="${y+dy}" r="8" fill="var(--p)" fill-opacity=".12" stroke="var(--ok)" stroke-width="1"/><circle cx="${x+dx+5}" cy="${y+dy-5}" r="1.6" fill="currentColor"/>`;}
+ g+=`<circle cx="140" cy="150" r="7" fill="var(--p)" fill-opacity=".6"/><circle cx="152" cy="146" r="3.5" fill="#e0a030"/>`;
+ const L=[['Epimisio: todo el músculo',40,[250,90],'var(--p)'],['Perimisio: cada fascículo',80,[222,88],'var(--m)'],['Endomisio: cada fibra',120,[212,190],'var(--ok)'],['Núcleos periféricos',160,[209,181],'currentColor'],['Vasos y nervios (perimisio)',200,[147,150],'currentColor']];
+ let l='';for(const [t,y,p,c] of L)l+=`<text x="285" y="${y}" font-size="11" fill="${c}">${t}</text><line x1="281" y1="${y-4}" x2="${p[0]}" y2="${p[1]}" stroke="#8a919c"/>`;
+ return svg('0 0 450 290','Corte transversal de músculo esquelético: epimisio, perimisio, endomisio',g+`<g class="lbl">${l}</g>`);
+}
+
+// --- sarcómero ---
+function sarc(contr){
+ const Z1=contr?80:30,Z2=contr?320:370,LA=130;let g='';
+ g+=`<rect x="110" y="40" width="180" height="112" fill="currentColor" fill-opacity=".07"/>`;
+ for(const y of [52,82,112,142])g+=`<line x1="${Z1}" y1="${y}" x2="${Z1+LA}" y2="${y}" stroke="var(--m)" stroke-width="2.5"/><line x1="${Z2-LA}" y1="${y}" x2="${Z2}" y2="${y}" stroke="var(--m)" stroke-width="2.5"/>`;
+ for(const y of [67,97,127]){g+=`<line x1="110" y1="${y}" x2="290" y2="${y}" stroke="currentColor" stroke-width="6"/>`;
+  for(let x=116;x<=184;x+=12)g+=`<path d="M${x} ${y-3} l-5 -6 M${x} ${y+3} l-5 6" stroke="currentColor" stroke-width="1.5"/>`;
+  for(let x=216;x<=284;x+=12)g+=`<path d="M${x} ${y-3} l5 -6 M${x} ${y+3} l5 6" stroke="currentColor" stroke-width="1.5"/>`;}
+ for(const z of [Z1,Z2])g+=`<line x1="${z}" y1="36" x2="${z}" y2="156" stroke="var(--p)" stroke-width="4"/>`;
+ g+=`<line x1="200" y1="38" x2="200" y2="154" stroke="#8a919c" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+ const br=(a,b,y,t,c)=>`<path d="M${a} ${y-5} V${y} H${b} V${y-5}" fill="none" stroke="${c}" stroke-width="1.5"/><text x="${(a+b)/2}" y="${y+14}" text-anchor="middle" font-size="11" fill="${c}">${t}</text>`;
+ let l=`<text x="${Z1}" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--p)">Z</text><text x="${Z2}" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--p)">Z</text><text x="200" y="28" text-anchor="middle" font-size="12" font-weight="700">M</text>`;
+ l+=`<text x="200" y="12" text-anchor="middle" font-size="11" fill="var(--mute)">sarcómero (de Z a Z)${contr?' · acortado':''}</text>`;
+ l+=br(110,290,172,'Banda A (oscura, constante)','currentColor')+br(Z1,110,172,'I','var(--m)')+br(290,Z2,172,'I','var(--m)');
+ l+=Z1+LA<Z2-LA?br(Z1+LA,Z2-LA,204,'Banda H','var(--ok)'):`<text x="200" y="210" text-anchor="middle" font-size="11" fill="var(--ok)">Banda H: desaparece</text>`;
+ return svg('0 0 400 222',`Sarcómero ${contr?'contraído':'relajado'} con discos Z, línea M y bandas A, I y H`,g+`<g class="lbl">${l}</g>`);
+}
+
+$('actrow').innerHTML=Array.from({length:24},(_,i)=>`<circle cx="${30+i*10}" cy="${i%2?58:50}" r="5" fill="var(--m)" fill-opacity=".35" stroke="var(--m)"/>`).join('');
+$('ostsvg').innerHTML=osteon();
+$('intrasvg').innerHTML=flow(['Células mesenquimales en el centro de osificación','Células osteoprogenitoras','Osteoblastos','Secreción de osteoide hasta quedar rodeados','Osteocitos (lagunas + canalículos) · mineralización','Trabéculas que se fusionan → hueso esponjoso'],'var(--ok)');
+$('endosvg').innerHTML=endo();
+$('placasvg').innerHTML=placa();
+$('remsvg').innerHTML=flow(['Activación: se reclutan precursores de osteoclastos','Resorción: osteoclastos en ambiente ácido degradan la matriz','Inversión: los osteoclastos mueren o se retiran','Síntesis: los osteoblastos depositan osteoide que se mineraliza'],B);
+$('fracsvg').innerHTML=fractura();
+$('mussvg').innerHTML=musculo();
+$('contsvg').innerHTML=flow(['Potencial de acción en el sarcolema','Túbulos T lo llevan al interior de la fibra','Tríada: el retículo sarcoplásmico libera Ca²⁺','Ca²⁺ se une a la TnC → la troponina cambia de forma','La tropomiosina se desplaza: sitios de la actina libres','Miosina + actina + ATP: deslizamiento, el sarcómero se acorta'],'var(--p)');
+let contr=false;
+const drawSarc=()=>{$('sarsvg').innerHTML=sarc(contr);$('sarR').setAttribute('aria-pressed',!contr);$('sarC').setAttribute('aria-pressed',contr)};
+$('sarR').addEventListener('click',()=>{contr=false;drawSarc()});$('sarC').addEventListener('click',()=>{contr=true;drawSarc()});drawSarc();
+for(const [b,f] of [['ostlbl','ostfig'],['sarlbl','sarfig']])$(b).addEventListener('click',()=>{const on=$(f).classList.toggle('nolbl');$(b).setAttribute('aria-pressed',on)});
+
+// --- V/F ---
+const TOP={cel:'Células óseas',mat:'Matriz y periostio',tipos:'Tipos de hueso',osif:'Osificación',crec:'Crecimiento y remodelación',frac:'Fracturas',mus:'Músculo'};
+const VF=[
+['cel','Los osteocitos son las células óseas más abundantes.',1,'Son osteoblastos que quedaron rodeados del osteoide que sintetizaron, aislados en lagunas.'],
+['cel','Los osteoclastos derivan de las células osteoprogenitoras.',0,'Derivan de la fusión de derivados de monocitos sanguíneos; las osteoprogenitoras dan osteoblastos.'],
+['cel','Los osteoclastos son células grandes y multinucleadas (2-50 núcleos).',1,'Se sitúan en las lagunas de Howship y resorben hueso con su borde festoneado.'],
+['cel','Los osteoblastos degradan la matriz ósea.',0,'La sintetizan y secretan (osteoide); la degradan los osteoclastos.'],
+['cel','Los osteoblastos presentan polaridad.',1,'Secretan la matriz hacia la superficie donde se fabrica hueso nuevo.'],
+['cel','Los osteocitos se comunican entre sí a través de canalículos.',1,'Por sus prolongaciones citoplasmáticas (filopodios).'],
+['cel','Las células osteoprogenitoras están en la capa interna del periostio, el endostio y los canales de Havers.',1,'Proceden de células madre mesenquimales y son precursoras de los osteoblastos.'],
+['cel','Los osteocitos participan en el control de la calcemia y la fosfatemia.',1,'Además mantienen la matriz y actúan como sensores mecánicos (Ley de Wolff).'],
+['mat','La matriz ósea tiene un 65 % de osteoide y un 35 % de mineral.',0,'Es al revés: 65 % mineral óseo y 35 % osteoide.'],
+['mat','El colágeno predominante del osteoide es el tipo I.',1,'Con una menor cantidad de colágeno tipo V.'],
+['mat','La osteocalcina y la osteonectina son glicoproteínas de la matriz ósea.',1,'Forman parte del 10 % de proteínas no colágenas, junto a los GAGs.'],
+['mat','El calcio y el fosfato forman cristales de hidroxiapatita.',1,'Ca₁₀(PO₄)₆(OH)₂.'],
+['mat','Las vesículas de matriz las liberan los osteoclastos.',0,'Las liberan los osteoblastos; contienen proteínas que inician la mineralización.'],
+['mat','El periostio se une al hueso mediante las fibras de Sharpey.',1,'Capa externa de conjuntivo denso (nutrición) e interna de osteoprogenitoras (suministro de células).'],
+['mat','El endostio recubre la superficie externa del hueso.',0,'Recubre las cavidades internas; la superficie externa la recubre el periostio.'],
+['mat','En el adulto la médula amarilla puede volver a ser roja tras una pérdida de sangre.',1,'Ante un estímulo apropiado.'],
+['tipos','El hueso no laminar (primario) aparece en el desarrollo embrionario y tras una fractura.',1,'Colágeno I desorganizado, más osteocitos al azar, menos mineralizado.'],
+['tipos','En el adulto el hueso más abundante es el no laminar.',0,'Es el laminar (secundario, maduro).'],
+['tipos','El hueso compacto también se llama hueso cortical.',1,'Forma los gruesos cilindros de las diáfisis.'],
+['tipos','El hueso esponjoso está formado por osteonas.',0,'Está formado por trabéculas separadas por espacios con médula; las osteonas son del compacto.'],
+['tipos','Los conductos de Volkmann son paralelos a los de Havers.',0,'Son perpendiculares y comunican los conductos de Havers entre sí.'],
+['tipos','Las láminas intersticiales son restos de osteonas antiguas.',1,'Grupos irregulares de láminas paralelas entre las osteonas recientes.'],
+['tipos','El diploe es hueso esponjoso entre las láminas de los huesos planos del cráneo.',1,'Separa las tablas interna y externa de hueso compacto.'],
+['tipos','El centro de la epífisis de los huesos largos maduros es hueso compacto.',0,'Es esponjoso; el compacto solo forma una fina cubierta sobre la epífisis.'],
+['tipos','En el hueso, los vasos y nervios pasan por el canal de Havers.',1,'Pregunta de examen: no por el canal de Howship ni por las láminas concéntricas.'],
+['osif','La osificación intramembranosa parte de un molde de cartílago hialino.',0,'Parte de una lámina de mesénquima (directa); la endocondral parte del molde de cartílago.'],
+['osif','La primera fase de la osificación intramembranosa es la diferenciación de osteoprogenitoras en osteoblastos.',1,'Pregunta de examen: luego viene la secreción de osteoide y la mineralización.'],
+['osif','Los huesos planos del cráneo, la mandíbula y la clavícula se forman por osificación intramembranosa.',1,'Osificación directa sobre mesénquima.'],
+['osif','La osificación intramembranosa también aumenta el diámetro de los huesos largos.',1,'Crecimiento aposicional; también el crecimiento de huesos cortos.'],
+['osif','La osificación endocondral empieza en el 2º trimestre fetal y continúa hasta la adolescencia.',1,'En la placa epifisaria.'],
+['osif','En la endocondral, el centro de osificación primario aparece en la epífisis.',0,'Aparece en la diáfisis; los secundarios en las epífisis, tras el nacimiento.'],
+['osif','El collar óseo se forma porque el pericondrio de la diáfisis se transforma en periostio.',1,'Forma un anillo de hueso alrededor del cartílago.'],
+['osif','La arteria nutricia lleva células osteoprogenitoras al centro de osificación primario.',1,'Invaden la zona donde los condrocitos murieron y calcificaron su matriz.'],
+['osif','La intramembranosa tiene un único centro de osificación primario.',0,'Tiene múltiples centros que se fusionan; la endocondral tiene un único centro primario.'],
+['crec','El crecimiento en longitud depende de la placa epifisaria.',1,'Proliferación de condrocitos, controlada por la hormona del crecimiento.'],
+['crec','En la zona de reserva los condrocitos se dividen activamente.',0,'Son condroblastos dispersos que no proliferan; la mitosis activa ocurre en la zona de proliferación.'],
+['crec','En la zona de degeneración mueren los condrocitos hipertrofiados y se calcifica la matriz.',1,'Después la invaden osteoprogenitoras y capilares (zona osteogénica).'],
+['crec','El grosor de la placa epifisaria aumenta con el crecimiento.',0,'Es constante: la proliferación ≈ la osificación.'],
+['crec','El crecimiento en diámetro se hace desde el periostio mientras los osteoclastos agrandan la cavidad medular.',1,'Crecimiento aposicional.'],
+['crec','El raquitismo es la descalcificación de la matriz en el adulto.',0,'Eso es la osteomalacia; el raquitismo es el fallo de calcificación durante el crecimiento (déficit de calcio o vitamina D).'],
+['crec','Según la Ley de Wolff, la inmovilización aumenta la masa ósea.',0,'Sin carga dominan los osteoclastos: atrofia, osteoporosis por desuso.'],
+['crec','Los osteocitos actúan como sensores mecánicos.',1,'Mecanotransducción: detectan la deformación con la carga y envían señales de remodelación.'],
+['crec','En la remodelación, la resorción la hacen los osteoclastos en un ambiente ácido.',1,'Fases: activación, resorción, inversión, síntesis.'],
+['frac','La reparación directa (primaria) forma un gran callo de fractura.',0,'No forma callo visible: estabilidad absoluta (placas y tornillos) y remodelado interno.'],
+['frac','El callo blando es de fibrocartílago y no soporta carga.',1,'Semanas 2-3: movilidad controlada sin dolor, carga de peso contraindicada.'],
+['frac','El callo duro se forma por osificación endocondral.',1,'Semanas 4-12: los osteoblastos reemplazan el cartílago por hueso esponjoso inmaduro.'],
+['frac','La carga progresiva se introduce en la fase de callo duro.',1,'Orienta las trabéculas según la Ley de Wolff.'],
+['mus','La banda A se acorta durante la contracción.',0,'Su longitud es constante; se acortan la banda I y la H (que desaparece).'],
+['mus','La banda H contiene solo filamentos de miosina.',1,'Zona central de la banda A sin filamentos finos (pregunta de examen).'],
+['mus','El disco Z separa dos sarcómeros y ancla la actina.',1,'El sarcómero va de un disco Z al siguiente.'],
+['mus','La banda I es oscura y contiene miosina.',0,'Es clara y solo contiene filamentos finos (actina).'],
+['mus','El endomisio envuelve cada fascículo.',0,'Envuelve cada fibra; el perimisio envuelve los fascículos y el epimisio todo el músculo.'],
+['mus','La tropomiosina bloquea en reposo los sitios activos de la actina.',1,'Por eso es la proteína reguladora (examen).'],
+['mus','La TnC es la subunidad de la troponina que fija el calcio.',1,'TnT se une a la tropomiosina, TnI inhibe la unión actina-miosina.'],
+['mus','Los túbulos T son invaginaciones del sarcolema.',1,'Conducen el potencial de acción al interior de la célula (examen).'],
+['mus','La tríada está formada por 2 túbulos T y 1 cisterna terminal.',0,'Es 1 túbulo T + 2 cisternas terminales del retículo sarcoplásmico.'],
+['mus','Las fibras musculares esqueléticas crecen por hiperplasia.',0,'Crecen por hipertrofia: no pueden dividirse.'],
+['mus','El músculo cardíaco tiene células satélite que lo regeneran tras un infarto.',0,'No tiene: se forma una cicatriz fibrosa que no se contrae.'],
+['mus','El músculo liso tiene túbulos T.',0,'No tiene; las caveolas los sustituyen.'],
+['mus','Los núcleos de la fibra muscular esquelética son periféricos.',1,'Fibra multinucleada por fusión de mioblastos.'],
+['mus','La titina estabiliza la posición de los filamentos de miosina.',1,'Examen 3; la nebulina ayuda a alinear la actina.']
+];
+console.assert(VF.every(v=>TOP[v[0]]&&v[3]),'VF bien formados');
+let cur='all',vq,vok=0,vtot=0,vdone=false;
+const pool=()=>VF.filter(v=>cur==='all'||v[0]===cur);
+$('vfchips').innerHTML=[['all',`Todas (${VF.length})`],...Object.entries(TOP)].map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===cur}">${n}</button>`).join('');
+$('vfchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;for(const c of $('vfchips').children)c.setAttribute('aria-pressed',c.dataset.g===cur);vfNext()});
+function vfNext(){vq=pick(pool());vdone=false;$('vftopic').textContent=TOP[vq[0]];$('vfs').textContent=vq[1];$('vfr').innerHTML=''}
+function vfAns(v){if(vdone)return;vdone=true;vtot++;const good=v===vq[2];if(good)vok++;
+ $('vfr').innerHTML=`<p><span class="${good?'V':'F'}">${good?'Correcto':'Incorrecto'}</span> · es <b>${vq[2]?'Verdadero':'Falso'}</b>. ${vq[3]}</p>`;$('vfsc').textContent=`${vok} / ${vtot}`}
+$('vfV').addEventListener('click',()=>vfAns(1));$('vfF').addEventListener('click',()=>vfAns(0));$('vfnext').addEventListener('click',vfNext);vfNext();
+$('vfall').innerHTML=VF.map(v=>`<tr><td>${v[1]}</td><td class="${v[2]?'V':'F'}">${v[2]?'V':'F'}</td><td>${v[3]}</td></tr>`).join('');
+
+// --- preguntas de examen ---
+const PQ=[
+[1,'¿Cómo se forma el hueso? Describe los dos tipos de osificación.','osif',['La osteogénesis u osificación es la formación de tejido óseo: las células mesenquimales se agrupan en un centro de osificación y se diferencian en células óseas; el hueso se forma por <b>síntesis y secreción de osteoide</b> por los osteoblastos y su posterior <b>mineralización</b>. Primero se forma hueso no laminar (primario), que madura a laminar.','<b>Intramembranosa (directa)</b>, sobre una lámina de mesénquima: células mesenquimales → osteoprogenitoras → osteoblastos, que secretan osteoide hasta quedar rodeados y se transforman en osteocitos (lagunas y canalículos); la matriz se mineraliza y las trabéculas se fusionan en hueso esponjoso. Múltiples centros de osificación. Huesos planos del cráneo, mandíbula y clavícula; también crecimiento de huesos cortos y aumento de diámetro de los largos (aposicional).','<b>Endocondral (indirecta)</b>, sobre un molde de cartílago hialino: molde rodeado de pericondrio → crecimiento intersticial y aposicional → collar óseo en la diáfisis → centro de osificación primario (diáfisis, arteria nutricia) → centros secundarios en las epífisis tras el nacimiento → cartílago articular y placa epifisaria. Único centro primario. La mayoría de los huesos; del 2º trimestre fetal a la adolescencia.']],
+[1,'Explica la osificación endocondral y enumera sus etapas.','osif',['Osificación indirecta: el hueso sustituye a un molde previo de cartílago hialino. Ocurre en la mayoría de los huesos (largos, cortos, vértebras); empieza en el 2º trimestre de vida fetal y continúa hasta la adolescencia en la placa epifisaria.','1. <b>Molde de cartílago hialino</b>: las células mesenquimales se diferencian en condroblastos; el molde está rodeado de pericondrio.','2. <b>Crecimiento del molde</b> por crecimiento intersticial y aposicional.','3. <b>Collar óseo</b>: en la diáfisis el pericondrio se transforma en periostio y forma un anillo de hueso.','4. <b>Centro de osificación primario</b>: los condrocitos centrales mueren y calcifican su matriz; la arteria nutricia lleva células osteoprogenitoras que sustituyen el cartílago por hueso; aparece la cavidad medular.','5. <b>Centros de osificación secundarios</b> en las epífisis, después del nacimiento.','6. <b>Cartílago articular y placa epifisaria</b>: únicos restos de cartílago; la placa permite el crecimiento en longitud hasta la pubertad.']],
+[2,'Describe las diferencias entre hueso esponjoso y hueso compacto.','tipos',['Los dos son hueso laminar del hueso maduro; se diferencian por la densidad de la matriz.','<b>Estructura:</b> el compacto (cortical) es una masa densa de <b>osteonas</b> (láminas concéntricas alrededor del conducto de Havers, unidas por conductos de Volkmann, con láminas intersticiales entre ellas); el esponjoso (trabecular) es una red de láminas finas e irregulares, las <b>trabéculas</b> o espículas, con lagunas y osteocitos conectados por canalículos.','<b>Espacios:</b> el compacto casi no tiene; en el esponjoso las trabéculas están separadas por espacios interconectados con <b>médula ósea</b> y cubiertas de endostio.','<b>Tipo:</b> el compacto es siempre secundario; el esponjoso puede ser primario o secundario.','<b>Localización:</b> compacto en los gruesos cilindros de la diáfisis, fina cubierta de la epífisis y superficie de los huesos planos del cráneo; esponjoso en el centro de la epífisis de los huesos largos, en los huesos cortos y en el diploe del cráneo.']],
+[1,'Dibuja una osteona y nombra sus elementos.','osteona',['Dibujo: círculos concéntricos alrededor de un canal central, con pequeñas lagunas en anillo y líneas finas radiales.','<b>Conducto de Havers</b>: canal central con vasos y nervios.','<b>Laminillas concéntricas</b> de matriz ósea calcificada.','<b>Lagunas</b> con <b>osteocitos</b>, dispuestas en anillos entre las laminillas.','<b>Canalículos</b>: unen las lagunas entre sí y con el conducto central; contienen las prolongaciones de los osteocitos.','<b>Línea cementante</b> que delimita la osteona; <b>conductos de Volkmann</b> perpendiculares que comunican las osteonas; <b>láminas intersticiales</b> (restos de osteonas antiguas) entre ellas.','Formación: los osteoblastos depositan lamelas desde la periferia hacia dentro, el canal se estrecha y quedan atrapados como osteocitos.']],
+[1,'Cita las células del tejido óseo y su función.','celulas',['<b>Células osteoprogenitoras</b>: derivan de células madre mesenquimales; son las precursoras de los osteoblastos. En la capa interna del periostio, el endostio y los canales de Havers.','<b>Osteoblastos</b>: sintetizan y secretan los componentes orgánicos de la matriz (osteoide: colágeno I, glicoproteínas, proteoglicanos) y vesículas de matriz que inician la mineralización. Tienen polaridad.','<b>Osteocitos</b>: las más abundantes; osteoblastos que quedaron rodeados de matriz mineralizada en lagunas, casi inactivos, conectados por canalículos. Mantienen la matriz, controlan la calcemia y la fosfatemia y son sensores mecánicos.','<b>Osteoclastos</b>: grandes, multinucleados (2-50 núcleos), formados por fusión de derivados de monocitos; en las lagunas de Howship, con borde festoneado, resorben el hueso.']],
+[1,'¿Cómo se organizan las miofibrillas del músculo esquelético? Dibuja un sarcómero y describe su estructura.','sarcomero',['El músculo (epimisio) se divide en fascículos (perimisio) formados por fibras musculares (endomisio). Cada fibra contiene muchas <b>miofibrillas paralelas</b>; cada miofibrilla es una serie de unidades funcionales repetidas, los <b>sarcómeros</b>, con un patrón de bandas perpendicular al eje longitudinal (aspecto estriado).','Dibujo: dos líneas Z verticales en los extremos, filamentos finos de actina que salen de cada Z hacia el centro y filamentos gruesos de miosina en el centro, con la línea M en medio.','<b>Banda A</b> (oscura): filamentos gruesos de miosina y extremos de actina; longitud constante.','<b>Banda H</b>: centro de la banda A, sin filamentos finos; desaparece al contraerse.','<b>Línea M</b>: en el centro, con la proteína que une los filamentos de miosina.','<b>Banda I</b> (clara): solo filamentos finos; se acorta en la contracción.','<b>Línea o disco Z</b>: separa un sarcómero del siguiente y ancla la actina.','Contracción (filamentos deslizantes): con el ATP la actina se desliza sobre la miosina y el sarcómero se acorta.']],
+[1,'Enumera las proteínas miofibrilares y su función.','proteinas',['<b>Actina</b>: forma el filamento fino; la actina G polimeriza en actina F, dos filamentos en doble hélice anclados en el disco Z; tiene los sitios de unión para la miosina.','<b>Miosina</b>: forma el filamento grueso, con colas en el centro y cabezas en los extremos que se unen a la actina y, con ATP, producen el deslizamiento.','<b>Tropomiosina</b>: proteína reguladora alargada que en reposo bloquea los sitios activos de la actina.','<b>Troponina</b>: complejo de 3 proteínas: TnT (se une a la tropomiosina), TnC (fija el Ca²⁺) y TnI (inhibe la unión actina-miosina). Cuando el Ca²⁺ se une a la TnC, la troponina desplaza a la tropomiosina y la contracción es posible.','<b>Titina</b>: estabiliza la posición de los filamentos de miosina. <b>Nebulina</b>: ayuda a alinear la actina (ambas del examen 3, no de las diapositivas).']],
+[0,'Explica el crecimiento del hueso en longitud y las zonas de la placa epifisaria.','crec',['El hueso crece en longitud gracias a la <b>placa epifisaria</b> (cartílago de crecimiento), entre diáfisis y epífisis, por proliferación de condrocitos controlada por la hormona del crecimiento, desde el 2º trimestre de vida hasta la pubertad.','Zonas de la epífisis a la diáfisis: <b>reserva</b> (condroblastos dispersos que no proliferan), <b>proliferación</b> (apilados, en mitosis activa), <b>hipertrofia</b> (condrocitos grandes en columnas), <b>degeneración o calcificación</b> (mueren y la matriz se calcifica) y <b>osteogénica</b> (invasión por osteoprogenitoras y capilares; el cartílago se sustituye por hueso esponjoso).','La proliferación compensa la osificación: el grosor de la placa es constante. El crecimiento en diámetro es aposicional, desde el periostio, mientras los osteoclastos agrandan la cavidad medular.']],
+[0,'Describe la consolidación de una fractura.','fractura',['Reparación <b>directa</b> (estabilidad absoluta, placas y tornillos): sin callo, por remodelado interno. Reparación <b>indirecta</b> (yeso, micromovimiento): con callo de fractura.','1. <b>Hematoma</b> (días 1-7): rotura de vasos, inflamación, limpieza y nuevos vasos.','2. <b>Callo blando</b> (semanas 2-3): fibroblastos y células del periostio → condroblastos, fibrocartílago; flexible y débil.','3. <b>Callo duro</b> (semanas 4-12): los osteoblastos sustituyen el cartílago por hueso esponjoso inmaduro (osificación endocondral); fractura estable.','4. <b>Remodelación</b> (meses-años): hueso laminar compacto, se recupera la forma y el canal medular.','Fisio: callo blando = movilidad sin carga; callo duro = carga progresiva (Ley de Wolff).']],
+[0,'Diferencias entre el canal de Havers, el de Volkmann y el canalículo.','osteona',['<b>Havers</b>: canal central de cada osteona, paralelo al eje del hueso, con vasos y nervios.','<b>Volkmann</b>: canales perpendiculares que comunican los conductos de Havers entre sí.','<b>Canalículo</b>: conductos microscópicos radiales entre lagunas, con las prolongaciones citoplasmáticas de los osteocitos.']],
+[0,'Compara los tres tipos de tejido muscular.','tiposm',['<b>Esquelético</b>: estriado y voluntario; fibras largas, cilíndricas, no ramificadas, multinucleadas con núcleos periféricos; tríadas; regeneración limitada por células satélite.','<b>Cardíaco</b>: estriado e involuntario; células ramificadas con 1-2 núcleos centrales unidas por discos intercalares (desmosomas + uniones GAP); díadas en la línea Z; sin células satélite: tras un infarto, cicatriz.','<b>Liso</b>: no estriado e involuntario; células fusiformes con un núcleo central, uniones GAP, caveolas en lugar de túbulos T, cuerpos densos; contracción lenta y en todas direcciones; se regenera por hiperplasia.']],
+[0,'Explica la Ley de Wolff y la remodelación ósea.','remod',['Remodelación: renovación continua (activación, resorción por osteoclastos, inversión, síntesis por osteoblastos); repara microfracturas y regula la calcemia.','Ley de Wolff: el hueso adapta su estructura y densidad a las cargas. Los osteocitos detectan la deformación (mecanotransducción): con carga activan osteoblastos e inhiben osteoclastos (más masa ósea); sin carga dominan los osteoclastos (osteoporosis por desuso).']]
+];
+$('pq').innerHTML=PQ.map(([e,q,s,a],i)=>`<details><summary>${i+1}. ${q}${e?`<span class="ex">examen${e>1?' ×'+e:''}</span>`:''}</summary><div class="model">${a.map(x=>`<p>${x}</p>`).join('')}<p class="note">Esquema: <a href="#${s}">ver la sección</a></p></div></details>`).join('');
+}
+</script>
+</body>
+</html>
