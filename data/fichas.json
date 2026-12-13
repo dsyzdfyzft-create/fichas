@@ -70,6 +70,16 @@
     "secciones": 7
   },
   {
+    "slug": "biologia-celular-y-tisular-t7-metodo-vf-mitosis-meiosis",
+    "titulo": "Tema 7. Método V/F con foto: mitosis y meiosis",
+    "subtitulo": "Las 16 fases una por una: qué se ve en la foto, recuentos, confusiones y 66 afirmaciones V/F corregidas para la pregunta abierta.",
+    "curso": "Biología celular y tisular",
+    "tema": 7,
+    "fecha": "2026-12-13",
+    "preguntas": 0,
+    "secciones": 16
+  },
+  {
     "slug": "biologia-celular-y-tisular-t8-tema-8-replicacion-del-adn",
     "titulo": "Tema 8. Replicación del ADN",
     "subtitulo": "Cómo la célula copia su ADN antes de dividirse: proceso semiconservativo, bidireccional y semidiscontinuo, catalizado por el replisoma, con diferencias entre procariotas, eucariotas y mitocondrias.",
