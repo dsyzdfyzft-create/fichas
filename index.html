@@ -85,7 +85,7 @@ section.cours.sous h2{font-size:1.15em}
       if(!l.length) continue;
       const faits=tous.filter(f=>score(f.slug)!=null).length, mait=tous.filter(f=>score(f.slug)>=12).length;
       const gq=Q.filter(x=>x.curso===c);
-      const etiq=f=>f.temas?'Temas '+esc(f.temas):f.tema!=null?'Tema '+esc(f.tema):'Tema';
+      const etiq=f=>f.temas?(/\D/.test(f.temas)?'Temas ':'Tema ')+esc(f.temas):f.tema!=null?'Tema '+esc(f.tema):'Tema';
       if(sous(c)){html+=`<section class="cours sous tono" style="--h:${tono(base(c))}"><div class="cours-tete"><h2>${esc(sous(c))}</h2></div>
         <div class="avance-txt">${esc(base(c))} · pour la question ouverte de l’examen</div>
         <div class="grille">${l.map(f=>`<a class="fiche" href="fichas/${esc(f.slug)}.html"><span class="t">${etiq(f)}</span><h3>${esc(f.titulo)}</h3><p>${esc(f.subtitulo||'')}</p><div class="pied"><span class="chip gris">Pregunta abierta</span><span style="color:var(--suave);font-size:.8rem">${esc(f.fecha||'')}</span></div></a>`).join('')}</div></section>`;continue}
