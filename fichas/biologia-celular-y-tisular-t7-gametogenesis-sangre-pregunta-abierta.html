@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gametogénesis, fecundación, ciclo celular y sangre: pregunta abierta</title>
+<meta name="claude:search" content="Ficha para la pregunta abierta de biología celular y tisular sobre gametogénesis (ovogénesis y espermatogénesis con la ploidía de cada etapa), dibujo del espermatozoide, fecundación y sus etapas, dibujo del ciclo celular (G0, G1, S, G2, M) y sangre: tabla de las células sanguíneas, identificación en un frotis, las cinco preguntas de la actividad de tejido hematopoyético 2025-26 con respuesta modelo, y V/F justificados.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#15181d,#e9ebef);--mute:light-dark(#646b78,#9aa1ad);--line:light-dark(#e3e5ea,#2a2f37);--p:light-dark(#d1242f,#ff6b73);--m:light-dark(#1f5fbf,#6aa8ff);--soft:light-dark(#f6f7f9,#1a1e24);--ok:light-dark(#1a7f37,#4ac26b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--m)}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.1;font-weight:700;margin:8px 0 10px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;font-weight:700;margin:56px 0 12px}
+h3{font-size:18px;margin:26px 0 6px}
+p{max-width:72ch}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
+nav{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{text-decoration:none;font-size:15px}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.note{font-size:14px;color:var(--mute)}
+.tpl{background:var(--soft);padding:16px 18px;border-radius:8px;max-width:80ch}
+.tpl p{margin:6px 0}
+.tpl em{color:var(--p);font-style:normal;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--m);outline-offset:3px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.model{background:var(--soft);border-radius:8px;padding:12px 16px;margin:4px 0 10px}
+.model p{margin:6px 0}.model ol,.model ul{margin:6px 0;padding-left:22px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td b{font-weight:600}
+.draw{background:var(--soft);border-radius:10px;padding:14px;margin:10px 0}
+.draw svg{width:100%;height:auto;display:block;color:var(--ink)}
+.draw .lb{transition:opacity .2s}
+.draw.hide .lb{opacity:0}
+.draw svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.trap{border-left:3px solid var(--p);padding:4px 0 4px 14px;margin:14px 0;max-width:80ch}
+.trap b.k{color:var(--p)}
+.key{border-left:3px solid var(--m);padding:4px 0 4px 14px;margin:14px 0;max-width:80ch}
+.smear{position:relative;max-width:520px;margin:10px 0}
+.smear img{width:100%;height:auto;display:block;border-radius:8px}
+.mk{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.mk i{display:block;width:34px;height:34px;border:2px solid #111;border-radius:50%;box-shadow:0 0 0 2px #fff;margin:auto}
+.mk.small i{width:16px;height:16px}
+.mk span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;background:#111;color:#fff;font-size:12px;line-height:1.3;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.smear.hide .mk{display:none}
+.vf{display:grid;gap:0}
+.vf .it{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.vf .it p{margin:0}
+.vf .b{display:flex;gap:6px}
+.vf .b button{min-width:52px;text-align:center;padding:8px 10px}
+.vf .b button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.vf .b button.ko{border-color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}
+.vf .ex{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.vf .tag{font-size:12px;color:var(--mute);display:block}
+.V{color:var(--ok);font-weight:700}.F{color:var(--p);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<p class="note"><a href="../index.html">← Biblioteca</a> · Biología celular y tisular · Tema 7 y tejido hematopoyético · Pregunta abierta</p>
+<h1>Gametogénesis, fecundación, ciclo celular y sangre</h1>
+<p class="lead">Las preguntas abiertas que salen en los exámenes de biocelular (copia 22-23, examen 5) y de biotisular (examen 3, actividad de tejido hematopoyético 2025-26). Para cada una: qué hay que escribir, el dibujo que hay que saber reproducir y los errores que cuestan puntos.</p>
+<p class="note">Fuentes: Tema 7 «Ciclo celular» (2025-26 y la versión anterior con gametogénesis, en las notas de la fiche 7), «Tejido hematopoyético. Teoría 2025-26», actividad de tejido hematopoyético 2025-26 y exámenes del curso. Lo que no viene en los apuntes va marcado como <i>complemento</i>.</p>
+
+<nav class="scroll"><a href="#metodo">Método</a><a href="#gameto">Gametogénesis</a><a href="#esperma">Espermatozoide</a><a href="#fecun">Fecundación</a><a href="#ciclo">Ciclo celular</a><a href="#sangre">Células sanguíneas</a><a href="#frotis">Frotis</a><a href="#actividad">Actividad 2025-26</a><a href="#vf">V/F</a><a href="#errores">Errores de la copia</a></nav>
+
+<section id="metodo">
+<h2>Cómo responder</h2>
+<div class="tpl">
+<p><em>1. Define</em> en una frase con las palabras del apunte («La ovogénesis es el proceso de formación de los óvulos en las gónadas femeninas…»).</p>
+<p><em>2. Ordena las etapas</em> con flechas y pon la <b>ploidía</b> al lado de cada célula: 2n o n. Si quieres rematar, añade la cantidad de ADN (2C, 4C).</p>
+<p><em>3. Dibuja</em> con rótulos: espermatozoide (5 partes), ciclo celular (G1, S, G2, M y G0 fuera del círculo). Un dibujo sin rótulos no puntúa.</p>
+<p><em>4. Compara</em> en una tabla cuando la pregunta tiene dos procesos (espermatogénesis frente a ovogénesis, eritrocito frente a leucocito).</p>
+<p><em>5. Foto:</em> señala solo lo que ves. Si te piden una célula que no está, escríbelo: «En esta imagen no hay neutrófilos».</p>
+</div>
+<div class="key"><b>Ploidía en una línea.</b> <b>n</b> = número de juegos de cromosomas (2n = 46 en la célula somática humana; n = 23 en el gameto). <b>C</b> = cantidad de ADN. Tras la fase S la célula sigue siendo <b>2n</b> pero tiene <b>4C</b>: cada cromosoma tiene dos cromátidas. Por eso el ovocito primario es 2n aunque el esquema del curso le ponga «4n» (cantidad de ADN).</div>
+</section>
+
+<section id="gameto">
+<h2>1. Gametogénesis: ovogénesis y espermatogénesis</h2>
+<p>La <b>gametogénesis</b> es la formación de los gametos (óvulos y espermatozoides) a partir de las células germinales, en las gónadas. Combina mitosis (multiplicación), crecimiento y <b>meiosis</b>, que reduce el número de cromosomas a la mitad (2n → n). La reproducción sexual se basa en dos fenómenos: la meiosis (2n → n) y la fecundación (n + n → 2n).</p>
+
+<div class="chips"><button id="tgGam" aria-pressed="false">Ocultar rótulos (practicar el dibujo)</button></div>
+<div class="draw" id="drGam">
+<svg viewBox="0 0 760 420" role="img" aria-label="Esquema de la espermatogénesis y de la ovogénesis con la ploidía de cada célula">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+<line x1="190" y1="60" x2="190" y2="84"/>
+<line x1="176" y1="132" x2="124" y2="166"/><line x1="204" y1="132" x2="256" y2="166"/>
+<line x1="100" y1="202" x2="76" y2="250"/><line x1="120" y1="202" x2="144" y2="250"/><line x1="260" y1="202" x2="236" y2="250"/><line x1="280" y1="202" x2="304" y2="250"/>
+<line x1="70" y1="280" x2="70" y2="318"/><line x1="150" y1="280" x2="150" y2="318"/><line x1="230" y1="280" x2="230" y2="318"/><line x1="310" y1="280" x2="310" y2="318"/>
+<line x1="560" y1="60" x2="560" y2="78"/>
+<line x1="560" y1="142" x2="560" y2="164"/><line x1="536" y1="130" x2="466" y2="186"/>
+<line x1="560" y1="225" x2="560" y2="256"/><line x1="538" y1="214" x2="466" y2="276"/>
+<line x1="560" y1="313" x2="560" y2="340" stroke-dasharray="4 3"/>
+</g>
+<g fill="#cfe0fb" stroke="#1f5fbf" stroke-width="1.5">
+<circle cx="190" cy="40" r="18"/><circle cx="190" cy="108" r="24"/>
+<circle cx="110" cy="185" r="17"/><circle cx="270" cy="185" r="17"/>
+<circle cx="70" cy="265" r="13"/><circle cx="150" cy="265" r="13"/><circle cx="230" cy="265" r="13"/><circle cx="310" cy="265" r="13"/>
+</g>
+<g fill="#cfe0fb" stroke="#1f5fbf" stroke-width="1.5">
+<ellipse cx="70" cy="335" rx="9" ry="13"/><ellipse cx="150" cy="335" rx="9" ry="13"/><ellipse cx="230" cy="335" rx="9" ry="13"/><ellipse cx="310" cy="335" rx="9" ry="13"/>
+</g>
+<g stroke="#1f5fbf" stroke-width="1.5" fill="none">
+<path d="M70,348 q8,14 0,28 t0,24"/><path d="M150,348 q8,14 0,28 t0,24"/><path d="M230,348 q8,14 0,28 t0,24"/><path d="M310,348 q8,14 0,28 t0,24"/>
+</g>
+<g fill="#fbd5da" stroke="#d1242f" stroke-width="1.5">
+<circle cx="560" cy="40" r="18"/><circle cx="560" cy="110" r="32"/><circle cx="560" cy="195" r="30"/><circle cx="452" cy="195" r="9"/><circle cx="560" cy="285" r="28"/><circle cx="452" cy="285" r="9"/>
+</g>
+<g fill="#e8d8f8" stroke="#8250df" stroke-width="1.5"><circle cx="560" cy="370" r="24"/></g>
+<g font-size="13" text-anchor="middle" fill="#15181d" font-weight="700">
+<text x="190" y="45">2n</text><text x="190" y="106">2n</text><text x="190" y="120" font-size="10" font-weight="400">4C</text>
+<text x="110" y="190">n</text><text x="270" y="190">n</text>
+<text x="70" y="270">n</text><text x="150" y="270">n</text><text x="230" y="270">n</text><text x="310" y="270">n</text>
+<text x="560" y="45">2n</text><text x="560" y="110">2n</text><text x="560" y="124" font-size="10" font-weight="400">4C</text>
+<text x="560" y="195">n</text><text x="560" y="208" font-size="10" font-weight="400">2C</text><text x="560" y="290">n</text><text x="560" y="375">2n</text>
+</g>
+<g class="lb" font-size="12" fill="currentColor">
+<text x="215" y="36" font-weight="700">Espermatogonia</text><text x="215" y="50">mitosis desde la pubertad</text>
+<text x="220" y="104" font-weight="700">Espermatocito 1º</text><text x="220" y="118">2n · 4C (tras la fase S)</text>
+<text x="290" y="180" font-weight="700">Espermatocito 2º</text><text x="290" y="194">n · 2C</text>
+<text x="190" y="303" text-anchor="middle" font-weight="700">4 espermátidas · n · 1C</text>
+<text x="190" y="412" text-anchor="middle" font-weight="700">4 espermatozoides · n (2 con X, 2 con Y)</text>
+<text x="4" y="356" font-size="11" fill="#1f5fbf">esperm-</text><text x="4" y="369" font-size="11" fill="#1f5fbf">iogénesis</text>
+<text x="590" y="36" font-weight="700">Ovogonia</text><text x="590" y="50">mitosis en el feto (3er mes)</text>
+<text x="600" y="102" font-weight="700">Ovocito 1º · 2n · 4C</text><text x="600" y="116">detenido en profase I</text><text x="600" y="130">(diploteno) hasta la pubertad</text>
+<text x="598" y="188" font-weight="700">Ovocito 2º · n · 2C</text><text x="598" y="202">sale del ovario (ovulación)</text>
+<text x="452" y="222" text-anchor="middle">1er corpúsculo</text><text x="452" y="235" text-anchor="middle">polar (n)</text>
+<text x="596" y="280" font-weight="700">Óvulo · n · 1C</text><text x="596" y="294">solo si hay fecundación</text>
+<text x="452" y="311" text-anchor="middle">2º corpúsculo</text><text x="452" y="324" text-anchor="middle">polar (n)</text>
+<text x="594" y="374" font-weight="700">Cigoto · 2n</text>
+</g>
+<g class="lb" font-size="12" font-weight="700" fill="#8250df" text-anchor="middle">
+<text x="380" y="75">MITOSIS</text><text x="380" y="150">MEIOSIS I</text><text x="380" y="164" font-weight="400">separa homólogos</text>
+<text x="380" y="232">MEIOSIS II</text><text x="380" y="246" font-weight="400">separa cromátidas</text>
+<text x="640" y="336" font-weight="400" font-size="11">estímulo: entrada del espermatozoide</text>
+</g>
+</svg>
+</div>
+
+<h3>Espermatogénesis</h3>
+<p>Proceso de formación de los espermatozoides en el interior de los <b>túbulos seminíferos</b> de los testículos. Empieza en la <b>pubertad</b> y es <b>continuo</b> (unos <b>74 días</b>).</p>
+<ol>
+<li><b>Multiplicación:</b> las <b>espermatogonias (2n)</b> se dividen por mitosis; la reserva nunca se agota.</li>
+<li><b>Crecimiento:</b> una espermatogonia se convierte en <b>espermatocito primario (2n, 4C)</b> tras replicar su ADN.</li>
+<li><b>Meiosis I:</b> separa los cromosomas homólogos → <b>2 espermatocitos secundarios (n, 2C)</b>, uno 22+X y otro 22+Y.</li>
+<li><b>Meiosis II:</b> separa las cromátidas hermanas → <b>4 espermátidas (n, 1C)</b>, todas del mismo tamaño.</li>
+<li><b>Espermiogénesis</b> (diferenciación, sin división): la espermátida se transforma en <b>espermatozoide (n)</b>: el Golgi forma el acrosoma, los centriolos originan el flagelo, las mitocondrias se colocan alrededor de su inicio (pieza intermedia), el núcleo se condensa y se pierde casi todo el citoplasma.</li>
+</ol>
+
+<h3>Ovogénesis</h3>
+<p>Proceso de formación de los óvulos en las gónadas femeninas. Empieza en el <b>3er mes de desarrollo fetal</b> y es <b>discontinuo</b>: se para dos veces.</p>
+<ol>
+<li><b>Célula germinal primordial (2n)</b> → llega a la gónada (ovario) y da <b>ovogonias (2n)</b>, que se multiplican por mitosis.</li>
+<li><b>Crecimiento:</b> la ovogonia se convierte en <b>ovocito primario (2n, 4C)</b>, que empieza la meiosis I y <b>se detiene en profase I (diploteno)</b>. Al nacer hay unos <b>400 000</b> ovocitos primarios en el ovario.</li>
+<li><b>Pubertad:</b> cada mes un solo ovocito primario termina la meiosis I → <b>ovocito secundario (n, 2C)</b>, grande, + <b>primer corpúsculo polar (n)</b>, pequeño. El ovocito secundario sale del ovario y viaja por la trompa hacia el útero.</li>
+<li><b>Meiosis II:</b> se completa <b>solo si hay fecundación</b>: la entrada del espermatozoide es el estímulo → <b>óvulo (n, 1C)</b> + <b>segundo corpúsculo polar (n)</b>, que se elimina.</li>
+</ol>
+<p>Una ovogonia da <b>un solo óvulo</b>: la división es asimétrica para que el óvulo conserve casi todo el citoplasma (reservas).</p>
+
+<h3>Tabla comparativa</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Espermatogénesis</th><th>Ovogénesis</th></tr></thead><tbody>
+<tr><td><b>Dónde</b></td><td>Túbulos seminíferos del testículo</td><td>Ovario (y trompas uterinas para el final)</td></tr>
+<tr><td><b>Cuándo empieza</b></td><td>Pubertad</td><td>3er mes de vida fetal</td></tr>
+<tr><td><b>Meiosis I</b></td><td>Espermatocito 1º → 2 espermatocitos 2º</td><td>Ovocito 1º → ovocito 2º + corpúsculo polar</td></tr>
+<tr><td><b>Meiosis II</b></td><td>Espermatocito 2º → 2 espermátidas</td><td>Ovocito 2º → óvulo + corpúsculo polar (si hay fecundación)</td></tr>
+<tr><td><b>Resultado</b></td><td>1 espermatogonia → 4 espermatozoides</td><td>1 ovogonia → 1 óvulo</td></tr>
+<tr><td><b>Ritmo</b></td><td>Continuo, unos 74 días</td><td>Discontinuo (paradas en profase I y en meiosis II)</td></tr>
+<tr><td><b>Tamaño de las células hijas</b></td><td>Iguales</td><td>Distintos (óvulo grande, corpúsculos pequeños)</td></tr>
+<tr><td><b>Cromosoma sexual del gameto</b></td><td>22+X o 22+Y: decide el sexo</td><td>Siempre 22+X</td></tr>
+</tbody></table></div>
+<div class="trap"><b class="k">Trampas.</b> El ovocito <b>secundario</b> ya es <b>n</b> (la copia 22-23 pone «oocito 2 (2n)»: está mal). La ovogonia es <b>2n</b>, no «2». La espermiogénesis <b>no</b> es una división. En la meiosis I se separan los <b>homólogos</b>; en la meiosis II, las <b>cromátidas hermanas</b>. Orden pedido en el examen 5: ovogonia → ovocito primario → ovocito secundario → óvulo; espermatogonia → espermatocito primario → espermatocito secundario → espermátida → espermatozoide.</div>
+</section>
+
+<section id="esperma">
+<h2>2. Dibujo del espermatozoide</h2>
+<div class="chips"><button id="tgEsp" aria-pressed="false">Ocultar rótulos (practicar el dibujo)</button></div>
+<div class="draw" id="drEsp">
+<svg viewBox="0 0 760 260" role="img" aria-label="Dibujo rotulado de un espermatozoide: cabeza con acrosoma y núcleo, cuello con centriolos, pieza intermedia con mitocondrias, pieza principal y pieza terminal">
+<ellipse cx="90" cy="130" rx="64" ry="40" fill="#cfe0fb" stroke="#1f5fbf" stroke-width="2"/>
+<path d="M120,94 C80,78 30,96 27,130 C30,164 80,182 120,166 C92,160 64,150 62,130 C64,110 92,100 120,94Z" fill="#9ad2a9" stroke="#1a7f37" stroke-width="1.5"/>
+<ellipse cx="98" cy="130" rx="40" ry="25" fill="#3b4f86"/>
+<rect x="154" y="120" width="22" height="20" rx="4" fill="#e9e3f8" stroke="#8250df" stroke-width="1.5"/>
+<circle cx="161" cy="130" r="3.5" fill="#8250df"/><circle cx="170" cy="130" r="3.5" fill="#8250df"/>
+<rect x="176" y="118" width="124" height="24" rx="10" fill="#fde2c4" stroke="#c4661f" stroke-width="1.5"/>
+<g stroke="#c4661f" stroke-width="2.2">
+<line x1="186" y1="142" x2="196" y2="118"/><line x1="198" y1="142" x2="208" y2="118"/><line x1="210" y1="142" x2="220" y2="118"/><line x1="222" y1="142" x2="232" y2="118"/><line x1="234" y1="142" x2="244" y2="118"/><line x1="246" y1="142" x2="256" y2="118"/><line x1="258" y1="142" x2="268" y2="118"/><line x1="270" y1="142" x2="280" y2="118"/><line x1="282" y1="142" x2="292" y2="118"/>
+</g>
+<path d="M300,130 C360,100 420,160 480,130 S600,100 640,130" fill="none" stroke="#1f5fbf" stroke-width="7" stroke-linecap="round"/>
+<path d="M640,130 C670,146 708,114 745,128" fill="none" stroke="#1f5fbf" stroke-width="2.5" stroke-linecap="round"/>
+<g class="lb" font-size="13" fill="currentColor">
+<g stroke="currentColor" stroke-width="1"><line x1="55" y1="100" x2="60" y2="58"/><line x1="98" y1="140" x2="110" y2="196"/><line x1="165" y1="120" x2="170" y2="58"/><line x1="238" y1="142" x2="238" y2="196"/><line x1="450" y1="126" x2="450" y2="58"/><line x1="700" y1="125" x2="700" y2="196"/></g>
+<text x="20" y="38" font-weight="700">Acrosoma</text><text x="20" y="53" font-size="11">enzimas hidrolíticas</text>
+<text x="70" y="212" font-weight="700">Núcleo (n)</text><text x="70" y="227" font-size="11">ADN muy condensado</text>
+<text x="140" y="38" font-weight="700">Centriolos</text><text x="140" y="53" font-size="11">origen del flagelo</text>
+<text x="196" y="212" font-weight="700">Mitocondrias</text><text x="196" y="227" font-size="11">en espiral: ATP</text>
+<text x="390" y="38" font-weight="700">Flagelo (axonema 9+2)</text><text x="390" y="53" font-size="11">microtúbulos: movimiento</text>
+<text x="660" y="212" font-weight="700">Fin del</text><text x="660" y="227" font-weight="700">citoplasma</text>
+</g>
+<g class="lb" font-size="12" font-weight="700" fill="#8250df" text-anchor="middle">
+<g stroke="#8250df" stroke-width="1.2"><line x1="26" y1="250" x2="152" y2="250"/><line x1="156" y1="250" x2="174" y2="250"/><line x1="178" y1="250" x2="298" y2="250"/><line x1="302" y1="250" x2="638" y2="250"/><line x1="642" y1="250" x2="745" y2="250"/></g>
+<text x="90" y="244">1. CABEZA</text><text x="166" y="244" font-size="10">2.</text><text x="238" y="244">3. P. INTERMEDIA</text><text x="470" y="244">4. PIEZA PRINCIPAL (cola)</text><text x="694" y="244">5. P. TERMINAL</text>
+</g>
+</svg>
+</div>
+<p class="note">2 = cuello.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Parte</th><th>Qué contiene</th><th>Para qué sirve</th></tr></thead><tbody>
+<tr><td><b>1. Cabeza</b></td><td><b>Núcleo</b> haploide con ADN muy condensado (unido a protaminas) y, delante, el <b>acrosoma</b>: lisosoma especializado rico en enzimas hidrolíticas. En la región postacrosómica, receptores para el ovocito.</td><td>Aportar la información genética paterna; el acrosoma digiere la matriz y la zona pelúcida.</td></tr>
+<tr><td><b>2. Cuello</b></td><td><b>Centriolos</b></td><td>De ellos crecen los microtúbulos del flagelo.</td></tr>
+<tr><td><b>3. Pieza intermedia</b></td><td>Muchas <b>mitocondrias</b> fusionadas en espiral alrededor del axonema</td><td>Producir el ATP para mover el flagelo.</td></tr>
+<tr><td><b>4. Pieza principal (cola)</b></td><td><b>Flagelo</b>: axonema de <b>9+2 microtúbulos</b></td><td>El deslizamiento de los microtúbulos genera el movimiento.</td></tr>
+<tr><td><b>5. Pieza terminal</b></td><td>Parte final del flagelo, casi sin citoplasma</td><td>Final de la cola.</td></tr>
+</tbody></table></div>
+<p class="note">Truco de dibujo: cabeza ovalada con el acrosoma como un «casco» delante del núcleo, un cuello corto, una pieza intermedia gruesa con rayas en espiral y una cola larga y fina. Cinco rótulos y una función por parte.</p>
+</section>
+
+<section id="fecun">
+<h2>3. Fecundación</h2>
+<p><b>Definición.</b> La fecundación es la <b>fusión de un gameto masculino (n) y uno femenino (n)</b> para formar un <b>cigoto diploide (2n)</b>: n + n → 2n. Restablece la diploidía, mezcla los genomas de los dos progenitores (variabilidad genética), determina el sexo (según el espermatozoide lleve X o Y) y activa el desarrollo: el cigoto entra rápidamente en división mitótica.</p>
+<h3>Etapas</h3>
+<ol>
+<li><b>Atravesar la corona radiada:</b> el espermatozoide se abre paso entre las células foliculares que rodean al <b>ovocito secundario</b> (no a un óvulo ya formado).</li>
+<li><b>Reconocimiento y reacción acrosómica:</b> el espermatozoide se une a la <b>zona pelúcida</b>, la barrera específica que lo reconoce. El acrosoma libera sus enzimas hidrolíticas, que digieren la zona pelúcida.</li>
+<li><b>Fusión de membranas:</b> la membrana de la región postacrosómica se fusiona con la membrana del ovocito y el núcleo del espermatozoide entra en el citoplasma.</li>
+<li><b>Reacción cortical:</b> los <b>gránulos corticales</b> del ovocito liberan su contenido y modifican la zona pelúcida: impide que entren más espermatozoides (bloqueo de la poliespermia).</li>
+<li><b>Fin de la meiosis II:</b> la entrada del espermatozoide es el estímulo para que el ovocito secundario termine la segunda división meiótica → <b>óvulo (n)</b> + <b>segundo corpúsculo polar</b>.</li>
+<li><b>Pronúcleos y cigoto:</b> se forman el <b>pronúcleo masculino</b> y el <b>femenino</b>, que se fusionan → <b>cigoto 2n</b> (46 cromosomas).</li>
+<li><b>Segmentación:</b> el cigoto entra rápidamente en división mitótica. Después, la diferenciación da células cada vez más especializadas.</li>
+</ol>
+<p class="note"><i>Complemento</i> (no viene en el apunte, útil si sobra tiempo): antes, el espermatozoide se capacita en el tracto genital femenino; la fecundación ocurre normalmente en la trompa uterina (ampolla).</p>
+<div class="trap"><b class="k">Trampas.</b> La barrera que reconoce al espermatozoide es la <b>zona pelúcida</b>, no la corona radiada (examen 5, pregunta 30). El espermatozoide se une a un <b>ovocito secundario</b>. Los gránulos corticales impiden la <b>poliespermia</b>; no digieren nada.</div>
+</section>
+
+<section id="ciclo">
+<h2>4. Dibujo del ciclo celular (G0, G1, S, G2, M)</h2>
+<p>El <b>ciclo celular</b> es una secuencia autorregulada de eventos que controlan la proliferación y la división celular. Tiene dos etapas: la <b>interfase</b> (G1 + S + G2: crecimiento, ≈ 95 % del ciclo) y la <b>fase M</b> (mitosis + citocinesis). Finalidad de la división: repartir por igual el material genético y la masa celular en dos células hijas.</p>
+<div class="chips"><button id="tgCic" aria-pressed="false">Ocultar rótulos (practicar el dibujo)</button></div>
+<div class="draw" id="drCic">
+<svg viewBox="0 0 520 440" role="img" aria-label="Ciclo celular en círculo: G1, S, G2 y M, con G0 fuera del ciclo y los tres puntos de control">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke-width="42" transform="rotate(-90 230 225)">
+<circle cx="230" cy="225" r="140" stroke="#2f80ed" stroke-dasharray="351.9 879.6"/>
+<circle cx="230" cy="225" r="140" stroke="#d1242f" stroke-dasharray="263.9 879.6" stroke-dashoffset="-351.9"/>
+<circle cx="230" cy="225" r="140" stroke="#8250df" stroke-dasharray="158.3 879.6" stroke-dashoffset="-615.8"/>
+<circle cx="230" cy="225" r="140" stroke="#1a7f37" stroke-dasharray="105.5 879.6" stroke-dashoffset="-774.1"/>
+</g>
+<g font-size="22" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">
+<text x="363" y="182">G1</text><text x="187" y="358">S</text><text x="94" y="190">G2</text><text x="178" y="95">M</text>
+</g>
+<circle cx="440" cy="64" r="30" fill="#f2c94c" stroke="#9a7400" stroke-width="1.5"/>
+<text x="440" y="65" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#3a2c00">G0</text>
+<g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ar2)">
+<path d="M330,110 Q380,70 406,66"/>
+<path d="M418,92 Q380,120 344,128" stroke-dasharray="4 3"/>
+</g>
+<g fill="#111" stroke="#fff" stroke-width="1.5">
+<rect x="305" y="335" width="16" height="16" transform="rotate(45 313 343)"/>
+<rect x="128" y="117" width="16" height="16" transform="rotate(45 136 125)"/>
+<rect x="208" y="73" width="16" height="16" transform="rotate(45 216 81)"/>
+</g>
+<g class="lb" fill="currentColor" text-anchor="middle">
+<text x="230" y="214" font-size="15" font-weight="700">INTERFASE</text>
+<text x="230" y="233" font-size="13">G1 + S + G2 ≈ 95 %</text>
+<text x="230" y="252" font-size="12">crecimiento y preparación</text>
+<text x="312" y="200" font-size="11">crece · 2n, 2C</text>
+<text x="210" y="312" font-size="11">replica el ADN</text><text x="210" y="326" font-size="11">2C → 4C</text>
+<text x="140" y="220" font-size="11">prepara</text><text x="140" y="234" font-size="11">2n, 4C</text>
+<text x="190" y="130" font-size="11">mitosis +</text><text x="190" y="144" font-size="11">citocinesis</text>
+<text x="440" y="112" font-size="11">sale del ciclo:</text><text x="440" y="126" font-size="11">célula diferenciada</text>
+<text x="368" y="380" font-size="12" font-weight="700">Punto de restricción</text><text x="368" y="395" font-size="11">(G1 → S) · p53</text>
+<text x="70" y="96" font-size="12" font-weight="700">Control G2 → M</text><text x="70" y="111" font-size="11">ciclina B–CDK1 (MPF)</text>
+<text x="216" y="40" font-size="12" font-weight="700">Control de metafase</text><text x="216" y="55" font-size="11">cromosomas alineados y unidos al huso</text>
+</g>
+</svg>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Fase</th><th>Qué ocurre</th><th>Ploidía / ADN</th></tr></thead><tbody>
+<tr><td><b>G1</b></td><td>Crecimiento celular, síntesis de proteínas y orgánulos; la célula comprueba si ha crecido lo suficiente, si el entorno es adecuado y si el ADN no está dañado. Al final está el <b>punto de restricción</b> (el más importante), regulado por <b>p53</b>.</td><td>2n · 2C</td></tr>
+<tr><td><b>S</b></td><td><b>Replicación del ADN</b>: cada cromosoma pasa a tener dos cromátidas hermanas.</td><td>2n · 2C → 4C</td></tr>
+<tr><td><b>G2</b></td><td>Preparación para la mitosis: la envoltura nuclear rodea al núcleo y ya hay <b>dos centrosomas</b> por duplicación. Control G2 → M: no entra en mitosis si no se ha reparado el ADN dañado y completado la replicación (<b>ciclina B y CDK1</b>).</td><td>2n · 4C</td></tr>
+<tr><td><b>M</b></td><td><b>Mitosis</b> (profase, prometafase, metafase, anafase, telofase) + <b>citocinesis</b>. Control en metafase: todos los cromosomas alineados en el plano ecuatorial y unidos al huso.</td><td>4C → 2 células 2n · 2C</td></tr>
+<tr><td><b>G0</b></td><td>Fuera del ciclo: si en G1 no recibe la señal adecuada, la célula pasa a un estado de <b>no división</b> y puede diferenciarse (células musculares, nerviosas…).</td><td>2n · 2C</td></tr>
+</tbody></table></div>
+<div class="key"><b>MPF</b> (factor promotor de la fase M) = <b>ciclina + quinasa dependiente de ciclina (CDK)</b>: hace entrar a la célula en fase M. Los puntos de control están sobre todo en G1 y G2. Si fallan, la célula se divide sin control de fidelidad genética: acumulación de mutaciones y riesgo de <b>cáncer</b>; si además falla la apoptosis, las células dañadas se acumulan.</div>
+<details><summary>Idea clave del curso: experimentos de fusión de células</summary><div class="model">
+<p>El citoplasma de una célula en <b>fase S</b> induce a un núcleo en <b>G1</b> a replicar su ADN, pero <b>no</b> a un núcleo en <b>G2</b>: el núcleo G2 ya ha replicado y no puede volver a hacerlo en el mismo ciclo; sigue su propio ritmo. La fusión de una célula en <b>fase M</b> con otra en G1 condensa los cromosomas del núcleo G1 (primeras fases de la mitosis). Conclusión: existen <b>factores difusibles</b> (CDK de fase S y de fase M) que controlan el ciclo.</p></div></details>
+<details><summary>Fases de la mitosis en 5 líneas (por si piden el dibujo completo)</summary><div class="model"><ol>
+<li><b>Profase:</b> desaparece el nucleolo, los cromosomas se condensan (dos cromátidas), se forma el huso mitótico desde los centrosomas.</li>
+<li><b>Prometafase:</b> se desintegra la envoltura nuclear, se forman los cinetocoros, el huso se extiende.</li>
+<li><b>Metafase</b> (la más larga): cromosomas en el plano ecuatorial; el cinetocoro de cada cromátida se une a microtúbulos de un solo polo.</li>
+<li><b>Anafase</b> (la más corta): se separan las cromátidas hermanas, el centrómero por delante.</li>
+<li><b>Telofase:</b> se reconstruye la envoltura nuclear (dos núcleos), los cromosomas se descondensan, reaparece el nucleolo. <b>Citocinesis:</b> anillo contráctil de actina y miosina.</li>
+</ol></div></details>
+</section>
+
+<section id="sangre">
+<h2>5. Sangre: características de las células sanguíneas</h2>
+<p>La sangre es un <b>tejido conjuntivo especializado</b> cuya matriz extracelular es <b>líquida</b> (el plasma). Supone el <b>7-8 %</b> del peso corporal (5-6 L en el hombre, 4-5 L en la mujer), está a 37-38 °C y tiene un pH de 7,3-7,4. Funciones: transporte (O<sub>2</sub>, CO<sub>2</sub>, nutrientes, hormonas), regulación (pH, temperatura) y protección (coagulación, respuesta inmune). Al centrifugar con anticoagulante: plasma arriba, leucocitos en la interfase, eritrocitos en el fondo.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Célula</th><th>Forma y tamaño</th><th>Núcleo</th><th>Citoplasma y gránulos</th><th>Cantidad</th><th>Vida</th><th>Función</th></tr></thead><tbody>
+<tr><td><b>Eritrocito</b> (glóbulo rojo, hematíe)</td><td>Disco bicóncavo, 8 µm, muy flexible</td><td><b>Sin núcleo</b> ni orgánulos</td><td>Lleno de hemoglobina; se tiñe con eosina (rosa)</td><td>♀ 3,9-5,5 ×10⁶/µL · ♂ 4,1-6,0 ×10⁶/µL</td><td>120 días; fagocitados por macrófagos en bazo e hígado</td><td>Transporte de O<sub>2</sub> y CO<sub>2</sub>; antígenos del grupo ABO en la membrana</td></tr>
+<tr><td><b>Neutrófilo</b> (granulocito)</td><td>Leucocito mediano, móvil (ameboide)</td><td><b>Multilobulado</b>, 2-5 lóbulos</td><td>Gránulos azurófilos (lisosomas) + gránulos específicos pequeños, rosa-salmón</td><td><b>50-70 %</b> de los leucocitos (el más abundante)</td><td>6 h - 4 días</td><td>Llega primero a la inflamación; <b>fagocita bacterias</b></td></tr>
+<tr><td><b>Eosinófilo</b> (granulocito)</td><td>Leucocito mediano</td><td><b>Bilobulado</b></td><td>Gránulos específicos <b>grandes, rojo/rosa</b> (acidófilos, MBP) + azurófilos</td><td>1-4 %</td><td>8 h - 4 días</td><td>Aumenta en <b>parasitosis y alergias</b>; fagocito con menos poder microbicida</td></tr>
+<tr><td><b>Basófilo</b> (granulocito)</td><td>Intermedio entre neutrófilo y eosinófilo</td><td>Bilobulado irregular (tapado por los gránulos)</td><td>Gránulos grandes <b>púrpura</b>, muy basófilos: <b>histamina, heparina</b>, factores quimiotácticos</td><td>0-1 % (el más escaso)</td><td>—</td><td>Libera histamina (inflamación, alergia) y heparina</td></tr>
+<tr><td><b>Linfocito</b> (agranulocito)</td><td>Pequeño, del tamaño de un eritrocito (98 % pequeños e inactivos)</td><td><b>Redondo</b>, denso, ocupa casi toda la célula</td><td>Muy poco citoplasma, pocos gránulos azurófilos</td><td>20-40 %</td><td>—</td><td>Inmunidad: <b>B</b> (anticuerpos), <b>T</b> citotóxicos (TC) y ayudantes (TH), <b>NK</b></td></tr>
+<tr><td><b>Monocito</b> (agranulocito)</td><td><b>El leucocito más grande</b>, móvil</td><td>Grande, <b>indentado</b> (en riñón) y excéntrico</td><td>Pequeños gránulos azurófilos (lisosomas)</td><td>2-10 %</td><td>—</td><td>Fagocito; en los tejidos se diferencia en <b>macrófago</b></td></tr>
+<tr><td><b>Plaqueta</b> (trombocito)</td><td><b>Fragmento</b> discoidal de megacariocito, <b>2-4 µm</b> (el elemento más pequeño)</td><td>Sin núcleo</td><td>Granulómero central oscuro + hialómero periférico claro</td><td>150 000-400 000/µL</td><td>5-9 días; eliminadas en bazo e hígado</td><td><b>Coagulación</b>: tapón plaquetario</td></tr>
+</tbody></table></div>
+<p class="note">Erratas del apunte corregidas aquí: «linfocitos B generan antígenos» (producen <b>anticuerpos</b>), «eosinófilos 1-45» (es 1-4 %) y «150 000-400 000 células/ml» (es por µL, como los eritrocitos).</p>
+
+<div class="two">
+<div><h3>Tinciones del frotis</h3>
+<ul>
+<li><b>Basofilia</b> (azul de metileno): ADN y ARN citoplasmático.</li>
+<li><b>Azurofilia</b> (púrpura): lisosomas, frecuentes en leucocitos.</li>
+<li><b>Eosinofilia</b> (eosina): hemoglobina de los eritrocitos.</li>
+<li><b>Neutrofilia</b> (rosa-salmón): gránulos específicos de los neutrófilos.</li>
+</ul></div>
+<div><h3>Plasma (90 % agua, 10 % solutos)</h3>
+<ul>
+<li>Electrolitos (≈ 2 %): iones, nutrientes, gases, reguladores, desechos.</li>
+<li><b>Albúmina</b>: la más abundante; mantiene la <b>presión osmótica</b>.</li>
+<li><b>α y β globulinas</b>: transportan lípidos e iones metálicos.</li>
+<li><b>γ globulinas</b>: anticuerpos.</li>
+<li><b>Fibrinógeno</b>: coagulación.</li>
+<li>Proteínas reguladoras: inflamación, destrucción de microorganismos.</li>
+</ul></div>
+</div>
+
+<h3>Hematopoyesis</h3>
+<p>Proceso por el que se diferencian los elementos formes. Ocurre en la <b>médula ósea roja</b>, tejido conectivo muy vascularizado de las trabéculas del hueso esponjoso: <b>cintura escapular, cintura pelviana, epífisis proximales de húmero y fémur</b>, y también costillas, esternón, cuerpos vertebrales y partes del cráneo. La médula produce todos los tipos; el tejido linfoide (ganglios, amígdalas, bazo, timo) produce linfocitos.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Serie</th><th>Precursor visible</th><th>Produce</th></tr></thead><tbody>
+<tr><td>Eritropoyesis</td><td>Eritroblasto → pierde el núcleo → <b>reticulocito</b> (pasa a la sangre y madura en 1-2 días)</td><td>Eritrocitos</td></tr>
+<tr><td>Granulopoyesis</td><td>Mieloblasto</td><td>Neutrófilos, eosinófilos, basófilos</td></tr>
+<tr><td>Linfopoyesis</td><td>Linfoblasto (célula madre <b>linfoide</b>)</td><td>Linfocitos</td></tr>
+<tr><td>Monocitopoyesis</td><td>Monoblasto</td><td>Monocitos</td></tr>
+<tr><td>Trombocitopoyesis</td><td>Megacarioblasto → <b>megacariocito</b> gigante que se fragmenta en 2000-3000 plaquetas</td><td>Plaquetas</td></tr>
+</tbody></table></div>
+<p class="note">Examen 3 biotisular: de la célula madre linfoide derivan los <b>linfocitos</b>; el CO<sub>2</sub> unido a la hemoglobina forma <b>carbaminohemoglobina</b>.</p>
+</section>
+
+<section id="frotis">
+<h2>6. Identificar las células en un frotis</h2>
+<p><b>Enunciado (examen 3 biotisular):</b> «En la siguiente imagen se muestra un hemograma. Señala en la imagen únicamente los tipos celulares que puedas identificar: un glóbulo rojo, un linfocito, un neutrófilo, una plaqueta.»</p>
+<div class="chips"><button id="tgFro" aria-pressed="false">Mostrar la solución</button></div>
+<div class="smear hide" id="smear">
+<img src="img/sangre/frotis-examen3.jpg" alt="Frotis de sangre del examen 3 de biotisular: muchos glóbulos rojos, cinco linfocitos de núcleo morado redondo y una plaqueta pequeña" width="422" height="400">
+<div class="mk" style="left:9%;top:29%"><i></i><span>Glóbulo rojo</span></div>
+<div class="mk" style="left:80%;top:7%"><i></i><span>Linfocito</span></div>
+<div class="mk" style="left:21.6%;top:56.5%"><i></i><span>Linfocito</span></div>
+<div class="mk" style="left:80%;top:57%"><i></i><span>Linfocito</span></div>
+<div class="mk small" style="left:27%;top:87.5%"><i></i><span>Plaqueta</span></div>
+</div>
+<p class="note">Foto del examen 3 de biotisular (las finas líneas negras que se ven son restos de las flechas de la corrección).</p>
+<div class="model">
+<p><b>Respuesta modelo.</b></p>
+<ul>
+<li><b>Glóbulo rojo:</b> las células más numerosas, rosa, <b>sin núcleo</b>, con el centro más claro (disco bicóncavo).</li>
+<li><b>Linfocito:</b> célula del tamaño de un eritrocito con un <b>núcleo redondo, morado y denso</b> que ocupa casi toda la célula; apenas un anillo de citoplasma.</li>
+<li><b>Plaqueta:</b> puntito morado muy pequeño (2-4 µm) entre los eritrocitos, sin núcleo.</li>
+<li><b>Neutrófilo:</b> <b>en esta imagen no hay neutrófilos</b> (no hay ninguna célula con núcleo multilobulado). Hay que escribirlo: era la trampa de la pregunta.</li>
+</ul>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Lo que ves en el frotis</th><th>Es…</th></tr></thead><tbody>
+<tr><td>Disco rosa sin núcleo, centro pálido</td><td>Eritrocito</td></tr>
+<tr><td>Núcleo en 2-5 lóbulos unidos por hilos, citoplasma rosa pálido</td><td>Neutrófilo</td></tr>
+<tr><td>Núcleo en 2 lóbulos y gránulos gruesos rojo-naranja</td><td>Eosinófilo</td></tr>
+<tr><td>Célula tapada por gránulos púrpura oscuro</td><td>Basófilo</td></tr>
+<tr><td>Núcleo redondo morado que llena la célula</td><td>Linfocito</td></tr>
+<tr><td>Célula grande, núcleo en riñón o herradura, citoplasma gris-azulado</td><td>Monocito</td></tr>
+<tr><td>Puntitos morados sueltos o en grupos</td><td>Plaquetas</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="actividad">
+<h2>7. Actividad tejido hematopoyético 2025-26: respuestas modelo</h2>
+<details open><summary>1. Los glóbulos rojos transportan oxígeno pero generan su energía por glucólisis anaerobia: ¿por qué?</summary><div class="model">
+<p>El eritrocito maduro <b>carece de núcleo y de orgánulos, incluidas las mitocondrias</b>, así que no puede hacer respiración celular: solo le queda la <b>glucólisis anaerobia</b>. Esta característica es necesaria para su función: casi todo su espacio interior queda libre para la <b>hemoglobina</b>, y al no consumir oxígeno <b>no gasta el O<sub>2</sub> que transporta</b>, que llega íntegro a los tejidos. Además, la forma de disco bicóncavo y la flexibilidad le permiten pasar por los capilares.</p></div></details>
+<details><summary>2. Define diapédesis. ¿Qué diferencia de comportamiento hay entre eritrocitos y leucocitos respecto a su permanencia en los vasos?</summary><div class="model">
+<p>La <b>diapédesis</b> (o migración) es el paso de los <b>leucocitos</b> a través de los poros de la pared de los capilares, gracias a su <b>movimiento ameboide</b>, para desplazarse a un lugar de infección o inflamación.</p>
+<p>Los <b>eritrocitos permanecen confinados en el interior de los vasos</b>: cumplen su función (transportar gases) dentro de la sangre. Los <b>leucocitos</b>, que tienen núcleo, mitocondrias y movimiento ameboide, <b>salen de los vasos</b> y actúan en los tejidos; la sangre solo les sirve de medio de transporte.</p></div></details>
+<details><summary>3. Identifica la célula: casos A, B y C</summary><div class="model">
+<p><b>Caso A: neutrófilo.</b> Núcleo multilobulado (2-5 lóbulos); es el más abundante y el primero en llegar a la inflamación para fagocitar bacterias.</p>
+<p><b>Caso B: eosinófilo.</b> Núcleo bilobulado y gránulos específicos acidófilos que se tiñen de rojo/rosa con la eosina; aumenta en parasitosis y alergias.</p>
+<p><b>Caso C: monocito.</b> Agranulocito, el leucocito más grande, con núcleo grande indentado y excéntrico; al salir a los tejidos se diferencia en macrófago.</p></div></details>
+<details><summary>4. Función principal de la albúmina y del fibrinógeno</summary><div class="model">
+<p><b>Albúmina:</b> la proteína plasmática más abundante; mantiene la <b>presión osmótica</b> (oncótica) de la sangre, es decir, retiene el agua dentro de los vasos.</p>
+<p><b>Fibrinógeno:</b> participa en la <b>coagulación</b> sanguínea.</p></div></details>
+<details><summary>5. Tres localizaciones esqueléticas de médula ósea roja activa en el adulto</summary><div class="model">
+<p>La médula ósea roja está en las trabéculas del <b>hueso esponjoso</b>. Tres ejemplos: <b>esternón</b>, <b>pelvis</b> (crestas ilíacas, cintura pelviana) y <b>epífisis proximales del húmero y del fémur</b>. También valen: costillas, cuerpos vertebrales, cintura escapular, partes del cráneo.</p>
+<p class="note">Para un fisioterapeuta: el esternón y la cresta ilíaca son los lugares clásicos de punción de médula ósea.</p></div></details>
+</section>
+
+<section id="vf">
+<h2>8. Verdadero o falso, justificado</h2>
+<p class="note">Responde V o F y justifica en voz alta antes de mirar la explicación.</p>
+<div class="chips" id="vfChips"></div>
+<div class="vf" id="vfList"></div>
+<div class="chips"><button id="vfReset">Volver a empezar</button><span class="note" id="vfScore" style="align-self:center"></span></div>
+</section>
+
+<section id="errores">
+<h2>9. Errores de la copia «Pregunta abierta 22-23»</h2>
+<p>Es la copia de un estudiante: sirve para ver qué preguntaban, pero contiene errores que cuestan puntos.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>La copia dice</th><th>Lo correcto</th></tr></thead><tbody>
+<tr><td>«Celula primordial (2n) → ovogenia (2) → oocito 1 (2n) → oocito 2 (2n) → ovulo (n)»</td><td>Ovogonia <b>2n</b>; ovocito 2º <b>n</b> (ya hizo la meiosis I). Falta decir dónde se para (profase I y meiosis II) y los corpúsculos polares.</td></tr>
+<tr><td>Espermatogénesis: solo la definición</td><td>Faltan las etapas con su ploidía: espermatogonia 2n → espermatocito 1º 2n → 2 espermatocitos 2º n → 4 espermátidas n → espermiogénesis → 4 espermatozoides n.</td></tr>
+<tr><td>«G1: preparación a la fase S»</td><td>G1 es sobre todo <b>crecimiento</b> (síntesis de proteínas y orgánulos) y tiene el punto de restricción.</td></tr>
+<tr><td>«G2: mitosis, división de la célula»</td><td>G2 es la <b>preparación para la mitosis</b> tras la replicación (control G2 → M). La división es la fase <b>M</b>.</td></tr>
+<tr><td>«I: interfase crecimiento celular» como una fase más</td><td>La interfase <b>no es una fase aparte</b>: es G1 + S + G2. En el dibujo: un círculo con G1, S, G2 y M, y G0 fuera.</td></tr>
+<tr><td>Espermatozoide: solo los nombres de las partes</td><td>Añade qué contiene cada parte: acrosoma y núcleo, centriolos, mitocondrias, axonema 9+2.</td></tr>
+</tbody></table></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const toggle=(btn,box,on,off)=>{$(btn).addEventListener('click',e=>{const b=e.currentTarget,p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);$(box).classList.toggle('hide');b.textContent=p?on:off})};
+toggle('tgGam','drGam','Mostrar rótulos','Ocultar rótulos (practicar el dibujo)');
+toggle('tgEsp','drEsp','Mostrar rótulos','Ocultar rótulos (practicar el dibujo)');
+toggle('tgCic','drCic','Mostrar rótulos','Ocultar rótulos (practicar el dibujo)');
+toggle('tgFro','smear','Ocultar la solución','Mostrar la solución');
+
+const B=[['g','Gametogénesis'],['e','Espermatozoide'],['f','Fecundación'],['c','Ciclo celular'],['s','Sangre']];
+const VF=[
+['g','La ovogonia es haploide.',0,'Es diploide (2n) y se multiplica por mitosis.'],
+['g','El ovocito primario es diploide aunque contenga el doble de ADN.',1,'Es 2n con 4C: replicó su ADN en la fase S, pero los homólogos siguen juntos.'],
+['g','El ovocito secundario es 2n.',0,'Tras la meiosis I es n (con cromosomas de dos cromátidas, 2C).'],
+['g','Una espermatogonia origina cuatro espermatozoides; una ovogonia, un solo óvulo.',1,'En la ovogénesis los otros productos son corpúsculos polares, que se eliminan.'],
+['g','La espermatogénesis comienza durante la vida fetal.',0,'Empieza en la pubertad. La que empieza en el feto (3er mes) es la ovogénesis.'],
+['g','Los ovocitos primarios quedan detenidos en profase I hasta la pubertad.',1,'En diploteno; desde la pubertad, cada mes uno solo termina la meiosis I.'],
+['g','El ovocito completa la meiosis II aunque no haya fecundación.',0,'La entrada del espermatozoide es el estímulo para la segunda división meiótica.'],
+['g','La espermiogénesis es la última división de la espermatogénesis.',0,'No es una división: es la diferenciación de la espermátida en espermatozoide.'],
+['g','En la espermiogénesis las mitocondrias se desplazan hacia el flagelo.',1,'Se colocan en espiral en la pieza intermedia (examen 5, pregunta 15).'],
+['g','En la espermiogénesis el acrosoma se forma a partir del retículo endoplasmático.',0,'Se forma a partir del aparato de Golgi: es un lisosoma especializado.'],
+['g','Las células resultantes de la ovogénesis tienen el mismo tamaño.',0,'División asimétrica: óvulo grande con las reservas, corpúsculos polares pequeños.'],
+['g','La espermatogénesis es un proceso continuo de unos 74 días.',1,'Frente a la ovogénesis, que es discontinua.'],
+['g','Todos los espermatozoides llevan un cromosoma X.',0,'La mitad son 22+X y la otra mitad 22+Y: el espermatozoide determina el sexo.'],
+['g','En la meiosis I se separan las cromátidas hermanas.',0,'En la meiosis I se separan los homólogos; en la meiosis II, las cromátidas hermanas.'],
+['g','El espermatocito secundario es haploide.',1,'n, 2C: ya pasó la meiosis I.'],
+['e','Las mitocondrias del espermatozoide están en la cabeza.',0,'Están en la pieza intermedia, en espiral, y dan ATP al flagelo.'],
+['e','El flagelo del espermatozoide tiene un axonema 9+2.',1,'Microtúbulos cuyo deslizamiento genera el movimiento.'],
+['e','Los centriolos del espermatozoide están en el cuello.',1,'De ellos crecen los microtúbulos del flagelo.'],
+['e','El núcleo del espermatozoide es diploide.',0,'Es haploide (n), con el ADN muy condensado.'],
+['e','El acrosoma contiene enzimas hidrolíticas.',1,'Digieren la matriz extracelular y la zona pelúcida.'],
+['f','La fecundación restablece la diploidía.',1,'n + n → cigoto 2n.'],
+['f','El espermatozoide se fusiona con un óvulo que ya terminó la meiosis.',0,'Se une a un ovocito secundario; la meiosis II termina después.'],
+['f','La corona radiada es la barrera específica que reconoce al espermatozoide.',0,'Es la zona pelúcida (examen 5, pregunta 30).'],
+['f','Los gránulos corticales impiden la entrada de más espermatozoides.',1,'Reacción cortical: bloqueo de la poliespermia.'],
+['f','En el cigoto se fusionan el pronúcleo masculino y el femenino.',1,'Dan un núcleo 2n con 46 cromosomas.'],
+['f','El cigoto tarda semanas en empezar a dividirse.',0,'Entra rápidamente en división mitótica.'],
+['c','La interfase ocupa alrededor del 95 % del ciclo celular.',1,'Es la fase más larga: G1 + S + G2.'],
+['c','La replicación del ADN se produce en G2.',0,'Se produce en la fase S de la interfase.'],
+['c','G2 corresponde a la mitosis.',0,'G2 es la preparación para la mitosis; la mitosis es la fase M.'],
+['c','Una neurona madura está en G0.',1,'Salió del ciclo para diferenciarse: estado de no división.'],
+['c','El punto de restricción está al final de G1.',1,'Es el control más importante; regulador: p53.'],
+['c','El MPF está formado por una ciclina y una CDK y permite la entrada en fase M.',1,'Quinasa dependiente de ciclina + ciclina.'],
+['c','El control de metafase comprueba que el ADN esté replicado.',0,'Comprueba que los cromosomas estén alineados y unidos al huso; la replicación se comprueba en G2.'],
+['c','Al fusionar una célula en S con una en G1, el núcleo G1 empieza a replicar; con una en G2, no.',1,'El núcleo G2 ya replicó su ADN en este ciclo.'],
+['c','La envoltura nuclear se rompe en la profase.',0,'Se desintegra en la prometafase (examen 5, pregunta 13).'],
+['c','Las células en G0 tienen 4C.',0,'Salen del ciclo desde G1: tienen 2C.'],
+['s','Los eritrocitos tienen núcleo y mitocondrias.',0,'Carecen de núcleo y de orgánulos.'],
+['s','Los eritrocitos obtienen energía por respiración celular.',0,'Por glucólisis anaerobia: no gastan el O2 que transportan.'],
+['s','Los eritrocitos viven unos 120 días y se eliminan en bazo e hígado.',1,'Fagocitados por macrófagos.'],
+['s','El neutrófilo es el leucocito más abundante.',1,'50-70 % de los leucocitos.'],
+['s','El eosinófilo tiene un núcleo de 2 a 5 lóbulos.',0,'Es bilobulado; 2-5 lóbulos es el neutrófilo.'],
+['s','Los gránulos del basófilo contienen histamina y heparina.',1,'Gránulos grandes, púrpura, muy basófilos.'],
+['s','El monocito es el leucocito más grande.',1,'Núcleo grande indentado y excéntrico.'],
+['s','Las plaquetas son células nucleadas pequeñas.',0,'Son fragmentos de megacariocitos, sin núcleo, de 2-4 µm.'],
+['s','La albúmina mantiene la presión osmótica de la sangre.',1,'Es la proteína plasmática más abundante.'],
+['s','Las γ-globulinas intervienen en la coagulación.',0,'Son anticuerpos; en la coagulación interviene el fibrinógeno.'],
+['s','Los linfocitos derivan de la célula madre mieloide.',0,'Derivan de la célula madre linfoide (examen 3, pregunta 8).'],
+['s','En la diapédesis los eritrocitos atraviesan la pared capilar.',0,'Son los leucocitos, gracias al movimiento ameboide; los eritrocitos se quedan en los vasos.'],
+['s','La hemoglobina unida al CO2 se llama carbaminohemoglobina.',1,'Examen 3, pregunta 9.'],
+['s','Los reticulocitos pasan a la sangre y maduran en 1-2 días.',1,'El eritroblasto pierde el núcleo y se convierte en reticulocito.'],
+['s','En el adulto la médula ósea roja está en la diáfisis de los huesos largos.',0,'Está en el hueso esponjoso: esternón, costillas, vértebras, pelvis, epífisis proximales de húmero y fémur.'],
+['s','La sangre es un tejido conjuntivo con matriz extracelular líquida.',1,'El plasma: 90 % agua.']
+];
+const bname=Object.fromEntries(B);
+let cur='all',ok=0,tot=0;
+const list=$('vfList');
+const render=()=>{ok=0;tot=0;$('vfScore').textContent='';
+ list.innerHTML=VF.map(([b,t],i)=>`<div class="it" data-b="${b}" data-i="${i}"${cur!=='all'&&cur!==b?' hidden':''}><p><span class="tag">${bname[b]}</span>${t}</p><div class="b"><button data-v="1">V</button><button data-v="0">F</button></div><div class="ex" hidden></div></div>`).join('')};
+$('vfChips').innerHTML=[['all','Todos'],...B].map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===cur}">${n}</button>`).join('');
+$('vfChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;
+ for(const c of $('vfChips').children)c.setAttribute('aria-pressed',c.dataset.g===cur);
+ for(const it of list.children)it.hidden=cur!=='all'&&it.dataset.b!==cur});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;it.dataset.done=1;
+ const [,,v,x]=VF[+it.dataset.i],good=+b.dataset.v===v;tot++;if(good)ok++;
+ for(const c of it.querySelectorAll('.b button'))if(+c.dataset.v===v)c.className='ok';
+ if(!good)b.className='ko';
+ const ex=it.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<span class="${v?'V':'F'}">${v?'Verdadero':'Falso'}.</span> ${x}`;
+ $('vfScore').textContent=`${ok} / ${tot}`});
+$('vfReset').addEventListener('click',render);
+render();
+}
+</script>
+</body>
+</html>
