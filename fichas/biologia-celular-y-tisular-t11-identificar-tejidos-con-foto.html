@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identificar tejidos con foto</title>
+<meta name="claude:search" content="Ficha para responder la pregunta abierta de biología tisular con una foto histológica: qué tejido es, cómo se ha identificado y dónde se encuentra. Recorre epitelios, conjuntivos, adiposo, cartílagos, hueso, músculo y nervio con fotos reales del curso, claves de identificación, confusiones típicas, respuesta modelo y un test con fotos.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#15181d,#e9ebef);--mute:light-dark(#646b78,#9aa1ad);--line:light-dark(#e3e5ea,#2a2f37);--p:light-dark(#d1242f,#ff6b73);--m:light-dark(#1f5fbf,#6aa8ff);--soft:light-dark(#f6f7f9,#1a1e24);--ok:light-dark(#1a7f37,#4ac26b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--m)}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.1;font-weight:700;margin:8px 0 10px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;font-weight:700;margin:52px 0 12px}
+h3{font-size:18px;margin:0 0 4px}
+p{max-width:72ch}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
+nav{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{text-decoration:none;font-size:15px}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.note{font-size:14px;color:var(--mute)}
+.steps{display:grid;gap:0;margin-top:10px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step p{margin:0}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tpl{background:var(--soft);padding:16px 18px;border-radius:8px;max-width:80ch}
+.tpl p{margin:6px 0}
+.tpl em{color:var(--p);font-style:normal;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--m);outline-offset:3px}
+.fam{font-size:13px;color:var(--mute)}
+.card{border-top:1px solid var(--line);padding:26px 0 12px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:10px 32px}
+@media(max-width:820px){.card{grid-template-columns:minmax(0,1fr)}}
+.card h3{font-size:clamp(21px,2.4vw,25px);line-height:1.15;margin:2px 0 12px}
+.ph{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-content:start}
+.ph a{display:block;border-radius:6px;overflow:hidden;background:var(--soft)}
+.ph img{width:100%;height:auto;display:block}
+.facts{display:grid;gap:12px}
+.facts b.k{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.facts ul{margin:2px 0 0;padding-left:20px}
+.conf b.k{color:var(--p)}
+.full{grid-column:1/-1}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+details img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:6px}
+.model{background:var(--soft);border-radius:8px;padding:12px 14px}
+.model p{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+.quiz{background:var(--soft);border-radius:10px;padding:18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.quiz img{width:100%;height:auto;border-radius:6px;display:block}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opts button{background:var(--bg)}
+.opts button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.opts button.ko{border-color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}
+.V{color:var(--ok);font-weight:700}.F{color:var(--p);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<p class="note"><a href="../index.html">← Biblioteca</a> · Biología celular y tisular · Temas 11 a 19 · Pregunta abierta</p>
+<h1>Foto de un tejido: qué es, cómo lo sé y dónde está</h1>
+<p class="lead">Las fotos son las del curso (cuaderno «Selección de imágenes tisular», Taller 7 y temas 16 y 19). Para cada tejido: las claves que hay que nombrar, dónde se encuentra, con qué se confunde y una respuesta modelo. La solución oficial del curso está debajo de cada ficha.</p>
+
+<nav class="scroll"><a href="#metodo">Método</a><a href="#arbol">Árbol</a><a href="#tejidos">Tejidos</a><a href="#confusiones">Confusiones</a><a href="#test">Test con fotos</a></nav>
+
+<section id="metodo">
+<h2>Las 3 preguntas y cómo responderlas</h2>
+<div class="tpl">
+<p><em>1. ¿Qué tejido es?</em> «Se trata de un <b>tejido [familia]</b>, concretamente <b>[tipo exacto]</b>.» Da siempre la familia y el subtipo (p. ej. «tejido epitelial estratificado plano queratinizado»).</p>
+<p><em>2. ¿Cómo lo has identificado?</em> Nombra <b>2 o 3 marcadores visibles</b> en la foto (número de capas, forma de las células, posición de los núcleos, tipo y orientación de las fibras, lagunas, estrías…) y <b>uno que lo diferencia</b> del tejido con el que se confunde.</p>
+<p><em>3. ¿Dónde lo encontramos?</em> Da <b>2 ejemplos</b> de localización y, si cabe, la función en una frase.</p>
+</div>
+<p class="note">Tinción hematoxilina-eosina (H-E): la hematoxilina tiñe de morado los núcleos; la eosina, de rosa el citoplasma y el colágeno. Los espacios blancos suelen ser grasa o moco que se ha disuelto al preparar la muestra.</p>
+</section>
+
+<section id="arbol">
+<h2>Árbol rápido: ¿de qué familia es?</h2>
+<div class="steps" id="tree"></div>
+</section>
+
+<section id="tejidos">
+<h2>Tejido por tejido</h2>
+<div class="chips" id="chips"></div>
+<div id="cards"></div>
+<p class="note">No hay foto del curso para la sustancia gris/blanca ni para el hueso primario (no laminar): de ellos solo hay esquemas en los temas 16 y 19.</p>
+</section>
+
+<section id="confusiones">
+<h2>Los pares que más se confunden</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Dudas entre</th><th>Mira esto</th></tr></thead><tbody id="conf"></tbody></table></div>
+</section>
+
+<section id="test">
+<h2>Test con fotos</h2>
+<div class="quiz">
+<div><img id="qimg" alt="Foto histológica para identificar"></div>
+<div><p style="margin-top:0"><b>¿Qué tejido es?</b> Di antes en voz alta las claves y dónde se encuentra.</p>
+<div class="opts" id="qopts"></div>
+<div id="qres"></div>
+<div class="chips"><button id="qnext">Otra foto</button><span class="note" id="qsc" style="align-self:center"></span></div></div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const IMG='img/tejidos/';
+const fams=[['ep','Epitelial'],['cj','Conjuntivo'],['ad','Adiposo'],['ca','Cartilaginoso'],['os','Óseo'],['mu','Muscular'],['ne','Nervioso']];
+const T=[
+// EPITELIAL
+{f:'ep',n:'Epitelio simple plano',fotos:['ep3-1','ep3-2'],sol:['ep3-sol'],
+ claves:['<b>Una sola capa</b> de células muy <b>aplanadas</b> sobre la lámina basal','Núcleos <b>aplanados y alargados</b> que hacen relieve en la superficie','Vista de frente: mosaico de células poligonales con bordes finos'],
+ donde:'Endotelio de vasos y capilares, mesotelio (pleura, peritoneo), alvéolos pulmonares, cápsula de Bowman del riñón.',fun:'Intercambio y filtración: barrera muy fina.',
+ conf:'<b>Endotelio de un capilar</b> en otro tejido: aquí la capa fina es lo principal de la foto.',
+ mod:['Tejido epitelial simple plano.','Una sola capa de células aplanadas con núcleos alargados que sobresalen hacia la luz, sobre la lámina basal.','En el endotelio de los vasos y en los alvéolos pulmonares; permite el intercambio.']},
+{f:'ep',n:'Epitelio simple cúbico',fotos:['ep4-1'],sol:['ep4-sol'],
+ claves:['<b>Una sola capa</b> de células <b>tan altas como anchas</b>','<b>Núcleo redondo y central</b> en cada célula','Forman <b>túbulos con una luz central</b> (cortes redondos); entre ellos, conjuntivo con capilares'],
+ donde:'Túbulos renales, conductos de glándulas (salivales, sudoríparas), folículos tiroideos.',fun:'Absorción y secreción.',
+ conf:'<b>Glandular</b>: la solución del curso indica que algunos túbulos son la porción secretora de una glándula multicelular, revestida por epitelio cúbico.',
+ mod:['Tejido epitelial simple cúbico.','Una capa de células cuadradas con núcleo redondo central que rodean una luz, formando túbulos en corte transversal.','En los túbulos renales y en los conductos de las glándulas; absorción y secreción.']},
+{f:'ep',n:'Epitelio simple cilíndrico',fotos:['ep5-1'],sol:['ep5-sol'],
+ claves:['<b>Una sola capa</b> de células <b>más altas que anchas</b>','<b>Núcleos ovalados alineados</b> a la misma altura, cerca de la base','Debajo, un eje de <b>conjuntivo laxo</b> (aquí, una vellosidad)'],
+ donde:'Tubo digestivo: estómago, intestino delgado, colon.',fun:'Absorción y secreción.',
+ conf:'<b>Pseudoestratificado</b>: allí los núcleos están a varias alturas y hay cilios.',
+ mod:['Tejido epitelial simple cilíndrico.','Una sola capa de células altas con los núcleos ovalados alineados en la base, apoyada sobre conjuntivo laxo.','En el intestino delgado y el colon; absorción y secreción.']},
+{f:'ep',n:'Epitelio pseudoestratificado cilíndrico ciliado (con células caliciformes)',fotos:['ep1-1','ep8-1'],sol:['ep1-sol','ep8-sol'],
+ claves:['<b>Núcleos a distintas alturas</b>: parece estratificado, pero todas las células tocan la lámina basal','<b>Cilios</b> en la superficie libre','<b>Células caliciformes</b> claras en forma de copa: epitelio glandular unicelular mucoso','Células basales pequeñas junto a la membrana basal'],
+ donde:'Vías respiratorias: fosas nasales, tráquea, bronquios.',fun:'El moco de las caliciformes atrapa partículas y los cilios lo barren.',
+ conf:'<b>Estratificado</b>: en el estratificado hay capas reales y la superficie no tiene cilios. <b>Simple cilíndrico</b>: núcleos alineados.',
+ mod:['Tejido epitelial pseudoestratificado cilíndrico ciliado, con células caliciformes (glandular unicelular mucoso).','Núcleos a distintas alturas pero todas las células apoyadas en la lámina basal, cilios en la superficie y células caliciformes claras en copa.','En la tráquea y los bronquios; atrapa y barre partículas.']},
+{f:'ep',n:'Epitelio estratificado plano (no queratinizado)',fotos:['ep2-1','ep6-1'],sol:['ep2-sol','ep6-sol'],
+ claves:['<b>Muchas capas</b> de células','Capa basal de células pequeñas y oscuras; hacia arriba se <b>aplanan</b>','Las células superficiales <b>conservan el núcleo</b> (sin capa de queratina)','Papilas de conjuntivo con vasos que penetran desde abajo'],
+ donde:'Boca, esófago, vagina, córnea.',fun:'Protección frente al roce en superficies húmedas.',
+ conf:'<b>Queratinizado</b>: tiene arriba una banda rosa sin núcleos. <b>Transición</b>: células superficiales grandes y redondeadas.',
+ mod:['Tejido epitelial estratificado plano no queratinizado.','Muchas capas de células que se aplanan hacia la superficie y conservan el núcleo, sin capa de queratina, con papilas de conjuntivo debajo.','En el esófago y la boca; protege frente al roce.']},
+{f:'ep',n:'Epitelio estratificado plano queratinizado',fotos:['ep7-1'],sol:['ep7-sol'],
+ claves:['<b>Muchas capas</b> de células que se aplanan hacia arriba','En la superficie, una <b>capa de queratina</b> rosa intensa <b>sin núcleos</b>','Límite ondulado con el conjuntivo laxo (crestas y papilas)'],
+ donde:'Epidermis de la piel.',fun:'Barrera frente al roce, la desecación y los microorganismos.',
+ conf:'<b>No queratinizado</b>: sin banda superficial anucleada.',
+ mod:['Tejido epitelial estratificado plano queratinizado.','Muchas capas de células aplanadas hacia la superficie, cubiertas por una capa de queratina eosinófila sin núcleos, sobre conjuntivo laxo.','En la epidermis de la piel; protección y barrera frente a la desecación.']},
+{f:'ep',n:'Epitelio de transición (urotelio)',fotos:['ep9-1'],sol:['ep9-sol'],
+ claves:['<b>Varias capas</b> de células','Células superficiales <b>grandes, redondeadas, en cúpula</b> (a veces con dos núcleos)','La forma cambia con la distensión: altas con la vejiga vacía, aplanadas con la vejiga llena'],
+ donde:'Vejiga urinaria, uréteres, pelvis renal.',fun:'Distensibilidad y barrera frente a la orina.',
+ conf:'<b>Estratificado plano</b>: allí las células superficiales son planas.',
+ mod:['Tejido epitelial de transición.','Varias capas de células cuyas células superficiales son grandes y redondeadas, en cúpula, en vez de planas.','En la vejiga y los uréteres; permite la distensión.']},
+// CONJUNTIVO
+{f:'cj',n:'Conjuntivo laxo (areolar)',fotos:['cj3-1'],sol:['cj3-sol'],
+ claves:['<b>Pocas fibras, finas</b> y desordenadas','<b>Muchas células</b> de distintos tipos','Mucha <b>sustancia fundamental</b> amorfa: aspecto claro y poco denso','Vasos sanguíneos pequeños'],
+ donde:'Debajo de los epitelios (lámina propia), alrededor de vasos y nervios, entre músculos.',fun:'Sostén y relleno, nutrición del epitelio, defensa.',
+ conf:'<b>Denso irregular</b>: haces gruesos que ocupan casi todo, pocas células.',
+ mod:['Tejido conjuntivo laxo (areolar).','Pocas fibras finas y desordenadas, muchas células y abundante sustancia fundamental; aquí aparece bajo un epitelio.','Bajo los epitelios y alrededor de vasos; sostén y nutrición.']},
+{f:'cj',n:'Conjuntivo denso irregular',fotos:['cj1-1'],sol:['cj1-sol'],
+ claves:['<b>Haces gruesos de colágeno</b> rosa','Orientados <b>al azar</b>, en todas direcciones','<b>Pocos núcleos</b> (fibroblastos) y poca sustancia fundamental','Aquí también algunos adipocitos'],
+ donde:'Dermis de la piel, cápsulas articulares, cápsulas de órganos.',fun:'Resistencia a tensiones en varias direcciones.',
+ conf:'<b>Denso regular</b>: haces paralelos. <b>Laxo</b>: fibras finas, muchas células.',
+ mod:['Tejido conjuntivo denso irregular.','Haces gruesos de colágeno dispuestos al azar, con pocos fibroblastos y poca sustancia fundamental.','En la dermis y las cápsulas articulares; resiste tensiones en todas direcciones.']},
+{f:'cj',n:'Conjuntivo denso regular',fotos:['cj4-1'],sol:['cj4-sol'],
+ claves:['Haces de colágeno rosa <b>paralelos</b>, organizados','<b>Núcleos alargados alineados</b> en fila entre los haces (fibroblastos)','Muy poca sustancia fundamental y pocas células'],
+ donde:'Tendones, ligamentos, aponeurosis.',fun:'Resistir la tracción en una sola dirección.',
+ conf:'<b>Fibrocartílago</b>: núcleos redondos dentro de lagunas. <b>Músculo liso</b>: células fusiformes con más núcleos y citoplasma.',
+ mod:['Tejido conjuntivo denso regular.','Haces de colágeno paralelos con núcleos alargados de fibroblastos alineados entre ellos y poca sustancia fundamental.','En tendones y ligamentos; resiste la tracción unidireccional.']},
+{f:'cj',n:'Conjuntivo denso elástico',fotos:['cj2-1'],sol:['cj2-sol'],
+ claves:['Abundantes <b>fibras de elastina</b>','Teñidas de forma <b>intensa</b> (oscuras)','<b>Onduladas</b> y más o menos paralelas'],
+ donde:'Pared de las grandes arterias (aorta), ligamentos amarillos, pulmón.',fun:'Recuperar la forma tras el estiramiento.',
+ conf:'<b>Denso regular</b>: fibras rectas, rosa pálido, de colágeno.',
+ mod:['Tejido conjuntivo denso elástico.','Abundantes fibras de elastina onduladas, teñidas intensamente y paralelas.','En la pared de las grandes arterias y en los ligamentos amarillos; elasticidad.']},
+{f:'cj',n:'Conjuntivo reticular',fotos:['cj5-1'],sol:['cj5-sol'],
+ claves:['<b>Red fina</b> de fibras que forma un armazón','<b>Muchas células libres</b> (sanguíneas) atrapadas en la red','Según la solución del curso, aquí es un <b>tejido hematopoyético</b>'],
+ donde:'Médula ósea, ganglios linfáticos, bazo, amígdalas.',fun:'Armazón de sostén de los órganos linfoides y hematopoyéticos.',
+ conf:'<b>Laxo</b>: menos células libres y fibras más variadas.',
+ mod:['Tejido conjuntivo reticular (aquí, hematopoyético).','Red tridimensional de fibras finas con muchas células libres atrapadas en ella.','En la médula ósea y los ganglios linfáticos; sostén de células sanguíneas.']},
+// ADIPOSO
+{f:'ad',n:'Tejido adiposo blanco (unilocular)',fotos:['ac7-1'],sol:['ac7-sol'],
+ claves:['Células grandes que parecen <b>vacías</b>: <b>una única gota</b> de grasa (disuelta)','<b>Núcleo aplastado en la periferia</b>','Aspecto de panal; <b>capilares</b> y fibras de reticulina entre los adipocitos'],
+ donde:'Tejido subcutáneo (hipodermis), alrededor de órganos internos, mama.',fun:'Reserva de energía, aislamiento y función endocrina.',
+ conf:'<b>Pardo</b>: células más pequeñas, llenas de gotitas, núcleo central.',
+ mod:['Tejido adiposo blanco (unilocular).','Adipocitos grandes con una única vacuola de grasa y el núcleo aplastado en la periferia, con capilares entre ellos.','Bajo la piel y alrededor de los órganos; reserva de energía.']},
+{f:'ad',n:'Tejido adiposo pardo (multilocular)',fotos:['ac5-1'],sol:['ac5-sol'],
+ claves:['Adipocitos con <b>muchas gotitas</b> de grasa (aspecto espumoso)','<b>Núcleo redondo y central</b>','Tejido <b>muy vascularizado</b> (capilares)'],
+ donde:'Región cervical e interescapular, alrededor de las grandes arterias (sobre todo en el recién nacido).',fun:'Termogénesis (muchas mitocondrias).',
+ conf:'<b>Blanco</b>: una sola gota y núcleo periférico.',
+ mod:['Tejido adiposo pardo (multilocular).','Adipocitos con múltiples vesículas de grasa y núcleo central, en un tejido muy vascularizado.','En la región cervical y alrededor de las grandes arterias; produce calor.']},
+// CARTÍLAGO
+{f:'ca',n:'Cartílago hialino',fotos:['ac2-1','ac3-1','ac8-1'],sol:['ac2-sol','ac3-sol','ac8-sol'],
+ claves:['<b>Matriz vítrea, uniforme</b>, sin fibras visibles','Condrocitos en <b>lagunas</b> agrupados en <b>grupos isogénicos redondeados</b>','<b>Pericondrio</b> en el borde (células aplanadas)'],
+ donde:'Cartílagos articulares y costales, tráquea y bronquios, nariz, laringe, placa epifisaria.',fun:'Superficie lisa y sostén flexible.',
+ conf:'<b>Elástico</b>: fibras oscuras en la matriz. <b>Fibrocartílago</b>: fibras gruesas de colágeno y sin pericondrio.',
+ mod:['Tejido cartilaginoso hialino.','Matriz homogénea vítrea con condrocitos en lagunas agrupados en grupos isogénicos, rodeada de pericondrio.','En el cartílago articular y la tráquea; superficie lisa y sostén.']},
+{f:'ca',n:'Cartílago elástico',fotos:['ac1-1','ac9-1'],sol:['ac1-sol','ac9-sol'],
+ claves:['<b>Fibras de elastina</b> de color intenso en la matriz','Condrocitos abundantes en <b>hileras o filas</b>','<b>Pericondrio</b>'],
+ donde:'Pabellón auricular (oreja), epiglotis, conducto auditivo externo.',fun:'Flexibilidad que recupera la forma.',
+ conf:'<b>Hialino</b>: matriz uniforme. <b>Conjuntivo elástico</b>: no tiene condrocitos en lagunas.',
+ mod:['Tejido cartilaginoso elástico.','Matriz con fibras de elastina intensamente teñidas, condrocitos en hileras y pericondrio.','En la oreja y la epiglotis; flexibilidad.']},
+{f:'ca',n:'Fibrocartílago (cartílago fibroso)',fotos:['ac4-1','ac6-1'],sol:['ac4-sol','ac6-sol'],
+ claves:['Matriz con <b>colágeno tipo I</b>: fibras gruesas, rosa','<b>Condrocitos individuales</b> en lagunas, en <b>hileras separadas</b> entre las fibras','Sin pericondrio'],
+ donde:'Discos intervertebrales, meniscos, sínfisis del pubis, inserciones de tendones.',fun:'Resistir compresión y tracción.',
+ conf:'<b>Conjuntivo denso regular</b>: allí los núcleos son fibroblastos alargados sin laguna.',
+ mod:['Tejido cartilaginoso fibroso (fibrocartílago).','Matriz con gruesas fibras de colágeno tipo I y condrocitos individuales en lagunas, en hileras separadas.','En los discos intervertebrales y los meniscos; resiste compresión y tracción.']},
+// ÓSEO
+{f:'os',n:'Hueso compacto (denso)',fotos:['os1-1','os3-1','t16comp-3','t16comp-2'],sol:['t16comp-sol'],
+ claves:['<b>Osteonas</b>: anillos concéntricos de laminillas alrededor de un <b>conducto de Havers</b> central','<b>Lagunas con osteocitos</b> entre las laminillas, unidas por <b>canalículos</b> radiales','<b>Matriz densa</b>, sin espacios con médula'],
+ donde:'Diáfisis de los huesos largos, fina cubierta de las epífisis y superficie de los huesos planos.',fun:'Resistencia y dureza, sobre todo a la compresión longitudinal.',
+ conf:'<b>Esponjoso</b>: trabéculas separadas por médula. <b>Cartílago</b>: lagunas sin anillos concéntricos ni canalículos.',
+ mod:['Tejido óseo compacto (laminar).','Osteonas con laminillas concéntricas alrededor de un conducto de Havers, lagunas con osteocitos y canalículos, en una matriz densa.','En la diáfisis de los huesos largos; resiste la compresión.']},
+{f:'os',n:'Hueso esponjoso (trabecular)',fotos:['os2-1','t16esp-1'],sol:['t16esp-sol'],
+ claves:['<b>Trabéculas</b>: láminas finas e irregulares de matriz ósea','Lagunas con <b>osteocitos</b> dentro de las trabéculas','Espacios entre ellas llenos de <b>médula ósea</b> (muchas células)','En el borde puede verse el <b>periostio</b>'],
+ donde:'Epífisis de los huesos largos, huesos cortos, díploe de los huesos planos del cráneo.',fun:'Distribuir las cargas en varias direcciones y alojar la médula ósea.',
+ conf:'<b>Compacto</b>: matriz continua con osteonas.',
+ mod:['Tejido óseo esponjoso (trabecular).','Red de trabéculas con lagunas y osteocitos, separadas por espacios con médula ósea.','En las epífisis de los huesos largos y los huesos cortos; reparte cargas y aloja la médula.']},
+// MUSCULAR
+{f:'mu',n:'Músculo esquelético',fotos:['mu2-1','mu4-1'],sol:['mu2-sol','mu4-sol'],
+ claves:['Fibras largas, cilíndricas, <b>rectas y no ramificadas</b>','<b>Estrías transversales</b>','<b>Muchos núcleos periféricos</b>, bajo la membrana','En corte transversal: polígonos con los núcleos en el borde'],
+ donde:'Músculos unidos al esqueleto (bíceps, cuádriceps), lengua, diafragma.',fun:'Movimiento voluntario, postura, termogénesis.',
+ conf:'<b>Cardíaco</b>: fibras ramificadas con discos intercalares y núcleo central.',
+ mod:['Tejido muscular esquelético (estriado voluntario).','Fibras rectas, no ramificadas, con estrías transversales y varios núcleos periféricos.','En los músculos del esqueleto; movimiento voluntario.']},
+{f:'mu',n:'Músculo cardíaco',fotos:['mu1-1','mu5-1'],sol:['mu1-sol','mu5-sol'],
+ claves:['<b>Estriado</b>','Fibras <b>ramificadas</b>','<b>Discos intercalares</b>: líneas oscuras transversales entre células','1 o 2 <b>núcleos centrales</b>'],
+ donde:'Miocardio (pared del corazón).',fun:'Contracción involuntaria y rítmica.',
+ conf:'<b>Esquelético</b>: fibras rectas, sin discos, núcleos periféricos.',
+ mod:['Tejido muscular cardíaco (estriado involuntario).','Fibras estriadas y ramificadas unidas por discos intercalares, con núcleos centrales.','En el miocardio; contracción rítmica involuntaria.']},
+{f:'mu',n:'Músculo liso',fotos:['mu3-1'],sol:['mu3-sol'],
+ claves:['Células <b>fusiformes</b> (en huso) que se superponen','<b>Sin estrías</b>','<b>Un núcleo central</b> alargado por célula'],
+ donde:'Pared de vísceras huecas (tubo digestivo, vejiga, útero), vasos sanguíneos, bronquios, iris, músculo piloerector.',fun:'Contracción involuntaria y lenta.',
+ conf:'<b>Conjuntivo denso regular</b>: núcleos más finos y escasos entre haces de colágeno.',
+ mod:['Tejido muscular liso.','Células fusiformes sin estrías, cada una con un núcleo central alargado.','En la pared del intestino y de los vasos; contracción involuntaria.']},
+{f:'mu',n:'Sarcómero (microscopía electrónica)',fotos:['mu6-1'],sol:['mu6-sol'],
+ claves:['Imagen en blanco y negro: <b>microscopio electrónico</b>','<b>Líneas Z</b> oscuras que se repiten (límites del sarcómero)','<b>Banda A</b> oscura con la <b>banda H</b> clara en su centro','<b>Banda I</b> clara a ambos lados de cada línea Z'],
+ donde:'Miofibrillas del músculo esquelético (y cardíaco).',fun:'Unidad contráctil: los filamentos se deslizan al contraerse.',
+ conf:'Al contraerse se acortan las bandas I y H; la banda A no cambia.',
+ mod:['Sarcómero de una fibra muscular estriada.','Entre dos líneas Z: banda A oscura con banda H central y bandas I claras a cada lado.','En las miofibrillas del músculo esquelético; es la unidad contráctil.']},
+// NERVIOSO
+{f:'ne',n:'Nervio periférico',fotos:['nv25-1','nv25-2','nv24-2'],sol:['nv24-sol','nv25-sol'],
+ claves:['<b>Fascículos</b> redondeados de fibras nerviosas (aspecto punteado en corte transversal)','<b>Perineuro</b> rodeando cada fascículo','<b>Epineuro</b>: conjuntivo denso alrededor de todo el nervio, con vasos (arteria y vena)','<b>Endoneuro</b> alrededor de cada axón y su célula de Schwann'],
+ donde:'Sistema nervioso periférico: nervios raquídeos y craneales.',fun:'Conducir los impulsos entre el SNC y el resto del cuerpo.',
+ conf:'<b>Músculo esquelético en corte transversal</b>: polígonos grandes con núcleos periféricos, sin vainas por fascículo.',
+ mod:['Tejido nervioso: nervio periférico en corte transversal.','Fascículos de fibras nerviosas rodeados de perineuro, todo envuelto por epineuro con vasos; endoneuro alrededor de cada axón.','En el sistema nervioso periférico (nervios raquídeos); conduce el impulso.']},
+{f:'ne',n:'Ganglio nervioso',fotos:['nv26-1'],sol:['nv26-sol'],
+ claves:['<b>Somas neuronales muy grandes</b> y redondos','Núcleo claro con un <b>nucleolo muy marcado</b>','Rodeados por un anillo de núcleos pequeños: <b>células satélite</b>','Estroma y cápsula de tejido conjuntivo'],
+ donde:'Fuera del SNC: ganglios raquídeos (sensitivos) y ganglios autónomos.',fun:'Agrupar los cuerpos neuronales del SNP.',
+ conf:'<b>Cartílago</b>: lagunas con condrocitos pequeños, sin nucleolo grande ni células satélite.',
+ mod:['Tejido nervioso: ganglio.','Somas neuronales grandes con núcleo claro y nucleolo prominente, rodeados de células satélite y estroma conjuntivo.','En los ganglios raquídeos, fuera del SNC; agrupan cuerpos neuronales.']}
+];
+
+const tree=[
+ ['¿Células pegadas formando una lámina con superficie libre, sin vasos?','<b>Epitelial</b>. Cuenta las capas (una, varias o núcleos a varias alturas) y mira la forma de las células de la superficie.'],
+ ['¿Pocas células separadas por mucha matriz con fibras?','<b>Conjuntivo</b>. Mira las fibras: finas y escasas (laxo), gruesas al azar (denso irregular), paralelas (denso regular), onduladas oscuras (elástico), red fina con células libres (reticular).'],
+ ['¿Células grandes vacías o llenas de gotitas?','<b>Adiposo</b>. Una gota y núcleo periférico: blanco. Muchas gotitas y núcleo central: pardo.'],
+ ['¿Células dentro de lagunas en una matriz lisa?','<b>Cartílago</b>. Matriz uniforme con grupos isogénicos: hialino. Fibras oscuras: elástico. Fibras gruesas de colágeno: fibrocartílago.'],
+ ['¿Matriz dura en anillos concéntricos o en trabéculas?','<b>Hueso</b>. Osteonas y Havers: compacto. Trabéculas con médula: esponjoso.'],
+ ['¿Fibras largas con estrías o células en huso?','<b>Muscular</b>. Rectas con núcleos periféricos: esquelético. Ramificadas con discos: cardíaco. Huso sin estrías: liso.'],
+ ['¿Fascículos envueltos en vainas o somas enormes con nucleolo marcado?','<b>Nervioso</b>. Fascículos con peri y epineuro: nervio. Somas grandes con células satélite: ganglio.']
+];
+document.getElementById('tree').innerHTML=tree.map(([q,a])=>`<div class="step"><h3>${q}</h3><p>${a}</p></div>`).join('');
+
+const famName=Object.fromEntries(fams);
+const img=(id,alt)=>`<a href="${IMG}${id}.jpg"><img src="${IMG}${id}.jpg" alt="${alt}" loading="lazy"></a>`;
+const cards=document.getElementById('cards');
+cards.innerHTML=T.map((t,i)=>`<article class="card" data-f="${t.f}" id="t${i}">
+ <div class="ph">${t.fotos.map(f=>img(f,'Foto: '+t.n)).join('')}</div>
+ <div><div class="fam">Tejido ${famName[t.f].toLowerCase()}</div><h3>${t.n}</h3><div class="facts">
+  <div><b class="k">Cómo lo identifico</b><ul>${t.claves.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+  <div><b class="k">Dónde se encuentra</b>${t.donde}</div>
+  <div><b class="k">Función</b>${t.fun}</div>
+  <div class="conf"><b class="k">No confundir con</b>${t.conf}</div></div></div>
+ <div class="full"><details><summary>Respuesta modelo (3 frases)</summary><div class="model"><p><b>1.</b> ${t.mod[0]}</p><p><b>2.</b> ${t.mod[1]}</p><p><b>3.</b> ${t.mod[2]}</p></div></details>
+ <details><summary>Solución del curso (diapositiva rotulada)</summary>${t.sol.map(s=>`<img src="${IMG}${s}.jpg" alt="Solución del curso: ${t.n}" loading="lazy">`).join('')}</details></div>
+</article>`).join('');
+
+let cur='all';
+const chips=document.getElementById('chips');
+chips.innerHTML=[['all','Todos'],...fams].map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===cur}">${n}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;
+ for(const c of chips.children)c.setAttribute('aria-pressed',c.dataset.g===cur);
+ for(const a of cards.children)a.hidden=cur!=='all'&&a.dataset.f!==cur});
+
+const conf=[
+ ['Simple cilíndrico / pseudoestratificado','Núcleos alineados en la base = simple. Núcleos a varias alturas + cilios + caliciformes = pseudoestratificado.'],
+ ['Estratificado plano / de transición','Superficie de células planas = estratificado plano. Superficie de células grandes en cúpula = transición.'],
+ ['Queratinizado / no queratinizado','Banda rosa superficial sin núcleos = queratinizado.'],
+ ['Denso regular / denso irregular','Haces paralelos con núcleos en fila = regular. Haces en todas direcciones = irregular.'],
+ ['Denso regular / fibrocartílago','Núcleos alargados sin halo = fibroblastos (tendón). Núcleos redondos en lagunas, en hileras = condrocitos (fibrocartílago).'],
+ ['Cartílago hialino / elástico','Matriz lisa y uniforme = hialino. Fibras oscuras en la matriz = elástico.'],
+ ['Adiposo blanco / pardo','Una gota y núcleo periférico = blanco. Muchas gotitas y núcleo central = pardo.'],
+ ['Hueso compacto / esponjoso','Osteonas y matriz continua = compacto. Trabéculas separadas por médula = esponjoso.'],
+ ['Músculo esquelético / cardíaco','Rectas, núcleos periféricos = esquelético. Ramificadas, discos intercalares, núcleo central = cardíaco.'],
+ ['Músculo liso / conjuntivo denso regular','Células fusiformes con citoplasma rosa y un núcleo cada una = liso. Haces de colágeno con pocos núcleos finos = denso regular.'],
+ ['Nervio / músculo esquelético en corte transversal','Fascículos de puntitos con perineuro y epineuro = nervio. Polígonos grandes con núcleos en el borde = músculo.']
+];
+document.getElementById('conf').innerHTML=conf.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('');
+
+// test con fotos
+const pool=T.flatMap((t,i)=>t.fotos.map(f=>({f,i})));
+let q,ok=0,tot=0,done=false;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function next(){q=pool[Math.floor(Math.random()*pool.length)];done=false;
+ const same=shuffle(T.map((t,i)=>i).filter(i=>i!==q.i&&T[i].f===T[q.i].f));
+ const other=shuffle(T.map((t,i)=>i).filter(i=>i!==q.i&&T[i].f!==T[q.i].f));
+ const opts=shuffle([q.i,...same.slice(0,2),...other].slice(0,4));
+ $('qimg').src=IMG+q.f+'.jpg';
+ $('qopts').innerHTML=opts.map(i=>`<button data-i="${i}">${T[i].n}</button>`).join('');
+ $('qres').innerHTML=''}
+$('qopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;done=true;tot++;
+ const good=+b.dataset.i===q.i;if(good)ok++;
+ for(const c of $('qopts').children)if(+c.dataset.i===q.i)c.className='ok';
+ if(!good)b.className='ko';
+ const t=T[q.i];
+ $('qres').innerHTML=`<p><span class="${good?'V':'F'}">${good?'Correcto':'Incorrecto'}.</span> <b>${t.n}</b></p><ul>${t.claves.map(c=>`<li>${c}</li>`).join('')}</ul><p><b>Dónde:</b> ${t.donde}</p><p><a href="#t${q.i}">Ver la ficha</a></p>`;
+ $('qsc').textContent=`${ok} / ${tot}`});
+$('qnext').addEventListener('click',next);
+next();
+}
+</script>
+</body>
+</html>
