@@ -66,11 +66,11 @@ mark{background:none;color:var(--p);font-weight:700;text-decoration:underline}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a919c"/></marker></defs></svg>
 <main>
-<p class="note"><a href="../index.html">← Biblioteca</a> · Biología celular y tisular · Temas 9 y 10 · Pregunta abierta</p>
+<p class="note"><a href="../index.html">← Biblioteca</a> · Biología celular y tisular · Temas 8, 9 y 10 · Pregunta abierta</p>
 <h1>Transcripción y traducción: responder la pregunta abierta</h1>
-<p class="lead">Cada etapa con su esquema, las palabras clave que hay que escribir, una frase modelo y la trampa típica. Después: comparaciones, mutaciones, un generador de ejercicios de secuencias, 60 V/F justificados y preguntas tipo con respuesta modelo. Todo sale de los temas 9 y 10 del curso.</p>
+<p class="lead">Cada etapa con su esquema, las palabras clave que hay que escribir, una frase modelo y la trampa típica. Después: comparaciones, mutaciones, un generador de ejercicios de secuencias, 72 V/F justificados y preguntas tipo con respuesta modelo. Todo sale de los temas 8, 9 y 10 del curso.</p>
 
-<nav class="scroll"><a href="#metodo">Método</a><a href="#vision">Visión general</a><a href="#transcripcion">Transcripción</a><a href="#maduracion">Maduración</a><a href="#arn">Tipos de ARN</a><a href="#codigo">Código</a><a href="#traduccion">Traducción</a><a href="#comparar">Comparar</a><a href="#mutaciones">Mutaciones</a><a href="#ejercicio">Ejercicio</a><a href="#vf">V/F</a><a href="#preguntas">Preguntas tipo</a></nav>
+<nav class="scroll"><a href="#metodo">Método</a><a href="#vision">Visión general</a><a href="#replicacion">Replicación</a><a href="#transcripcion">Transcripción</a><a href="#maduracion">Maduración</a><a href="#arn">Tipos de ARN</a><a href="#codigo">Código</a><a href="#traduccion">Traducción</a><a href="#comparar">Comparar</a><a href="#mutaciones">Mutaciones</a><a href="#ejercicio">Ejercicio</a><a href="#vf">V/F</a><a href="#preguntas">Preguntas tipo</a></nav>
 
 <section id="metodo">
 <h2>Método: qué te pueden pedir y cómo contestar</h2>
@@ -103,6 +103,46 @@ mark{background:none;color:var(--p);font-weight:700;text-decoration:underline}
 <div><b class="k">Expresión génica</b><p>Conjunto de procesos por los que la información del ADN se <b>transcribe</b> en ARN y se <b>traduce</b> en proteínas.</p></div>
 <div><b class="k">Gen</b><p>Fragmento de ADN con la información para una proteína concreta. Partes: <b>promotor</b> (donde se une la maquinaria para iniciar), <b>secuencia codificante</b> y <b>región de terminación</b>.</p></div>
 <div><b class="k">Tipos de genes</b><p><b>Constitutivos</b>: expresión constante de proteínas esenciales. <b>Inducibles / reprimibles</b>: se activan por la presencia de una molécula (ej. síntesis de oxitocina).</p></div>
+</div>
+</div>
+</section>
+
+<section id="replicacion">
+<h2>Replicación (tema 8), etapa por etapa</h2>
+<p><b>Definición modelo:</b> la replicación es la duplicación del ADN antes de la división celular (<b>fase S</b>): cada hebra parental sirve de molde para una hebra nueva (<b>semiconservativa</b>), sintetizada por la <b>ADN polimerasa</b> en dirección <b>5'→3'</b> a partir de un <b>cebador de ARN</b>; empieza en un origen y avanza en las dos direcciones (<b>bidireccional</b>).</p>
+<div class="stage">
+<div><svg viewBox="0 0 400 200" role="img" aria-label="Horquilla de replicación">
+<g font-size="11" fill="currentColor">
+<line x1="250" y1="95" x2="390" y2="95" stroke="#8a919c" stroke-width="3"/><line x1="250" y1="105" x2="390" y2="105" stroke="#8a919c" stroke-width="3"/>
+<path d="M250 95 L30 40" stroke="var(--m)" stroke-width="3"/><path d="M250 105 L30 160" stroke="var(--m)" stroke-width="3"/>
+<text x="14" y="40" fill="var(--m)">3'</text><text x="14" y="166" fill="var(--m)">5'</text>
+<line x1="52" y1="54" x2="232" y2="99" stroke="var(--p)" stroke-width="3" marker-end="url(#ar)"/><line x1="40" y1="51" x2="52" y2="54" stroke="var(--ok)" stroke-width="4"/>
+<g stroke="var(--p)" stroke-width="3"><line x1="203" y1="106.8" x2="167" y2="115.8" marker-end="url(#ar)"/><line x1="138" y1="123" x2="102" y2="132" marker-end="url(#ar)"/><line x1="73" y1="139.3" x2="42" y2="147"/></g>
+<g stroke="var(--ok)" stroke-width="4"><line x1="215" y1="103.8" x2="203" y2="106.8"/><line x1="150" y1="120" x2="138" y2="123"/><line x1="85" y1="136.3" x2="73" y2="139.3"/></g>
+<circle cx="252" cy="100" r="13" fill="var(--ok)" fill-opacity=".25" stroke="var(--ok)"/>
+<text x="235" y="80" text-anchor="end">helicasa</text>
+<line x1="275" y1="70" x2="355" y2="70" stroke="#8a919c" stroke-width="2" marker-end="url(#ar)"/><text x="275" y="62" fill="var(--mute)">avance de la horquilla</text>
+<text x="300" y="125" fill="var(--mute)">topoisomerasa</text>
+<text x="40" y="22" fill="var(--p)">hebra conductora (continua)</text>
+<text x="40" y="190" fill="var(--p)">hebra retardada: fragmentos de Okazaki</text>
+<text x="230" y="150" fill="var(--ok)">■ cebador ARN (primasa)</text>
+</g></svg>
+<p class="cap">Azul: hebras molde. Rojo: ADN nuevo (5'→3'). Verde: cebadores de ARN. La ligasa une los fragmentos de Okazaki.</p></div>
+<div class="facts">
+<div><b class="k">Características (las 5)</b><ul><li><b>Semiconservativa</b>: cada molécula hija tiene una hebra vieja y una nueva.</li><li>Empieza en un <b>origen</b>: se forma la burbuja de replicación.</li><li><b>Bidireccional</b>: dos horquillas avanzan en sentidos opuestos.</li><li>Síntesis siempre <b>5'→3'</b>; el molde se lee 3'→5'.</li><li><b>Semidiscontinua</b>: hebra conductora continua; hebra retardada en <b>fragmentos de Okazaki</b>.</li></ul></div>
+<div><b class="k">Replisoma (enzimas)</b><ul><li><b>Helicasa</b>: separa las hebras rompiendo los puentes de hidrógeno (gasta ATP).</li><li><b>Topoisomerasa</b>: alivia la tensión (superenrollamientos negativos, ATP).</li><li><b>SSB</b>: estabilizan las hebras sencillas.</li><li><b>Primasa</b>: sintetiza el cebador de ARN.</li><li><b>ADN pol III</b> (procariotas; δ y ε en eucariotas): añade nucleótidos. <b>ADN pol I</b>: quita el cebador (exonucleasa 5'→3'), rellena y corrige.</li><li><b>Ligasa</b>: une los fragmentos (enlace fosfodiéster).</li></ul></div>
+</div>
+</div>
+<div class="stage" style="border-top:0;padding-top:0">
+<div class="facts">
+<div><b class="k">1. Inicio</b><p>Proteínas específicas (<b>DnaA</b> en bacterias, complejo <b>ORC</b> en eucariotas) reconocen el origen (<b>oriC</b> único en procariotas; múltiples <b>replicones</b> en eucariotas). La helicasa abre la doble hélice: burbuja y dos horquillas. SSB estabilizan, la topoisomerasa alivia la tensión y la primasa pone los cebadores.</p></div>
+<div><b class="k">2. Elongación</b><p>La ADN pol III añade nucleótidos desde el cebador, 5'→3': continua en la conductora, discontinua (Okazaki) en la retardada. La ADN pol I elimina los cebadores, rellena y corrige; la ligasa une los fragmentos.</p></div>
+<div><b class="k">3. Terminación</b><p>Procariotas: proteína <b>Tus</b> unida a los sitios <b>ter</b> detiene las horquillas. Eucariotas: la ADN pol no puede copiar el extremo 3' (telómeros); la <b>telomerasa</b> (transcriptasa inversa con molde de ARN) alarga el telómero.</p></div>
+</div>
+<div class="facts">
+<div><b class="k">Procariotas frente a eucariotas</b><ul><li>ADN sin histonas / ADN con histonas (se forman nuevos nucleosomas).</li><li>1 origen (oriC) / varios replicones simultáneos.</li><li>Okazaki ≈ 1000 nt / 100-200 nt.</li><li>Final: Tus-ter / telomerasa.</li><li>Rápida / lenta.</li></ul></div>
+<div><b class="k">Mitocondrias</b><p>Dos orígenes (OH y OL), replicación unidireccional y asimétrica, polimerasa propia, sin fragmentos de Okazaki, puede ocurrir fuera de la fase S.</p></div>
+<div class="trap"><b class="k">Trampa</b><p>Okazaki en la hebra <b>retardada</b>, no en la conductora. El cebador es de <b>ARN</b> y lo hace la <b>primasa</b>.</p></div>
 </div>
 </div>
 </section>
@@ -373,7 +413,7 @@ mark{background:none;color:var(--p);font-weight:700;text-decoration:underline}
 </section>
 
 <section id="vf">
-<h2>60 V/F justificados</h2>
+<h2>72 V/F justificados</h2>
 <div class="chips" id="vfchips"></div>
 <div class="box vf">
 <p class="note" id="vftopic" style="margin-top:0"></p>
@@ -382,7 +422,7 @@ mark{background:none;color:var(--p);font-weight:700;text-decoration:underline}
 <div id="vfr"></div>
 <div class="chips"><button id="vfnext">Otra</button><span class="note" id="vfsc" style="align-self:center"></span></div>
 </div>
-<details><summary>Ver las 60 con su justificación</summary><div class="scroll"><table class="stack"><thead><tr><th>Afirmación</th><th>V/F</th><th>Justificación</th></tr></thead><tbody id="vfall"></tbody></table></div></details>
+<details><summary>Ver las 72 con su justificación</summary><div class="scroll"><table class="stack"><thead><tr><th>Afirmación</th><th>V/F</th><th>Justificación</th></tr></thead><tbody id="vfall"></tbody></table></div></details>
 </section>
 
 <section id="preguntas">
@@ -470,8 +510,20 @@ function newEx(){
 $('exnext').addEventListener('click',newEx);newEx();
 
 // --- V/F ---
-const TOP={tr:'Transcripción',mad:'Maduración',arn:'Tipos de ARN',cod:'Código genético',trad:'Traducción',mut:'Mutaciones y genes'};
+const TOP={rep:'Replicación',tr:'Transcripción',mad:'Maduración',arn:'Tipos de ARN',cod:'Código genético',trad:'Traducción',mut:'Mutaciones y genes'};
 const VF=[
+['rep','La replicación es conservativa: una de las moléculas hijas conserva las dos hebras parentales.',0,'Es semiconservativa: cada molécula hija tiene una hebra vieja y una nueva.'],
+['rep','La replicación ocurre en la fase S del ciclo celular.',1,'Se duplica el ADN antes de la división.'],
+['rep','La replicación es bidireccional.',1,'Desde el origen avanzan dos horquillas en sentidos opuestos.'],
+['rep','La ADN polimerasa puede empezar la síntesis sin cebador.',0,'Necesita un cebador: solo añade nucleótidos a un extremo 3\' preexistente.'],
+['rep','El cebador es un fragmento corto de ADN sintetizado por la helicasa.',0,'Es un fragmento de ARN sintetizado por la primasa.'],
+['rep','La hebra conductora se sintetiza de forma continua.',1,'Avanza en el mismo sentido que la horquilla.'],
+['rep','Los fragmentos de Okazaki se forman en la hebra conductora.',0,'Se forman en la hebra retardada, sintetizada de forma discontinua.'],
+['rep','La ADN ligasa une los fragmentos de Okazaki mediante enlaces fosfodiéster.',1,'Une el extremo 3\' de un fragmento con el 5\' del siguiente.'],
+['rep','Las SSB rompen los puentes de hidrógeno entre las bases.',0,'Eso lo hace la helicasa; las SSB estabilizan las hebras sencillas.'],
+['rep','En eucariotas hay un único origen de replicación.',0,'Hay múltiples replicones; el origen único (oriC) es de procariotas.'],
+['rep','La telomerasa es una transcriptasa inversa que alarga los telómeros.',1,'Usa un molde de ARN para alargar el extremo 3\' en eucariotas.'],
+['rep','Los fragmentos de Okazaki son más grandes en eucariotas que en procariotas.',0,'Procariotas ≈ 1000 nt; eucariotas 100-200 nt.'],
 ['tr','La transcripción necesita un cebador para empezar.',0,'La ARN polimerasa no requiere cebador: se une al promotor. Quien necesita cebador es la ADN polimerasa (replicación).'],
 ['tr','La ARN polimerasa sintetiza el ARN en dirección 5\'→3\'.',1,'Siempre 5\'→3\', leyendo la hebra molde en sentido 3\'→5\'.'],
 ['tr','Las dos hebras del ADN se transcriben a la vez.',0,'Solo una hebra actúa como molde: la hebra molde (−).'],
@@ -533,7 +585,7 @@ const VF=[
 ['mut','Los genes constitutivos solo se expresan en presencia de una molécula inductora.',0,'Se expresan de forma constante; los inducibles dependen de una molécula (ej. oxitocina).'],
 ['mut','Un gen tiene promotor, secuencia codificante y región de terminación.',1,'Son las tres partes de un gen según el curso.']
 ];
-console.assert(VF.length===60,'60 V/F');
+console.assert(VF.length===72,'72 V/F');
 let cur='all',vq,vok=0,vtot=0,vdone=false;
 const pool=()=>VF.filter(v=>cur==='all'||v[0]===cur);
 $('vfchips').innerHTML=[['all','Todas'],...Object.entries(TOP)].map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===cur}">${n}</button>`).join('');
@@ -546,6 +598,7 @@ $('vfall').innerHTML=VF.map(v=>`<tr><td>${v[1]}</td><td class="${v[2]?'V':'F'}">
 
 // --- preguntas tipo ---
 const PQ=[
+['Explica las características y las etapas de la replicación del ADN.',['La replicación duplica el ADN en la fase S. Es semiconservativa, empieza en un origen, es bidireccional, va siempre 5\'→3\' y es semidiscontinua (hebra conductora continua, retardada en fragmentos de Okazaki).','<b>Inicio:</b> DnaA (bacterias) u ORC (eucariotas) reconocen el origen; la helicasa separa las hebras (burbuja y dos horquillas), las SSB las estabilizan, la topoisomerasa alivia la tensión y la primasa sintetiza los cebadores de ARN.','<b>Elongación:</b> la ADN pol III añade nucleótidos desde el cebador; la ADN pol I elimina los cebadores, rellena y corrige; la ligasa une los fragmentos de Okazaki.','<b>Terminación:</b> en procariotas, Tus se une a los sitios ter; en eucariotas, la telomerasa alarga los telómeros para no perder el extremo 3\'.']],
 ['Define transcripción y describe sus etapas en eucariotas.',['La transcripción es la síntesis de un ARN monocatenario a partir de la hebra molde de un gen, catalizada por la ARN polimerasa, uniendo ribonucleótidos (A, G, C, U) por complementariedad, en dirección 5\'→3\' y sin cebador; en eucariotas ocurre en el núcleo.','<b>Inicio:</b> los factores de transcripción reconocen la caja TATA (≈ −20 pb) y reclutan a la ARN pol II: complejo de inicio. La doble hélice se abre.','<b>Elongación:</b> la ARN pol añade nucleótidos complementarios a la molde; se forma un híbrido ADN/ARN de ≈ 8 pb dentro de la burbuja de transcripción; las topoisomerasas resuelven el superenrollamiento.','<b>Terminación:</b> al transcribir AAUAAA la pol II se para, el híbrido se vuelve inestable, se disocia y la ARN pol se libera.','<b>Maduración:</b> capping 5\', cola poli-A 3\' y splicing de intrones; el ARNm maduro sale al citoplasma.']],
 ['Cita y explica cuatro diferencias entre la transcripción procariota y eucariota.',['En procariotas ocurre en el citoplasma; en eucariotas en el núcleo.','Procariotas: una sola ARN pol (σ reconoce −35/−10); eucariotas: tres ARN pol (I, II, III) que necesitan factores de transcripción (caja TATA).','En procariotas el transcrito primario es funcional y se traduce mientras se transcribe; en eucariotas debe madurar y salir al citoplasma.','Procariotas: ARNm policistrónico; eucariotas: casi siempre monocistrónico.','Terminación: procariotas por horquilla (sin rho) o por rho; eucariotas suele ser AAUAAA.']],
 ['Explica la maduración del ARNm y la función de cada proceso.',['Solo ocurre en eucariotas, en el núcleo, y convierte el transcrito primario en ARNm maduro.','<b>Capping:</b> guanina modificada en el 5\', añadida durante la transcripción (~20 nt); protege de las exonucleasas 5\'.','<b>Poliadenilación:</b> cola de 40-250 A en el 3\'; protege la región codificante de las exonucleasas 3\'.','<b>Splicing:</b> se cortan los intrones y se empalman los exones. El splicing alternativo permite obtener varias proteínas de un mismo gen.']],
