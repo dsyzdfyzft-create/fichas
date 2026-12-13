@@ -33,8 +33,8 @@ button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radiu
 button:hover{border-color:var(--mute)}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible,summary:focus-visible{outline:2px solid var(--m);outline-offset:3px}
-.phase{border-top:1px solid var(--line);padding:26px 0 10px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:8px 32px}
-@media(max-width:800px){.phase{grid-template-columns:minmax(0,1fr)}.phase svg{max-width:420px}}
+.phase{border-top:1px solid var(--line);padding:26px 0 10px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:8px 32px}
+@media(max-width:800px){.phase{grid-template-columns:minmax(0,1fr)}.phase svg{max-width:460px}}
 .phase svg{width:100%;height:auto;display:block;font-family:system-ui,sans-serif}
 .tag{font-size:13px;color:var(--mute);text-transform:none}
 .phase h3{font-size:clamp(21px,2.4vw,25px);line-height:1.15;margin:2px 0 12px}
@@ -153,7 +153,7 @@ const svg=o=>{
   // etiquetas a la derecha, sin solaparse
   let prev=-99;const lab=(o.lab||[]).slice().sort((a,b)=>a[2]-b[2]).map(([t,x,y])=>{const ty=Math.max(y,prev+22);prev=ty;
     return `<line x1="${x}" y1="${y}" x2="214" y2="${ty}" stroke="currentColor" stroke-opacity=".45" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="1.8" fill="currentColor" opacity=".6"/><text x="218" y="${ty+4}" font-size="11.5" fill="currentColor">${esc(t)}</text>`}).join('');
-  return `<svg viewBox="0 0 345 205" role="img" aria-label="${esc((o.lab||[]).map(l=>l[0]).join(', '))}">${cell} style="fill:var(--soft)" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
+  return `<svg viewBox="0 0 400 205" role="img" aria-label="${esc((o.lab||[]).map(l=>l[0]).join(', '))}">${cell} style="fill:var(--soft)" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
   ${(o.env||[]).map(([x,y,r,b])=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${b?'none':'var(--bg)'}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5" ${b?'stroke-dasharray="6 7"':''}/>`).join('')}
   ${(o.nuc||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="currentColor" opacity=".35"/>`).join('')}
   ${(o.crom||[]).map(a=>chromatin(...a)).join('')}
