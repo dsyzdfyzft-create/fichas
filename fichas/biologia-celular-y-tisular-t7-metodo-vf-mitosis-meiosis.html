@@ -5,61 +5,60 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mitosis y meiosis: V/F con foto</title>
 <meta name="claude:search" content="Ficha de método para responder preguntas abiertas de verdadero o falso justificadas sobre fotos de mitosis y meiosis en biología celular. Recorre cada fase, de la interfase a la telofase II, con un esquema, lo que se ve en la foto, recuentos de cromosomas y ploidía, confusiones típicas y afirmaciones corregidas, más un entrenamiento al azar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#5a6070,#9aa1b0);--line:light-dark(#d9dce3,#2a303b);--p:light-dark(#c1121f,#ff5a66);--m:light-dark(#0b4f8a,#5aa9ff);--soft:light-dark(#f4f5f8,#171b22);--ok:light-dark(#1a7f37,#4ac26b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#15181d,#e9ebef);--mute:light-dark(#646b78,#9aa1ad);--line:light-dark(#e3e5ea,#2a2f37);--p:light-dark(#d1242f,#ff6b73);--m:light-dark(#1f5fbf,#6aa8ff);--soft:light-dark(#f6f7f9,#1a1e24);--ok:light-dark(#1a7f37,#4ac26b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Literata,Georgia,serif;overflow-x:clip}
-main{max-width:1240px;margin:0 auto;padding:24px 18px 60px}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:600;margin:8px 0 10px}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:600;margin:56px 0 12px}
-h3{font-size:19px;margin:0 0 4px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--m)}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.1;font-weight:700;margin:8px 0 10px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;font-weight:700;margin:52px 0 12px}
+h3{font-size:18px;margin:0 0 4px}
 p{max-width:72ch}
-.lead{font-size:18px;color:var(--mute);max-width:64ch}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
 nav{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-nav a{color:var(--m);text-decoration:none;font-size:15px}
+nav a{text-decoration:none;font-size:15px}
 @media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
 html{scroll-padding-top:72px}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 .note{font-size:14px;color:var(--mute)}
-.steps{display:grid;gap:10px;margin-top:10px}
-.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;padding:14px 16px;border-left:4px solid var(--m);background:var(--soft)}
-.step.r{border-color:var(--p)}
+.steps{display:grid;gap:8px;margin-top:10px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .step p{margin:0}
-@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
-button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible,summary:focus-visible{outline:2px solid var(--m);outline-offset:3px}
-.phase{border-top:2px solid var(--ink);padding:22px 0 10px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 28px}
-@media(max-width:760px){.phase{grid-template-columns:minmax(0,1fr)}.phase svg{max-width:300px}}
-.phase svg{width:100%;height:auto;display:block}
-.tag{font-size:14px;color:var(--mute)}
-.phase h3{font-size:clamp(22px,2.6vw,28px);line-height:1.1;margin:2px 0 10px}
-.facts{display:grid;gap:10px}
-.facts div{padding-left:12px;border-left:3px solid var(--line)}
-.facts b.k{display:block;font-size:14px;color:var(--mute);font-weight:400}
-.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
-.cnt div{background:var(--soft);border:0;padding:10px 12px}
-.conf{border-left-color:var(--p)!important}
-.vf{grid-column:1/-1;margin-top:6px}
-details{border-bottom:1px solid var(--line);padding:10px 0}
-summary{cursor:pointer;font-size:16.5px;min-height:44px;display:flex;align-items:center}
-.ans{padding:4px 0 4px 14px;border-left:3px solid var(--line);margin-top:4px}
-.V{color:var(--ok);font-weight:600}.F{color:var(--p);font-weight:600}
+.phase{border-top:1px solid var(--line);padding:26px 0 10px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:8px 32px}
+@media(max-width:800px){.phase{grid-template-columns:minmax(0,1fr)}.phase svg{max-width:420px}}
+.phase svg{width:100%;height:auto;display:block;font-family:system-ui,sans-serif}
+.tag{font-size:13px;color:var(--mute);text-transform:none}
+.phase h3{font-size:clamp(21px,2.4vw,25px);line-height:1.15;margin:2px 0 12px}
+.facts{display:grid;gap:12px}
+.facts b.k{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.conf b.k{color:var(--p)}
+.vf{grid-column:1/-1;margin-top:8px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ans{padding:2px 0 10px 14px;border-left:2px solid var(--line)}
+.V{color:var(--ok);font-weight:700}.F{color:var(--p);font-weight:700}
 table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;background:var(--soft)}
-.tpl{border:2px solid var(--ink);padding:16px 18px;border-radius:6px;max-width:80ch;font-size:17px}
+th{font-weight:600;color:var(--mute)}
+.tpl{background:var(--soft);padding:16px 18px;border-radius:8px;max-width:80ch}
 .tpl em{color:var(--p);font-style:normal;font-weight:600}
-.drill{border:2px solid var(--ink);border-radius:8px;padding:20px;max-width:820px}
-.drill .q{font-size:20px;margin:6px 0 14px}
+.drill{background:var(--soft);border-radius:10px;padding:20px;max-width:820px}
+.drill .q{font-size:19px;margin:6px 0 14px}
 .drill .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drill button{background:var(--bg)}
 #dres{margin-top:14px}
-.trap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.trap div{padding:14px 16px;background:var(--soft);border-top:3px solid var(--p)}
+.trap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 24px}
+.trap div{padding:12px 0;border-bottom:1px solid var(--line)}
 .legend{font-size:14px;color:var(--mute)}
 .legend i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin:0 5px 0 12px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -136,33 +135,38 @@ th{font-weight:600;background:var(--soft)}
 {
 const P='var(--p)',M='var(--m)',Bg=18,Sm=11;
 const st=c=>`style="stroke:${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
-const X=(x,y,c,L)=>`<path d="M${x-6} ${y-L}Q${x+2} ${y} ${x-6} ${y+L}M${x+6} ${y-L}Q${x-2} ${y} ${x+6} ${y+L}" ${st(c)}/>`;
-const V=(x,y,c,L,d)=>`<path d="M${x-d*L} ${y-L*.8}L${x} ${y}L${x-d*L} ${y+L*.8}" ${st(c)}/>`;
-const I=(x,y,c,L)=>`<path d="M${x} ${y-L}L${x} ${y+L}" ${st(c)}/>`;
+const cen=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" style="fill:var(--ink)"/>`;
+const X=(x,y,c,L)=>`<path d="M${x-6} ${y-L}Q${x+2} ${y} ${x-6} ${y+L}M${x+6} ${y-L}Q${x-2} ${y} ${x+6} ${y+L}" ${st(c)}/>`+cen(x,y);
+const V=(x,y,c,L,d)=>`<path d="M${x-d*L} ${y-L*.8}L${x} ${y}L${x-d*L} ${y+L*.8}" ${st(c)}/>`+cen(x,y);
+const I=(x,y,c,L)=>`<path d="M${x} ${y-L}L${x} ${y+L}" ${st(c)} stroke-opacity=".7"/>`;
 // bivalente con quiasma: homólogo paterno y materno unidos, puntas intercambiadas
 const BV=(x,y,L)=>X(x-9,y,P,L)+X(x+9,y,M,L)+`<path d="M${x-4} ${y+L*.45}L${x-3} ${y+L}" ${st(M)}/><path d="M${x+4} ${y+L*.45}L${x+3} ${y+L}" ${st(P)}/>`;
 const draw={X,V,I,BV};
 const chromatin=(cx,cy,r)=>[[-.55,-.35],[.05,-.55],[.25,.05],[-.45,.3],[-.05,.5]].map(([a,b])=>`<path d="M${cx+a*r} ${cy+b*r}q4 -6 8 0t8 0t8 0" stroke="currentColor" stroke-opacity=".55" stroke-width="2" fill="none"/>`).join('');
-const cs=(x,y)=>`<g stroke="currentColor" stroke-opacity=".45" stroke-width="1">${[0,60,120,180,240,300].map(a=>`<line x1="${x}" y1="${y}" x2="${(x+12*Math.cos(a*Math.PI/180)).toFixed(1)}" y2="${(y+12*Math.sin(a*Math.PI/180)).toFixed(1)}"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="3.5" fill="currentColor" opacity=".6"/>`;
+const cs=(x,y)=>`<g stroke="currentColor" stroke-opacity=".5" stroke-width="1">${[0,60,120,180,240,300].map(a=>`<line x1="${x}" y1="${y}" x2="${(x+12*Math.cos(a*Math.PI/180)).toFixed(1)}" y2="${(y+12*Math.sin(a*Math.PI/180)).toFixed(1)}"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="3.5" fill="currentColor" opacity=".7"/>`;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const svg=o=>{
   const rx=o.rx||90,ry=rx*.82,k=o.k||0,L=100-rx,R=100+rx,T=100-ry,Bt=100+ry;
   const cell=k?`<path d="M${L} 100C${L} ${T+ry*.15} ${100-rx*.45} ${T} 100 ${T+k}C${100+rx*.45} ${T} ${R} ${T+ry*.15} ${R} 100C${R} ${Bt-ry*.15} ${100+rx*.45} ${Bt} 100 ${Bt-k}C${100-rx*.45} ${Bt} ${L} ${Bt-ry*.15} ${L} 100Z"`:`<ellipse cx="100" cy="100" rx="${rx}" ry="${ry}"`;
   const ch=o.ch||[];
   const sp=o.sp?ch.map(([,x,y])=>x<100?`<line x1="28" y1="100" x2="${x}" y2="${y}"/>`:x>100?`<line x1="172" y1="100" x2="${x}" y2="${y}"/>`:`<line x1="28" y1="100" x2="${x}" y2="${y}"/><line x1="172" y1="100" x2="${x}" y2="${y}"/>`).join(''):'';
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="Esquema">${cell} fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.5"/>
-  ${(o.env||[]).map(([x,y,r,b])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5" ${b?'stroke-dasharray="6 7"':''}/>`).join('')}
-  ${(o.nuc||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="currentColor" opacity=".3"/>`).join('')}
+  // etiquetas a la derecha, sin solaparse
+  let prev=-99;const lab=(o.lab||[]).slice().sort((a,b)=>a[2]-b[2]).map(([t,x,y])=>{const ty=Math.max(y,prev+22);prev=ty;
+    return `<line x1="${x}" y1="${y}" x2="214" y2="${ty}" stroke="currentColor" stroke-opacity=".45" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="1.8" fill="currentColor" opacity=".6"/><text x="218" y="${ty+4}" font-size="11.5" fill="currentColor">${esc(t)}</text>`}).join('');
+  return `<svg viewBox="0 0 345 205" role="img" aria-label="${esc((o.lab||[]).map(l=>l[0]).join(', '))}">${cell} style="fill:var(--soft)" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
+  ${(o.env||[]).map(([x,y,r,b])=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${b?'none':'var(--bg)'}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5" ${b?'stroke-dasharray="6 7"':''}/>`).join('')}
+  ${(o.nuc||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="currentColor" opacity=".35"/>`).join('')}
   ${(o.crom||[]).map(a=>chromatin(...a)).join('')}
-  ${o.plate?'<line x1="100" y1="30" x2="100" y2="170" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 4"/>':''}
-  <g stroke="currentColor" stroke-opacity=".18" stroke-width="1">${sp}</g>
+  ${o.plate?`<line x1="100" y1="${T+6}" x2="100" y2="${Bt-6}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>`:''}
+  <g stroke="currentColor" stroke-opacity=".3" stroke-width="1">${sp}${(o.mt||[]).map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')}</g>
   ${o.poles?cs(28,100)+cs(172,100):''}${(o.cs||[]).map(a=>cs(...a)).join('')}
-  ${o.ring?`<path d="M96 ${T+k-1}h8M96 ${Bt-k+1}h8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`:''}
-  ${ch.map(([t,...a])=>draw[t](...a)).join('')}</svg>`;
+  ${o.ring?`<path d="M95 ${T+k-1}h10M95 ${Bt-k+1}h10" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>`:''}
+  ${ch.map(([t,...a])=>draw[t](...a)).join('')}${lab}</svg>`;
 };
 
 const phases=[
 {g:'mit',proc:'Antes de dividirse',name:'Interfase (G1, S, G2)',
- s:{env:[[100,100,48]],nuc:[[112,92]],crom:[[100,100,40]],cs:[[160,45]]},
+ s:{env:[[100,100,48]],nuc:[[112,92]],crom:[[100,100,40]],cs:[[156,40],[168,52]],lab:[['2 centrosomas (G2)',162,46],['envoltura nuclear',134,66],['nucleolo',112,92],['cromatina difusa',80,112]]},
  ve:'Núcleo redondo con <b>envoltura</b> y <b>nucleolo</b>; cromatina difusa, <b>no se distinguen cromosomas</b>.',
  pasa:'G1: crecimiento (punto de restricción, p53; puede salir a G0). S: replicación del ADN, cada cromosoma pasa a dos cromátidas. G2: crecimiento y preparación; ya hay <b>dos centrosomas</b>; checkpoint G2/M (ciclina B + CDK1). Es la fase más larga del ciclo (≈95 %).',
  n4:'G1: 4 simples, 4 cromátidas, 2n · G2: 4 dobles, 8 cromátidas, 2n',hum:'G1: 46 simples · G2: 46 cromosomas y 92 cromátidas',
@@ -173,7 +177,7 @@ const phases=[
  ['«La duplicación del ADN antes de una meiosis es distinta a la de la mitosis.»','F','La duplicación en la interfase meiótica es <b>igual que en la mitosis</b>; lo exclusivo de la meiosis es la formación de tétradas.']]},
 
 {g:'mit',proc:'Mitosis',name:'Profase',
- s:{env:[[100,100,52]],ch:[['X',80,82,P,Bg],['X',118,80,M,Bg],['X',86,122,P,Sm],['X',116,120,M,Sm]],cs:[[72,30],[128,30]]},
+ s:{env:[[100,100,52]],ch:[['X',80,82,P,Bg],['X',118,80,M,Bg],['X',86,122,P,Sm],['X',116,120,M,Sm]],cs:[[72,30],[128,30]],mt:[[72,30,128,30],[72,30,128,30]],lab:[['centrosomas y huso',128,30],['cromosoma doble',124,68],['envoltura intacta',147,118],['sin nucleolo',100,100]]},
  ve:'Cromosomas <b>condensándose</b> (filamentos o X) <b>dentro de un núcleo aún cerrado</b>; ya no se ve nucleolo; centrosomas separándose.',
  pasa:'Condensación de los cromosomas (ya duplicados), <b>desaparece el nucleolo</b>, se forma el <b>huso mitótico</b>. La envoltura nuclear sigue <b>intacta</b>.',
  n4:'4 cromosomas dobles, 8 cromátidas, 2n',hum:'46 cromosomas dobles, 92 cromátidas',
@@ -184,7 +188,7 @@ const phases=[
  ['«Los homólogos se emparejan formando tétradas.»','F','En la mitosis los homólogos <b>no se emparejan</b>; las tétradas son exclusivas de la <b>profase I</b> de la meiosis.']]},
 
 {g:'mit',proc:'Mitosis',name:'Prometafase',
- s:{env:[[100,100,56,1]],poles:1,sp:1,ch:[['X',78,78,P,Bg],['X',120,74,M,Bg],['X',84,128,P,Sm],['X',122,122,M,Sm]]},
+ s:{env:[[100,100,56,1]],poles:1,sp:1,ch:[['X',78,78,P,Bg],['X',120,74,M,Bg],['X',84,128,P,Sm],['X',122,122,M,Sm]],lab:[['centrosoma (polo)',172,100],['cinetocoro',120,74],['microtúbulo',146,87],['envoltura rota',150,132]]},
  ve:'Envoltura <b>fragmentada</b>, cromosomas dispersos y unidos a fibras del huso, todavía <b>sin alinear</b>.',
  pasa:'Se <b>desintegra la envoltura nuclear</b>, se forman los <b>cinetocoros</b> y el huso se extiende; los cromosomas se unen a los microtúbulos cinetocóricos y empiezan a moverse.',
  n4:'4 cromosomas dobles, 8 cromátidas, 2n',hum:'46 cromosomas dobles, 92 cromátidas',
@@ -195,7 +199,7 @@ const phases=[
  ['«La desintegración de la envoltura y la unión a microtúbulos son exclusivas de la meiosis.»','F','Ocurren también en la prometafase mitótica (y en la prometafase I y II).']]},
 
 {g:'mit',proc:'Mitosis',name:'Metafase',
- s:{poles:1,sp:1,plate:1,ch:[['X',100,48,P,Bg],['X',100,88,M,Bg],['X',100,122,P,Sm],['X',100,150,M,Sm]]},
+ s:{poles:1,sp:1,plate:1,ch:[['X',100,48,P,Bg],['X',100,88,M,Bg],['X',100,122,P,Sm],['X',100,150,M,Sm]],lab:[['cromosoma doble',106,48],['microtúbulo cinetocórico',136,74],['centrosoma (polo)',172,100],['placa metafásica',100,166]]},
  ve:'Cromosomas dobles alineados <b>uno a uno</b> en la <b>placa metafásica</b>; están los dos homólogos de cada par.',
  pasa:'El cinetocoro de cada cromátida hermana se une a microtúbulos de <b>un solo polo</b>, y sus dos hermanas a polos opuestos. <b>Checkpoint de metafase</b>: comprueba la alineación y la unión correcta al huso. Fase <b>más larga</b> de la mitosis según el temario.',
  n4:'4 cromosomas dobles, 8 cromátidas, 2n',hum:'46 cromosomas dobles, 92 cromátidas',
@@ -207,7 +211,7 @@ const phases=[
  ['«La célula de la foto (4 cromosomas en X) es 2n = 4.»','V','Hay 4 centrómeros, es decir, 4 cromosomas dobles, y cada tipo aparece <b>dos veces</b> (dos pares de homólogos): 2n = 4.']]},
 
 {g:'mit',proc:'Mitosis',name:'Anafase',
- s:{poles:1,sp:1,k:10,ch:[['V',50,55,P,Bg,-1],['V',50,87,M,Bg,-1],['V',50,116,P,Sm,-1],['V',50,141,M,Sm,-1],['V',150,55,P,Bg,1],['V',150,87,M,Bg,1],['V',150,116,P,Sm,1],['V',150,141,M,Sm,1]]},
+ s:{poles:1,sp:1,k:10,ch:[['V',50,55,P,Bg,-1],['V',50,87,M,Bg,-1],['V',50,116,P,Sm,-1],['V',50,141,M,Sm,-1],['V',150,55,P,Bg,1],['V',150,87,M,Bg,1],['V',150,116,P,Sm,1],['V',150,141,M,Sm,1]],lab:[['surco (inicio)',100,36],['cromátida = cromosoma simple',150,55],['centrosoma (polo)',172,100]]},
  ve:'Dos grupos de cromosomas <b>en V</b> (simples) migrando a polos opuestos, con el centrómero por delante; puede empezar el surco.',
  pasa:'Las cromátidas hermanas se separan (<b>disyunción</b>) de forma rápida y sincrónica; los microtúbulos cinetocóricos <b>se acortan</b> y los polos se separan. Fase <b>más corta</b>. La citocinesis <b>se inicia aquí</b>.',
  n4:'8 cromosomas simples en la célula, 4 por polo; cada polo 2n',hum:'92 cromosomas simples, 46 por polo',
@@ -219,7 +223,7 @@ const phases=[
  ['«La citocinesis comienza en esta fase.»','V','Según el temario, el surco del anillo contráctil <b>se inicia en anafase</b>.']]},
 
 {g:'mit',proc:'Mitosis',name:'Telofase',
- s:{k:45,env:[[56,100,30],[144,100,30]],nuc:[[60,92],[148,92]],crom:[[52,104,22],[140,104,22]]},
+ s:{k:45,env:[[56,100,30],[144,100,30]],nuc:[[60,92],[148,92]],crom:[[52,104,22],[140,104,22]],lab:[['surco',100,71],['envoltura nueva',165,79],['nucleolo',148,92],['cromatina descondensada',150,112]]},
  ve:'<b>Dos núcleos</b> reformándose en los polos, cromosomas que se descondensan, nucleolos visibles y surco de división marcado.',
  pasa:'Se <b>reconstruye la envoltura nuclear</b> (dos núcleos), los cromosomas se <b>descondensan</b>, <b>reaparece el nucleolo</b> y <b>desaparecen los cinetocoros</b>. Marca el final de la mitosis.',
  n4:'2 núcleos con 4 cromosomas simples cada uno, 2n',hum:'2 núcleos con 46 cromosomas simples',
@@ -230,7 +234,7 @@ const phases=[
  ['«La citocinesis empieza en la telofase.»','F','Según el temario <b>se inicia en anafase</b>; en la telofase la contracción del anillo es más evidente.']]},
 
 {g:'mit',proc:'Mitosis',name:'Citocinesis',
- s:{k:66,ring:1,env:[[58,100,26],[142,100,26]],nuc:[[62,94],[146,94]],crom:[[54,104,18],[138,104,18]]},
+ s:{k:66,ring:1,env:[[58,100,26],[142,100,26]],nuc:[[62,94],[146,94]],crom:[[54,104,18],[138,104,18]],lab:[['anillo contráctil (actina-miosina)',104,92],['núcleo hijo 2n',162,86],['otra célula hija 2n',150,140]]},
  ve:'Célula estrangulada por un <b>surco</b> en el plano ecuatorial, casi separada en dos células con un núcleo cada una.',
  pasa:'División del citoplasma por un surco en el plano ecuatorial del huso, generado por un <b>anillo contráctil de actina y miosina</b>. El <b>RE, el Golgi y la envoltura nuclear se vesiculizan</b>; el resto de orgánulos se fragmentan y se reparten equitativamente.',
  n4:'2 células 2n, 4 cromosomas simples cada una',hum:'2 células 2n = 46, genéticamente idénticas',
@@ -241,7 +245,7 @@ const phases=[
  ['«Da dos células genéticamente idénticas a la madre.»','V','La mitosis produce dos células hijas con la <b>misma información genética</b> (2n → 2n).']]},
 
 {g:'m1',proc:'Meiosis I',name:'Profase I',
- s:{env:[[100,100,60]],ch:[['BV',100,74,Bg],['BV',100,128,Sm]],cs:[[70,26],[130,26]]},
+ s:{env:[[100,100,60]],ch:[['BV',100,74,Bg],['BV',100,128,Sm]],cs:[[70,26],[130,26]],lab:[['centrosomas',130,26],['bivalente (tétrada)',109,58],['quiasma',100,88],['envoltura',142,143]]},
  ve:'Homólogos <b>emparejados de dos en dos</b> (bivalentes o tétradas), a menudo con <b>quiasmas</b> en forma de X, dentro del núcleo.',
  pasa:'Cinco subetapas (tabla de abajo). Sinapsis, tétradas y entrecruzamiento: <b>exclusivos de la meiosis</b>.',
  n4:'4 cromosomas dobles en 2 bivalentes, 8 cromátidas, 2n',hum:'46 cromosomas dobles en 23 bivalentes, 92 cromátidas',
@@ -260,7 +264,7 @@ const phases=[
  ['«Un quiasma es el punto donde se unen las cromátidas hermanas.»','F','Es la región en X donde se produjo el <b>entrecruzamiento entre cromosomas homólogos</b> (paterno y materno), no entre hermanas.']]},
 
 {g:'m1',proc:'Meiosis I',name:'Prometafase I',
- s:{env:[[100,100,60,1]],poles:1,sp:1,ch:[['BV',96,72,Bg],['BV',106,130,Sm]]},
+ s:{env:[[100,100,60,1]],poles:1,sp:1,ch:[['BV',96,72,Bg],['BV',106,130,Sm]],lab:[['bivalente unido al huso',105,60],['microtúbulo',140,86],['centrosoma (polo)',172,100],['envoltura rota',150,140]]},
  ve:'Envoltura rota, <b>bivalentes</b> dispersos unidos al huso.',
  pasa:'<b>Desintegración de la envoltura nuclear</b> y unión a los microtúbulos cinetocóricos: cada homólogo del bivalente se une a un polo.',
  n4:'4 cromosomas dobles en 2 bivalentes, 2n',hum:'46 cromosomas dobles en 23 bivalentes',
@@ -270,7 +274,7 @@ const phases=[
  ['«La célula ya es haploide.»','F','Los homólogos aún están juntos en la misma célula: es <b>2n</b> hasta que se separan en la anafase I.']]},
 
 {g:'m1',proc:'Meiosis I',name:'Metafase I',
- s:{poles:1,sp:1,plate:1,ch:[['X',86,70,P,Bg],['X',114,70,M,Bg],['X',86,130,M,Sm],['X',114,130,P,Sm]]},
+ s:{poles:1,sp:1,plate:1,ch:[['X',86,70,P,Bg],['X',114,70,M,Bg],['X',86,130,M,Sm],['X',114,130,P,Sm]],lab:[['homólogo materno',120,58],['homólogo paterno',114,130],['placa metafásica',100,166],['bivalente = 2 cromosomas',86,142]]},
  ve:'<b>Bivalentes alineados</b> en la placa: cada homólogo frente a su pareja, uno a cada lado del ecuador.',
  pasa:'Formación de la placa metafásica con <b>tétradas alineadas</b>. Las dos cromátidas de un mismo homólogo miran al mismo polo; los dos homólogos, a polos opuestos.',
  n4:'4 cromosomas dobles en 2 bivalentes, 8 cromátidas, 2n',hum:'46 cromosomas dobles, 23 bivalentes, 92 cromátidas',
@@ -282,7 +286,7 @@ const phases=[
  ['«La foto muestra 4 bivalentes: la célula tiene 4 cromosomas.»','F','4 bivalentes = <b>8 cromosomas dobles</b> (16 cromátidas): 2n = 8; los gametos tendrán n = 4.']]},
 
 {g:'m1',proc:'Meiosis I',name:'Anafase I',
- s:{poles:1,sp:1,k:10,ch:[['X',52,75,P,Bg],['X',52,125,M,Sm],['X',148,75,M,Bg],['X',148,125,P,Sm]]},
+ s:{poles:1,sp:1,k:10,ch:[['X',52,75,P,Bg],['X',52,125,M,Sm],['X',148,75,M,Bg],['X',148,125,P,Sm]],lab:[['surco (inicio)',100,36],['homólogo doble (X)',148,62],['centrosoma (polo)',172,100],['cada polo: n',148,136]]},
  ve:'Cromosomas <b>en X</b> (todavía con dos cromátidas) migrando a los polos; en cada polo, un solo homólogo de cada par.',
  pasa:'Se separan los bivalentes: cada <b>homólogo</b> va a un polo y las <b>cromátidas hermanas permanecen unidas</b>. Cada polo recibe la mitad de los cromosomas: es la división <b>reduccional</b> (2n → n).',
  n4:'4 cromosomas dobles, 2 por polo; cada polo n',hum:'46 cromosomas dobles, 23 por polo',
@@ -294,7 +298,7 @@ const phases=[
  ['«Todos los cromosomas paternos van al mismo polo.»','F','Cada par se separa con independencia: los polos reciben <b>combinaciones distintas</b> de cromosomas paternos y maternos.']]},
 
 {g:'m1',proc:'Meiosis I',name:'Telofase I y citocinesis',
- s:{k:45,env:[[56,100,32],[144,100,32]],nuc:[[46,84],[154,84]],ch:[['X',58,96,P,Bg*.75],['X',58,120,M,Sm*.8],['X',142,96,M,Bg*.75],['X',142,120,P,Sm*.8]]},
+ s:{k:45,env:[[56,100,32],[144,100,32]],nuc:[[46,84],[154,84]],ch:[['X',58,96,P,Bg*.75],['X',58,120,M,Sm*.8],['X',142,96,M,Bg*.75],['X',142,120,P,Sm*.8]],lab:[['surco',100,71],['nucleolo',154,84],['núcleo n, cromosomas dobles',150,100]]},
  ve:'Dos núcleos que se reforman, cada uno con la mitad de los cromosomas, <b>aún en X</b>; surco de división.',
  pasa:'Reaparecen el nucleolo y la envoltura; citocinesis. Resultan <b>2 células n con cromosomas aún dobles</b>. <b>No hay fase S</b> antes de la meiosis II.',
  n4:'2 células n, 2 cromosomas dobles cada una (4 cromátidas)',hum:'2 células n = 23 cromosomas dobles, 46 cromátidas',
@@ -304,7 +308,7 @@ const phases=[
  ['«Antes de la meiosis II se replica de nuevo el ADN.»','F','La meiosis tiene <b>una sola fase S y dos divisiones</b>.']]},
 
 {g:'m2',proc:'Meiosis II',name:'Profase II y prometafase II',
- s:{rx:78,env:[[100,100,40]],ch:[['X',92,92,P,Bg],['X',112,112,M,Sm]],cs:[[76,40],[124,40]]},
+ s:{rx:78,env:[[100,100,40]],ch:[['X',92,92,P,Bg],['X',112,112,M,Sm]],cs:[[76,40],[124,40]],mt:[[76,40,124,40]],lab:[['centrosomas',124,40],['envoltura',130,74],['cromosoma doble sin pareja',112,112]]},
  ve:'Célula pequeña con <b>pocos cromosomas en X, sin pareja</b>; se rompe la envoltura y se forma el huso.',
  pasa:'Igual que una profase y prometafase mitóticas, pero en una célula <b>n</b>. No hay emparejamiento ni entrecruzamiento.',
  n4:'2 cromosomas dobles, 4 cromátidas, n',hum:'23 cromosomas dobles, 46 cromátidas',
@@ -314,7 +318,7 @@ const phases=[
  ['«El ADN se ha replicado justo antes de la profase II.»','F','No hay fase S entre la meiosis I y la II.']]},
 
 {g:'m2',proc:'Meiosis II',name:'Metafase II',
- s:{rx:78,poles:1,sp:1,plate:1,ch:[['X',100,75,P,Bg],['X',100,128,M,Sm]]},
+ s:{rx:78,poles:1,sp:1,plate:1,ch:[['X',100,75,P,Bg],['X',100,128,M,Sm]],lab:[['célula pequeña n',160,70],['cromosoma doble sin pareja',106,75],['centrosoma (polo)',172,100],['placa metafásica',100,158]]},
  ve:'Cromosomas en X alineados <b>uno a uno</b>, <b>la mitad</b> que en una metafase mitótica, <b>sin homólogos</b>; a menudo dos células vecinas en metafase a la vez.',
  pasa:'Placa metafásica como en la mitosis: las dos cromátidas de cada cromosoma miran a polos opuestos.',
  n4:'2 cromosomas dobles, 4 cromátidas, n',hum:'23 cromosomas dobles, 46 cromátidas',
@@ -325,7 +329,7 @@ const phases=[
  ['«Las dos cromátidas de cada cromosoma son idénticas.»','F','Tras el <b>entrecruzamiento</b> de la profase I, las cromátidas hermanas ya no son idénticas en los segmentos intercambiados.']]},
 
 {g:'m2',proc:'Meiosis II',name:'Anafase II',
- s:{rx:78,poles:1,sp:1,k:8,ch:[['V',55,75,P,Bg,-1],['V',55,125,M,Sm,-1],['V',145,75,P,Bg,1],['V',145,125,M,Sm,1]]},
+ s:{rx:78,poles:1,sp:1,k:8,ch:[['V',55,75,P,Bg,-1],['V',55,125,M,Sm,-1],['V',145,75,P,Bg,1],['V',145,125,M,Sm,1]],lab:[['cromátida = cromosoma simple',145,75],['centrosoma (polo)',172,100],['cada polo: n',145,136]]},
  ve:'Cromosomas <b>en V</b> migrando a los polos; en cada polo, <b>un solo ejemplar</b> de cada cromosoma.',
  pasa:'Se separan las <b>cromátidas hermanas</b>, como en una anafase mitótica, pero partiendo de una célula n.',
  n4:'4 cromosomas simples, 2 por polo; cada polo n',hum:'46 cromosomas simples, 23 por polo',
@@ -335,7 +339,7 @@ const phases=[
  ['«Las dos células que se forman serán idénticas.»','F','Por el <b>entrecruzamiento</b>, las cromátidas hermanas ya no son idénticas; además las 4 células de la meiosis tienen combinaciones distintas.']]},
 
 {g:'m2',proc:'Meiosis II',name:'Telofase II y citocinesis',
- s:{rx:78,k:40,env:[[64,100,24],[136,100,24]],nuc:[[58,90],[142,90]],ch:[['I',66,100,P,Bg*.6],['I',74,104,M,Sm*.7],['I',134,100,P,Bg*.6],['I',126,104,M,Sm*.7]]},
+ s:{rx:78,k:40,env:[[64,100,24],[136,100,24]],nuc:[[58,90],[142,90]],ch:[['I',66,100,P,Bg*.6],['I',74,104,M,Sm*.7],['I',134,100,P,Bg*.6],['I',126,104,M,Sm*.7]],lab:[['surco',100,76],['núcleo n, cromosomas simples',150,96],['nucleolo',142,90],['× 2 células = 4 gametos',150,140]]},
  ve:'Núcleos pequeños que se reforman con <b>pocos cromosomas simples</b>; en total se obtienen <b>4 células</b>.',
  pasa:'Reaparecen envoltura y nucleolo, citocinesis. Resultado final: <b>4 células n con cromosomas únicos</b>, con distintas combinaciones de cromosomas paternos y maternos.',
  n4:'4 células n, 2 cromosomas simples cada una',hum:'4 gametos n = 23 cromosomas simples (23 cromátidas)',
