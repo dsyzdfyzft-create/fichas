@@ -1,5 +1,19 @@
 [
   {
+    "slug": "patologia-quirurgica-i-casos-clinicos-deteccion-tratamiento",
+    "titulo": "Casos clínicos · Patología quirúrgica I · Detección y tratamiento",
+    "curso": "Patología quirúrgica I",
+    "fecha": "2026-12-14",
+    "preguntas": 30
+  },
+  {
+    "slug": "patologia-quirurgica-i-anales-repaso-pqri",
+    "titulo": "Anales · Patología quirúrgica I · Repaso PQRI",
+    "curso": "Patología quirúrgica I",
+    "fecha": "2026-12-14",
+    "preguntas": 22
+  },
+  {
     "slug": "ortesis-t4-artrosis-casos-202611291129",
     "titulo": "Gran QCM · Ortesis · T4 Artrosis en consulta",
     "curso": "Ortesis",

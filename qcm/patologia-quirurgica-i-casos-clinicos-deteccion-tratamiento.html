@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Casos clínicos · Patología quirúrgica I · Detección y tratamiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..900,100&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --h:262; /* tono de la asignatura, se ajusta por JS */
+  --papel:#fbfaf7; --hoja:#ffffff; --tinta:#1d1b26; --suave:#63606f; --linea:#ebe8f0;
+  --acento:hsl(var(--h) 62% 52%); --acento-2:hsl(calc(var(--h) + 40) 75% 60%);
+  --acento-suave:hsl(var(--h) 80% 96%); --acento-tinta:hsl(var(--h) 55% 34%);
+  --def:#2f6fed; --def-s:#eaf1ff; --cli:#1f9d61; --cli-s:#e5f6ec; --ojo:#e0453a; --ojo-s:#fdecea; --dato:#c7850f; --dato-s:#fdf3df;
+  --sombra:0 1px 2px rgba(29,27,38,.04),0 8px 24px -12px rgba(29,27,38,.12);
+  --display:"Fraunces",Georgia,serif; --texto:"Figtree",-apple-system,system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --papel:#14131a; --hoja:#1c1b24; --tinta:#ecebf2; --suave:#a3a0b2; --linea:#2c2a37;
+  --acento:hsl(var(--h) 75% 70%); --acento-2:hsl(calc(var(--h) + 40) 75% 66%); --acento-suave:hsl(var(--h) 30% 20%); --acento-tinta:hsl(var(--h) 80% 82%);
+  --def:#7aa6ff; --def-s:#1b2640; --cli:#5fd396; --cli-s:#16301f; --ojo:#ff8a80; --ojo-s:#3a1d1b; --dato:#f2bd55; --dato-s:#372a12;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}}
+:root[data-theme="dark"]{--papel:#14131a; --hoja:#1c1b24; --tinta:#ecebf2; --suave:#a3a0b2; --linea:#2c2a37;
+  --acento:hsl(var(--h) 75% 70%); --acento-2:hsl(calc(var(--h) + 40) 75% 66%); --acento-suave:hsl(var(--h) 30% 20%); --acento-tinta:hsl(var(--h) 80% 82%);
+  --def:#7aa6ff; --def-s:#1b2640; --cli:#5fd396; --cli-s:#16301f; --ojo:#ff8a80; --ojo-s:#3a1d1b; --dato:#f2bd55; --dato-s:#372a12;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17.5px/1.65 var(--texto);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;font-variation-settings:"SOFT" 100}
+a{color:var(--acento-tinta)}
+b,strong{font-weight:700}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.env{max-width:860px;margin:0 auto;padding:0 22px}
+#lectura{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acento),var(--acento-2));z-index:30}
+/* portada */
+.portada{position:relative;overflow:hidden;padding:72px 0 46px;background:radial-gradient(ellipse 60% 80% at 85% 0%,hsl(var(--h) 90% 88% / .9),transparent 70%),radial-gradient(ellipse 50% 70% at 0% 100%,hsl(calc(var(--h) + 40) 90% 88% / .7),transparent 70%),var(--papel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .portada{background:radial-gradient(ellipse 60% 80% at 85% 0%,hsl(var(--h) 60% 30% / .55),transparent 70%),radial-gradient(ellipse 50% 70% at 0% 100%,hsl(calc(var(--h) + 40) 60% 28% / .45),transparent 70%),var(--papel)}}
+.portada .numero{position:absolute;right:-10px;top:10px;font:900 clamp(9rem,28vw,17rem)/1 var(--display);color:hsl(var(--h) 70% 60% / .13);pointer-events:none;letter-spacing:-.05em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 .78rem/1 var(--texto);padding:8px 12px;border-radius:999px;background:var(--hoja);box-shadow:var(--sombra);color:var(--acento-tinta)}
+.portada h1{font-size:clamp(2.2rem,5.4vw,3.7rem);font-weight:800;letter-spacing:-.03em;max-width:20ch;position:relative}
+.portada .sub{font-size:1.2rem;color:var(--suave);margin:16px 0 0;max-width:58ch;position:relative}
+.cifras{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;position:relative}
+.cifra{background:var(--hoja);border-radius:14px;padding:10px 16px;box-shadow:var(--sombra);min-width:96px}
+.cifra b{display:block;font:800 1.6rem/1.1 var(--display)}
+.cifra span{font-size:.8rem;color:var(--suave)}
+.herram{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;position:relative}
+.bot{font:700 .9rem var(--texto);padding:10px 16px;border-radius:12px;border:0;cursor:pointer;background:var(--tinta);color:var(--papel);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.bot.sec{background:var(--hoja);color:var(--tinta);box-shadow:var(--sombra)}
+.bot[disabled]{opacity:.35;cursor:default}
+/* navegación */
+nav.indice{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papel) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:color-mix(in srgb,var(--papel) 85%,transparent);backdrop-filter:blur(14px)}
+nav.indice .env{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+nav.indice .env::-webkit-scrollbar{display:none}
+nav.indice a{white-space:nowrap;text-decoration:none;color:var(--suave);font:600 .86rem var(--texto);padding:7px 12px;border-radius:10px}
+nav.indice a:hover{background:var(--hoja);color:var(--tinta)}
+nav.indice a.fuerte{background:var(--acento);color:#fff}
+main section{padding:52px 0 6px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 .78rem var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--acento-tinta);margin-bottom:10px}
+.kicker i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--acento-suave);font-size:.95rem;letter-spacing:0}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+p{margin:0 0 16px;max-width:70ch}
+mark,.md b{background:linear-gradient(transparent 58%,hsl(var(--h) 90% 80% / .55) 58%);color:inherit;padding:0 1px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .md b{background:linear-gradient(transparent 58%,hsl(var(--h) 60% 45% / .45) 58%)}}
+/* código de colores */
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.82rem;color:var(--suave);margin:18px 0 0}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:3px;display:block}
+/* resumen 30 s */
+.flash{margin-top:34px;border-radius:22px;padding:24px 26px;background:linear-gradient(135deg,var(--acento),var(--acento-2));color:#fff;box-shadow:var(--sombra)}
+.flash h3{font-size:1.35rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.flash ol{margin:0;padding-left:1.3em}
+.flash li{margin:6px 0;font-weight:500}
+.flash .md b{text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:16px;margin-top:18px;align-items:start}
+.tarjeta{background:var(--hoja);border-radius:18px;padding:20px 22px;box-shadow:var(--sombra)}
+.tarjeta h3{font-size:1.15rem;margin-bottom:10px}
+.tarjeta ul{margin:0;padding-left:1.15em}
+.tarjeta li{margin:5px 0}
+.claves{list-style:none;padding:0!important;counter-reset:k}
+.claves li{counter-increment:k;padding-left:36px;position:relative;margin:9px 0}
+.claves li::before{content:counter(k);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:8px;background:var(--acento-suave);color:var(--acento-tinta);font:800 .8rem/25px var(--texto);text-align:center}
+/* bloques */
+ul.lista{padding-left:1.2em;margin:0 0 18px}
+ul.lista li{margin:6px 0}
+ul.lista li::marker{color:var(--acento)}
+.tw{overflow-x:auto;margin:6px 0 24px;border-radius:16px;background:var(--hoja);box-shadow:var(--sombra)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font:800 1rem var(--display);padding:16px 18px 6px}
+th,td{padding:11px 16px;text-align:left;vertical-align:top}
+thead th{background:var(--acento-suave);color:var(--acento-tinta);font:700 .8rem var(--texto);letter-spacing:.03em;text-transform:uppercase}
+tbody tr+tr td{border-top:1px solid var(--linea)}
+tbody td:first-child{font-weight:600}
+.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:6px 0 24px}
+.carta{background:var(--hoja);border-radius:16px;padding:16px 18px;box-shadow:var(--sombra);font-size:.95rem;line-height:1.5;border-top:4px solid var(--acento)}
+.carta:nth-child(3n+2){border-top-color:var(--acento-2)}
+.carta:nth-child(3n+3){border-top-color:hsl(calc(var(--h) - 40) 70% 60%)}
+.carta .et{font:700 .7rem var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);display:block;margin-bottom:4px}
+.carta h3{font-size:1.05rem;margin-bottom:6px}
+.nota{border-radius:16px;padding:14px 18px 14px 54px;margin:0 0 20px;position:relative;font-size:.97rem}
+.nota::before{position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:.95rem}
+.nota .t{font:800 .74rem var(--texto);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.nota .md b,.flash .md b{background:none}
+.n-def{background:var(--def-s)}.n-def::before{content:"📘";background:#fff8}.n-def .t{color:var(--def)}
+.n-cli{background:var(--cli-s)}.n-cli::before{content:"🩺";background:#fff8}.n-cli .t{color:var(--cli)}
+.n-ojo{background:var(--ojo-s)}.n-ojo::before{content:"⚠️";background:#fff8}.n-ojo .t{color:var(--ojo)}
+.n-dato{background:var(--dato-s)}.n-dato::before{content:"🔢";background:#fff8}.n-dato .t{color:var(--dato)}
+.n-dato .v{font:800 1.5rem/1.1 var(--display);color:var(--dato);display:block;margin:2px 0 4px}
+figure{margin:8px 0 26px;background:var(--hoja);border-radius:18px;overflow:hidden;box-shadow:var(--sombra)}
+figure img{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;background:#fff}
+figure.esq .lienzo{padding:22px 16px 10px;overflow-x:auto}
+figure.esq .lienzo svg{max-width:100%;height:auto;display:block;margin:0 auto}
+figure.esq pre.mermaid{margin:0;font-size:.8rem;color:var(--suave);white-space:pre-wrap}
+figcaption{padding:12px 18px 14px;font-size:.92rem;color:var(--suave);border-top:1px solid var(--linea)}
+figcaption b{color:var(--tinta)}
+/* pregúntate */
+.preg-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.marcador{font:700 .85rem var(--texto);color:var(--suave)}
+.marcador b{color:var(--cli)}
+.pregs{display:grid;gap:12px}
+.preg{background:var(--hoja);border-radius:16px;box-shadow:var(--sombra);overflow:hidden}
+.preg button.q{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;padding:16px 18px;cursor:pointer;font-weight:600;align-items:flex-start}
+.preg button.q:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+.preg .num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--acento-suave);color:var(--acento-tinta);font:800 .8rem/26px var(--texto);text-align:center}
+.preg .ojo{margin-left:auto;font-size:.8rem;color:var(--suave);white-space:nowrap;font-weight:500}
+.preg .r{display:none;padding:0 18px 16px 56px}
+.preg.abierta .r{display:block}
+.preg.abierta .ojo{display:none}
+.preg .auto{display:flex;gap:8px;margin-top:10px}
+.preg .auto button{border:0;border-radius:10px;padding:6px 12px;font:700 .8rem var(--texto);cursor:pointer;background:var(--papel);color:var(--tinta)}
+.preg.si{box-shadow:inset 4px 0 0 var(--cli),var(--sombra)}
+.preg.no{box-shadow:inset 4px 0 0 var(--ojo),var(--sombra)}
+/* caso clínico */
+.caso{border-radius:24px;padding:30px 30px 18px;background:linear-gradient(160deg,hsl(var(--h) 40% 22%),hsl(calc(var(--h) + 30) 45% 18%));color:#f4f2fa;box-shadow:var(--sombra)}
+.caso h2{color:#fff}
+.caso .kicker{color:hsl(var(--h) 90% 85%)}
+.caso .kicker i{background:rgba(255,255,255,.12)}
+.caso details{border-top:1px solid rgba(255,255,255,.14);padding:12px 0}
+.caso summary{cursor:pointer;font-weight:700}
+.caso details p{margin:10px 0 0;color:#e2deee}
+dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0}
+dl.glosario div{background:var(--hoja);border-radius:14px;padding:12px 16px;box-shadow:var(--sombra)}
+dl.glosario dt{font:800 1rem var(--display);color:var(--def)}
+dl.glosario dd{margin:4px 0 0;font-size:.93rem}
+.fuentes{font-size:.88rem;color:var(--suave)}
+/* QCM */
+#qcm .marco{background:var(--hoja);border-radius:24px;padding:28px;box-shadow:var(--sombra)}
+.progreso{display:flex;align-items:center;gap:14px;margin-bottom:20px;font:700 .85rem var(--texto);color:var(--suave)}
+.barra{flex:1;height:10px;border-radius:5px;background:var(--linea);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acento),var(--acento-2));transition:width .35s}
+.tema-q{display:inline-block;margin-bottom:12px;font:700 .75rem var(--texto);padding:5px 10px;border-radius:999px;background:var(--dato-s);color:var(--dato)}
+.pregunta{font:700 1.3rem/1.35 var(--display);margin:0 0 20px}
+.opciones{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;text-align:left;width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--linea);background:var(--papel);color:var(--tinta);font:inherit;font-size:1rem;line-height:1.45;cursor:pointer;transition:border-color .15s,transform .15s}
+.op:hover:not([disabled]){border-color:var(--acento);transform:translateY(-1px)}
+.op .l{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 .9rem var(--texto);background:var(--hoja);box-shadow:var(--sombra)}
+.op[disabled]{cursor:default}
+.op.bien{border-color:var(--cli);background:var(--cli-s)}
+.op.bien .l{background:var(--cli);color:#fff}
+.op.mal{border-color:var(--ojo);background:var(--ojo-s)}
+.op.mal .l{background:var(--ojo);color:#fff}
+.op .ex{grid-column:2;font-size:.92rem;color:var(--suave);margin-top:6px;display:none}
+.op.visto .ex{display:block}
+.explic{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--acento-suave);font-size:.98rem;display:none}
+.explic.ver{display:block}
+.acciones{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
+.resultado{text-align:center;padding:10px 0}
+.resultado .gran{font:900 4.6rem/1 var(--display);background:linear-gradient(135deg,var(--acento),var(--acento-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.resultado .gran small{font-size:1.6rem}
+.repaso{text-align:left;margin-top:24px}
+.repaso details{border-top:1px solid var(--linea);padding:12px 0}
+.repaso summary{cursor:pointer;font-weight:700}
+footer{padding:60px 0 80px;color:var(--suave);font-size:.85rem}
+@media (max-width:720px){body{font-size:16.5px}.duo{grid-template-columns:1fr}.caso{padding:24px 20px 12px}#qcm .marco{padding:20px 16px}.portada{padding-top:52px}.preg .r{padding-left:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra i,.op{transition:none}}
+/* versión imprimible */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.45;color:#000}
+  nav.indice,#qcm,.herram,#lectura,.preg .ojo,.preg .auto,.preg-cab .bot,.portada .numero,.cifras{display:none!important}
+  .portada{padding:0 0 10px;background:none}.portada h1{font-size:22pt;max-width:none}
+  main section{padding:14px 0 0;break-inside:auto}
+  h2{font-size:15pt;margin-bottom:8px;break-after:avoid}
+  .tarjeta,.carta,.tw,figure,.preg,.nota,dl.glosario div{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .flash{background:none;color:#000;border:2px solid #000;box-shadow:none}
+  .preg .r{display:block!important;padding-left:56px}
+  .caso{background:none;color:#000;border:1px solid #999}.caso h2{color:#000}.caso details>*{display:block}.caso details p{color:#000}
+  details>summary{list-style:none}details{display:block}details>p{display:block!important}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="lectura"></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../config.js"></script>
+<script id="datos" type="application/json">{"titulo":"Casos clínicos · Patología quirúrgica I · Detección y tratamiento","subtitulo":"30 casos de atrapamientos nerviosos, rodilla, tendinopatías, síndrome subacromial y hombro: reconocer el cuadro, elegir la prueba y decidir el tratamiento.","qcm":[{"tema":"Atrapamientos · Túnel carpiano","pregunta":"Mujer de 46 años, administrativa. Se despierta por la noche con hormigueo en el pulgar, el índice y el medio. Cuando le preguntas qué hace en ese momento, imita el gesto de bajar un termómetro. ¿Qué signo acabas de obtener y qué valor tiene?","opciones":["Signo de Phalen, que confirma la compresión del mediano en la muñeca.","Signo de Flick, con alto valor predictivo de túnel carpiano.","Signo de Froment, que indica paresia del aductor del pulgar.","Signo de Tinel, que localiza el punto de atrapamiento en el carpo."],"correcta":1,"explicacion":"El Flick es una pregunta de la anamnesis: el paciente agita la mano cuando los síntomas empeoran. Tiene alto valor predictivo de síndrome del túnel carpiano. Phalen y Tinel son maniobras de exploración, y la confirmación la da el EMG.","por_opcion":["❌ Phalen es una maniobra: flexión palmar máxima de ambos carpos durante 1-2 min.","✅ Flick: el paciente sacude la mano; alto valor predictivo.","❌ Froment explora el cubital (aductor del pulgar).","❌ Tinel es la percusión sobre el túnel, no una pregunta."]},{"tema":"Atrapamientos · Túnel carpiano","pregunta":"Misma paciente: parestesias nocturnas desde hace 2 meses, sin atrofia tenar ni pérdida de fuerza. ¿Cuál es la primera medida más adecuada?","opciones":["Infiltraciones mensuales de corticoides hasta que desaparezcan los síntomas.","Sección quirúrgica del ligamento transverso del carpo para evitar la lesión axonal.","Inmovilización con yeso en flexión palmar durante 4 semanas.","Férula nocturna en posición neutra de muñeca, con AINE y control de los factores sistémicos."],"correcta":3,"explicacion":"Sin signos de gravedad, el tratamiento es conservador: férula nocturna en neutro, AINE, vitaminas B y control de la enfermedad de base (hipotiroidismo, embarazo…), junto con fisioterapia (neurodinámica). La cirugía se reserva para el fracaso o para los casos graves.","por_opcion":["❌ No se recomiendan más de 3 infiltraciones al año, y recidivan en el 50-86 %.","❌ La cirugía se indica tras 3 meses sin mejoría, con atrofia tenar o con un EMG moderado-grave.","❌ La flexión palmar aumenta la compresión (es la posición del Phalen).","✅ Primera línea conservadora."]},{"tema":"Atrapamientos · Túnel carpiano","pregunta":"Tras 3 meses de férula y fisioterapia, la paciente sigue igual y ahora presenta atrofia de la eminencia tenar. El EMG muestra afectación motora moderada. ¿Qué indicas?","opciones":["Prolongar el tratamiento conservador 6 meses más antes de valorar otra opción.","Transposición anterior del nervio, como en el túnel cubital.","Derivar a cirugía: sección del ligamento transverso del carpo.","Añadir una cuarta infiltración de corticoides en el mismo año."],"correcta":2,"explicacion":"Son criterios quirúrgicos: ausencia de mejoría tras 3 meses, atrofia tenar y EMG con afectación motora moderada-grave. Liberar pronto permite la remielinización y la regeneración axonal; si se libera tarde, los conductos endoneurales se obstruyen.","por_opcion":["❌ Retrasar la liberación empeora el pronóstico.","❌ La transposición anterior es una técnica para el nervio cubital.","✅ Se cumplen los tres criterios quirúrgicos.","❌ El máximo es de 3 infiltraciones al año."]},{"tema":"Atrapamientos · Mediano","pregunta":"Paciente de 38 años incapaz de hacer el signo del «OK» con el pulgar y el índice (no flexiona la IF del pulgar ni la IFD del índice). No refiere ningún hormigueo. ¿Qué cuadro sospechas?","opciones":["Síndrome del pronador redondo.","Síndrome del interóseo anterior (Kiloh-Nevin).","Síndrome de Wartenberg.","Síndrome del túnel carpiano en fase avanzada."],"correcta":1,"explicacion":"El interóseo anterior es una rama motora pura del mediano (flexor largo del pulgar, flexor profundo del índice y pronador cuadrado). Hay déficit motor sin parestesias. Se confirma con EMG y RMN.","por_opcion":["❌ El pronador redondo da parestesias y Tinel sobre el músculo.","✅ Motor puro: imposibilidad del «OK», sin parestesias.","❌ Wartenberg es sensitivo (rama superficial del radial).","❌ El túnel carpiano cursa con parestesias nocturnas en el 1.º-3.º dedo."]},{"tema":"Atrapamientos · Cubital","pregunta":"Teleoperador de 50 años con hormigueo en el 5.º dedo y en la mitad cubital del 4.º, que empeora al hablar mucho rato por teléfono con el codo flexionado. Al sujetar un papel entre el pulgar y el índice, el papel se escapa y el pulgar flexiona la IF. ¿Qué nervio y qué signo?","opciones":["Nervio cubital en el canal de Guyón; mano en garra completa.","Nervio cubital en el túnel cubital; signo de Froment positivo.","Nervio mediano en el túnel carpiano; signo de Phalen positivo.","Nervio radial en la arcada de Frohse; déficit de extensión de los dedos."],"correcta":1,"explicacion":"Parestesias en el 4.º-5.º dedo que empeoran con el codo flexionado (más tensión del cubital) apuntan al túnel cubital. Froment: con paresia del aductor del pulgar, el flexor largo del pulgar (mediano) compensa y la IF se flexiona.","por_opcion":["❌ El empeoramiento con el codo flexionado localiza la lesión en el codo; la garra completa es tardía.","✅ Cubital en el codo + Froment.","❌ El mediano da síntomas en el 1.º-3.º dedo.","❌ El interóseo posterior es motor y no da parestesias."]},{"tema":"Atrapamientos · Radial","pregunta":"Jugador de pádel de 35 años con dolor en la cara proximal y radial del antebrazo que aumenta con la pronosupinación repetida y mejora con reposo. No tiene déficit motor y el EMG es normal. ¿Qué es lo más correcto?","opciones":["Diagnosticar un síndrome de Wartenberg e infiltrar sobre la estiloides radial.","Descartar un atrapamiento porque el EMG es normal y tratarlo como una epicondilitis.","Sospechar un síndrome del túnel radial: observación 1-3 meses, flexibilidad del supinador y evitar la pronosupinación repetida.","Indicar la descompresión quirúrgica inmediata del nervio interóseo posterior."],"correcta":2,"explicacion":"El túnel radial (arcada de Frohse) tiene predominio doloroso y no da alteración motora. El EMG solo sale alterado en el 15-20 %, y se confunde a menudo con la epicondilitis. Tratamiento: 1-3 meses de observación, reposo y AINE, flexibilidad del supinador y educación. La cirugía se reserva al fracaso.","por_opcion":["❌ Wartenberg da parestesias en el dorso del pulgar, no dolor con la pronosupinación.","❌ Un EMG normal no descarta el túnel radial.","✅ Cuadro y manejo típicos.","❌ La cirugía solo tras fracasar el conservador."]},{"tema":"Atrapamientos · Radial","pregunta":"Mujer con parestesias en el dorso del pulgar y del 2.º dedo, que aumentan al extender la muñeca y desviarla lateralmente, con Tinel positivo sobre la estiloides radial y sin atrofia. ¿Cuál es el tratamiento de elección?","opciones":["Férula de reposo + AINE, modificar la actividad, infiltración y neurodinámica.","Descompresión quirúrgica urgente de la rama sensitiva del radial.","Fortalecimiento intensivo de los extensores de muñeca contra resistencia.","Liberación del canal de Guyón bajo anestesia regional."],"correcta":0,"explicacion":"Es un síndrome de Wartenberg (rama sensitiva superficial del radial): no hay déficit motor. El tratamiento de elección es conservador (férula, AINE, cambios en el trabajo, infiltración y neurodinámica). La cirugía de exploración y descompresión es la segunda opción.","por_opcion":["✅ Tratamiento de elección del Wartenberg.","❌ Es un cuadro sensitivo; la cirugía no es urgente.","❌ Las extensiones y desviaciones de muñeca reproducen los síntomas.","❌ El canal de Guyón es del nervio cubital."]},{"tema":"Atrapamientos · Postoperatorio","pregunta":"Paciente operado hace 6 días de una descompresión del túnel cubital, todavía con puntos. ¿Qué pauta de fisioterapia es correcta?","opciones":["Vendaje 5-7 días, ejercicios desde la 1.ª semana y terapia manual de la cicatriz solo después de retirar los puntos.","Masaje cicatricial profundo desde el día 2 para evitar adherencias del nervio.","Ejercicios con carga desde el día 3 para recuperar la fuerza cuanto antes.","Inmovilización estricta 6 semanas antes de cualquier ejercicio."],"correcta":0,"explicacion":"Tras la cirugía del cubital: vendaje o férula 5-7 días, ejercicios desde la 1.ª semana (con carga desde la 2.ª). La terapia manual cicatricial nunca se hace antes de retirar los puntos. Objetivo: deslizamiento del nervio, cicatriz sin adherencias, fuerza y rango de movimiento.","por_opcion":["✅ Pauta del temario.","❌ Nunca tratar la cicatriz con puntos.","❌ La carga se introduce a partir de la 2.ª semana.","❌ Inmovilizar 6 semanas favorece la fibrosis."]},{"tema":"Rodilla · Cintilla iliotibial","pregunta":"Corredor de 28 años con genu varo. Siente dolor en la cara externa de la rodilla siempre hacia el km 6, que desaparece al parar. No tiene derrame ni bloqueos. ¿Qué prueba confirma tu sospecha?","opciones":["Cajón posterior a 90° de flexión.","Test de Noble: rodilla a 90°, presión en el epicóndilo lateral y extensión progresiva, con dolor hacia los 30°.","Signo de Zöhlen: presión en el polo superior de la rótula con contracción del cuádriceps.","Test de McMurray: valgo y rotación interna desde flexión completa."],"correcta":1,"explicacion":"Dolor externo que aparece a una distancia fija y cede con el reposo, en un genu varo, es típico del síndrome de la cintilla iliotibial («limpiaparabrisas» sobre el cóndilo externo). Tests: Noble y Renne (apoyo unipodal a 30-40°). Diagnóstico diferencial: menisco externo, que daría derrame y bloqueos.","por_opcion":["❌ El cajón posterior explora el LCP.","✅ Noble = cintilla iliotibial.","❌ Zöhlen explora la hiperpresión rotuliana.","❌ McMurray explora el menisco."]},{"tema":"Rodilla · Cintilla iliotibial","pregunta":"Mismo corredor. Ecografía compatible con fricción de la cintilla. ¿Cómo lo tratas?","opciones":["Conservador con fisioterapia (reposo relativo, estiramientos, analgesia, modificar la carrera); Z-plastia solo si fracasa.","Inmovilización con yeso en extensión durante 4 semanas.","Meniscectomía artroscópica del menisco externo.","Z-plastia de la cintilla de entrada para garantizar la vuelta al deporte."],"correcta":0,"explicacion":"El tratamiento del síndrome de la cintilla es conservador (fisioterapia). La Z-plastia o la liberación se reservan al fracaso del conservador.","por_opcion":["✅ Conservador primero.","❌ La inmovilización no está indicada.","❌ No es una lesión meniscal.","❌ La cirugía no es la primera línea."]},{"tema":"Rodilla · Hiperpresión rotuliana","pregunta":"Mujer de 22 años con dolor anterior difuso en ambas rodillas, que se tapa con toda la mano. Le duele tras una película en el cine y al bajar escaleras. Tiene genu valgo y rótulas estrábicas. Al flexionar, el borde externo de la rótula queda por debajo de la horizontal. ¿Qué indica ese último hallazgo?","opciones":["Lesión del menisco externo con bloqueo.","Báscula patelar por retináculo (alerón) externo tenso.","Retináculo interno retraído que tira de la rótula hacia medial.","Rotura del tendón rotuliano con patela alta."],"correcta":1,"explicacion":"Es un síndrome de hiperpresión rotuliana (signo de la butaca, bilateral, genu valgo). La prueba de báscula es positiva si el borde externo queda por debajo de la horizontal: el alerón externo está tenso (hipertonía del vasto externo, hipotonía del vasto interno).","por_opcion":["❌ No hay clínica meniscal.","✅ Báscula = alerón externo tenso.","❌ Es el retináculo externo, no el interno.","❌ No hay rotura tendinosa."]},{"tema":"Rodilla · Hiperpresión rotuliana","pregunta":"Misma paciente, sin alteraciones óseas graves en la imagen. ¿Qué tratamiento indicas primero?","opciones":["Trocleoplastia de Dejour de entrada.","Fisioterapia intensa (equilibrio vasto interno-externo, alerón externo); cirugía según la causa si fracasa.","Realineación proximal de Insall inmediata.","Reposo absoluto con rodillera en flexión mantenida."],"correcta":1,"explicacion":"El tratamiento inicial es fisioterapia intensa, sobre todo si el origen es musculoesquelético. Si fracasa, se opera según la causa: displasia troclear → Dejour; displasia muscular → Insall; alteración torsional → osteotomía desrotadora; báscula → apertura artroscópica del alerón.","por_opcion":["❌ Dejour solo para la displasia troclear y tras fracaso.","✅ Fisioterapia primero.","❌ Insall solo para la displasia muscular y tras fracaso.","❌ La flexión mantenida es justo lo que le duele."]},{"tema":"Rodilla · Tendinopatía rotuliana","pregunta":"Jugador de voleibol con dolor en el polo inferior de la rótula. En la sentadilla unipodal declinada su dolor es de 6/10, y los ejercicios isotónicos le duelen más que mínimamente. Según Malliaras et al. (2015), ¿por dónde empiezas?","opciones":["Pliometría para trabajar el almacenamiento de energía.","Isotónicos 3-4 × 15 RM cada 48 h, hasta la fatiga.","Isométricos 5 × 45 s, 2-3 veces al día, progresando hasta el 70 % de la CVM según el dolor.","Reposo deportivo completo hasta que desaparezca el dolor."],"correcta":2,"explicacion":"Con dolor más que mínimo en isotónico, se empieza en la fase 1: isométricos (analgesia y mantenimiento de la capacidad). Se pasa a isotónicos cuando el dolor es mínimo (≤ 3/10), luego al almacenamiento de energía y después al retorno al deporte. La guía es la respuesta a las 24 h.","por_opcion":["❌ La pliometría es la fase 3.","❌ Los isotónicos son la fase 2, con dolor mínimo.","✅ Fase 1: isométricos.","❌ El reposo absoluto reduce la capacidad del tendón."]},{"tema":"Rodilla · Menisco","pregunta":"Futbolista que sufre una torsión con el pie apoyado. Al día siguiente la rodilla está hinchada. Tiene dolor en la interlínea y, a veces, la rodilla se le bloquea. ¿Qué afirmación sobre el diagnóstico es correcta?","opciones":["McMurray es el test más conocido y fiable, pero ningún signo es patognomónico; la RM confirma y la clínica manda.","La RM tiene una precisión del 100 %, así que se opera según la resonancia.","La radiografía no está indicada porque el menisco no se ve en ella.","Un derrame inmediato tras el traumatismo es lo típico de la lesión meniscal aislada."],"correcta":0,"explicacion":"El derrame al día siguiente es típico del menisco: el inmediato orienta a una lesión periférica vascular o del cartílago, y a las pocas horas, al LCA. McMurray es el test más fiable (63 %), aunque ningún signo es patognomónico. La RM tiene una precisión del 90-98 % con falsos positivos: «no operar nunca una resonancia». La radiografía es obligada para descartar otras lesiones.","por_opcion":["✅ Afirmación correcta.","❌ La RM tiene falsos positivos: la clínica manda.","❌ La radiografía simple y en carga es OBLIGADA.","❌ El derrame del menisco es diferido, al día siguiente."]},{"tema":"Rodilla · Ligamentos colaterales","pregunta":"Esquiadora con un mecanismo de valgo. El bostezo en valgo es positivo a 30° de flexión (unos 7 mm) y negativo en extensión completa. ¿Qué tiene y cómo se trata?","opciones":["Rotura completa del LLE: sutura precoz y tenodesis del bíceps.","Lesión del LLI asociada a la del LCA y la cápsula posterointerna: cirugía.","Lesión del LLI de grado 3: reconstrucción inmediata.","Lesión aislada del LLI de grado 2: tratamiento conservador, porque el LLI cicatriza bien."],"correcta":3,"explicacion":"Bostezo positivo a 30° y negativo en extensión = lesión aislada. 6-10 mm = grado 2, sin inestabilidad franca. El LLI, ancho y en contacto con la cápsula, cicatriza bien. Si el bostezo fuera positivo en extensión, habría lesión asociada (cápsula posterointerna + LCA).","por_opcion":["❌ El mecanismo es en valgo (LLI), no en varo.","❌ La extensión es negativa, así que no hay lesión asociada.","❌ El grado 3 supera los 10 mm, e incluso así el LLI aislado suele tratarse de forma conservadora.","✅ LLI aislado de grado 2 → conservador."]},{"tema":"Rodilla · Ligamentos colaterales","pregunta":"Jugador de rugby con un mecanismo de varo y una rotura completa (grado 3) del LLE. ¿Por qué su tratamiento difiere del de una rotura del LLI?","opciones":["El LLE cicatriza mejor que el LLI, así que basta con una ortesis 2 semanas.","El LLE no tiene función estabilizadora y no requiere tratamiento.","El LLE se trata igual que el LLI: conservador en todos los grados.","El LLE es cordonal y extracapsular, y cicatriza mal: el grado 3 es quirúrgico, explorando la esquina posterolateral."],"correcta":3,"explicacion":"Los grados 1-2 del LLE se tratan con calza u ortesis en extensión 4 semanas. El grado 3 es quirúrgico: sutura precoz más una medida suplementaria (tenodesis del bíceps, injerto…), explorando siempre la esquina posterolateral. La diferencia con el LLI se explica por su disposición cordonal.","por_opcion":["❌ Es justo al revés.","❌ Es el estabilizador lateral frente al varo.","❌ El LLE de grado 3 es quirúrgico.","✅ Anatomía cordonal → cicatriza mal → cirugía."]},{"tema":"Rodilla · LCP","pregunta":"Portero de fútbol que sale agachado y recibe un golpe en la cara anterior de la tibia. En la exploración, al tirar de la tibia hacia delante parece haber un cajón anterior positivo. ¿Qué debes sospechar y qué compruebas?","opciones":["Rotura del LCP: la tibia parte subluxada hacia atrás; compruebo el escalón tibial y el cajón posterior.","Lesión del menisco interno: compruebo con Steinmann.","Síndrome de la cintilla iliotibial: compruebo con Renne.","Rotura del LCA: confirmo con Lachman y pivot shift."],"correcta":0,"explicacion":"Es el mecanismo típico del LCP: impacto en la cara anterior proximal de la pierna en flexión. Trampa: la tibia ya está caída hacia atrás; al tirar hacia delante se reduce y parece un cajón anterior. El cajón posterior es el signo más fiable, y el escalón tibial se pierde (normalmente la tibia está 1 cm por delante).","por_opcion":["✅ Trampa clásica del LCP.","❌ No hay clínica meniscal.","❌ No encaja con el mecanismo.","❌ Es el falso cajón anterior del LCP."]},{"tema":"Tendinopatía · Aquiles","pregunta":"Corredor de 40 años con tendinopatía crónica del cuerpo del Aquiles. Decides aplicar el protocolo de Alfredson. ¿Cuál es la pauta correcta?","opciones":["Isométricos 5 × 45 s y reposo deportivo hasta que desaparezca el dolor.","Concéntricos de gemelo 3 × 10 tres veces por semana, siempre sin dolor.","Bajada excéntrica en escalón con la rodilla extendida y flexionada, 3 × 15, 2 veces/día, 12 semanas, permitiendo dolor y progresando la carga.","Sentadilla excéntrica a 90°, 3 × 10 al día, sin dolor y progresando primero la velocidad."],"correcta":2,"explicacion":"Alfredson (1998): bajada lenta en escalón, con la rodilla extendida y flexionada, subiendo con la pierna sana. 3 × 15, 2 veces al día, 7 días por semana, 12 semanas. Se permite el dolor y se progresa la CARGA. Curwin y Stanish progresan la VELOCIDAD y trabajan sin dolor.","por_opcion":["❌ Los isométricos son para la fase reactiva muy dolorosa.","❌ El excéntrico es la técnica con mejores resultados en la tendinopatía crónica.","✅ Alfredson.","❌ Es Curwin y Stanish."]},{"tema":"Tendinopatía · Continuum","pregunta":"Persona sedentaria que empieza a correr 5 días por semana. A las 2 semanas tiene el tendón rotuliano engrosado en la ecografía, sin desorganización de la matriz, y dolor con la carga. ¿En qué estadio está y qué haces?","opciones":["Tendinopatía reactiva (reversible): reducir y modular la carga, con isométricos para la analgesia.","Tendinitis inflamatoria: corticoides intratendinosos como tratamiento principal.","Fase de desestructuración (dysrepair): cirugía para eliminar las zonas hipoecoicas.","Tendinopatía degenerativa: el tendón no se recupera y hay riesgo de rotura inminente."],"correcta":0,"explicacion":"Un aumento brusco de carga en una persona sedentaria, con tendón engrosado (proteoglicanos, agua) y sin desorganización de la matriz, es la fase reactiva: puede volver a la normalidad si se reduce la sobrecarga. En la fase muy dolorosa se empieza con isométricos.","por_opcion":["✅ Reactiva: reversible.","❌ No hay células inflamatorias, y los corticoides son controvertidos.","❌ El dysrepair tiene matriz desorganizada y no se opera.","❌ No hay zonas sin estructura fibrilar."]},{"tema":"Tendinopatía · Diagnóstico","pregunta":"En un reconocimiento, un jugador de baloncesto SIN dolor presenta en la ecografía zonas hipoecoicas en el tendón rotuliano (tendinosis). ¿Qué conclusión es correcta?","opciones":["Hay que operar para resecar el tejido degenerado antes de que se rompa.","Es una tendinopatía degenerativa y debe dejar el deporte.","Hay que iniciar un protocolo de infiltraciones de corticoides preventivas.","No es un diagnóstico de tendinopatía: hace falta dolor con la carga y/o pérdida de función; es un factor de riesgo."],"correcta":3,"explicacion":"La tendinosis es un hallazgo de imagen que puede existir sin dolor. Es un factor de riesgo, no un diagnóstico clínico: la tendinopatía exige dolor relacionado con la actividad y/o pérdida de función. Se trata al paciente, no a la imagen.","por_opcion":["❌ No se opera una imagen.","❌ No hay clínica.","❌ Los corticoides son controvertidos y no se usan de forma preventiva.","✅ Imagen alterada ≠ tendinopatía."]},{"tema":"Tendinopatía · De Quervain","pregunta":"Madre de 32 años con dolor y tumefacción en la base del pulgar, que empeora al coger en brazos a su bebé y al pellizcar. ¿Qué prueba haces y cuál es el manejo inicial?","opciones":["Phalen; férula nocturna en neutro y EMG.","Finkelstein; férula, reposo, corticoides y educación sobre los gestos, con cirugía de liberación si fracasa.","Yergason; tenodesis del tendón afectado.","Froment; transposición anterior del nervio."],"correcta":1,"explicacion":"La tenosinovitis estenosante de De Quervain afecta al extensor corto y al abductor largo del pulgar (1.er compartimento). Se explora con Finkelstein. Tratamiento: férula, reposo, corticoides y educación (pinza, asir, levantar al bebé). Si fracasa, liberación quirúrgica.","por_opcion":["❌ Phalen es para el túnel carpiano.","✅ De Quervain → Finkelstein.","❌ Yergason es para la porción larga del bíceps.","❌ Froment es para el nervio cubital."]},{"tema":"Síndrome subacromial","pregunta":"Hombre de 52 años, pintor, con dolor difuso en la región deltoidea de predominio nocturno, arco doloroso en abducción activa entre 80° y 120°, y Neer y Hawkins-Kennedy positivos. ¿Qué afirmación es correcta?","opciones":["Las infiltraciones de corticoides no tienen efectos adversos sobre el tendón.","Un Hawkins positivo confirma que el supraespinoso es la fuente del dolor y obliga a operar.","Debe hacerse una acromioplastia de entrada para evitar la rotura.","Neer y Hawkins son muy sensibles y poco específicos; con el manguito íntegro, conservador durante 6 meses."],"correcta":3,"explicacion":"Es un síndrome de dolor subacromial. Neer y Hawkins sirven sobre todo para descartar (muy sensibles, poco específicos): según ICON 2019, el tendón como fuente del dolor no puede determinarse clínicamente. Con el manguito íntegro: reposo relativo, analgesia, fisioterapia e infiltración durante 6 meses antes de medidas más agresivas.","por_opcion":["❌ Hay estudios con atrofia tendinosa e inhibición del colágeno.","❌ Un test positivo no confirma por sí solo el origen tendinoso.","❌ La cirugía llega tras el fracaso del conservador.","✅ Afirmación correcta."]},{"tema":"Síndrome subacromial · Manguito","pregunta":"Hombre de 68 años, jubilado, que no puede INICIAR la abducción (encoge el hombro). Si le colocas el brazo pasivamente a 90°, lo mantiene. ¿Qué sospechas y qué tratamiento es razonable?","opciones":["Rotura completa del manguito; en un anciano poco activo, cinesiterapia.","Luxación posterior; reducción en rotación interna.","Capsulitis adhesiva; estiramientos capsulares forzados.","Manguito íntegro, porque mantiene los 90°; solo analgesia."],"correcta":0,"explicacion":"La incapacidad para iniciar la abducción, con un deltoides capaz de mantener los 90° pasivos, es la rotura completa del manguito (varón > 60 años, a menudo sin traumatismo). En ancianos se hace cinesiterapia; en activos, cirugía.","por_opcion":["✅ Rotura completa + cinesiterapia en el anciano.","❌ No hay mecanismo ni posición de luxación.","❌ En la capsulitis está limitada la movilidad pasiva.","❌ Mantener los 90° se debe al deltoides; no indica que el manguito esté íntegro."]},{"tema":"Síndrome subacromial · Manguito","pregunta":"Albañil de 45 años, muy activo, que tras una caída presenta una rotura traumática aguda del supraespinoso confirmada en la RM. ¿Cuál es la actitud correcta?","opciones":["Derivar pronto al cirujano: si se espera, aparecen retracción, atrofia y degeneración grasa que comprometen la reparación.","Fisioterapia durante 6 meses y solo después valorar la cirugía.","Infiltración de corticoides y reposo absoluto 3 meses.","Cinesiterapia de por vida, igual que en un paciente anciano."],"correcta":0,"explicacion":"Las roturas traumáticas agudas en pacientes activos deben operarse. Un conservador prolongado y fallido empeora la reparación secundaria por retracción, atrofia y degeneración grasa. Las roturas degenerativas crónicas, en cambio, se tratan primero de forma conservadora.","por_opcion":["✅ Cirugía precoz en el paciente activo con rotura traumática.","❌ Esos 6 meses son para el manguito íntegro.","❌ Retrasa la reparación.","❌ Esa pauta es para ancianos poco activos."]},{"tema":"Síndrome subacromial · Calcificante","pregunta":"Mujer de 45 años, sin aumento reciente de carga, con dolor permanente de predominio nocturno irradiado al brazo y Hawkins +++. La ecografía muestra un depósito hiperecoico de 12 mm con sombra acústica en el supraespinoso. ¿Qué es y qué opción intervencionista está avalada si no mejora?","opciones":["Rotura completa del manguito; reparación abierta urgente.","Tendinopatía bicipital; tenotomía de la porción larga.","Capsulitis adhesiva; movilización forzada bajo anestesia.","Tendinopatía calcificante en fase de reabsorción; barbotaje ecoguiado (US-PICT)."],"correcta":3,"explicacion":"Mujer de 30-60 años, dolor nocturno subagudo con Hawkins muy positivo y calcificación (supraespinoso en el 80 %): fase de reabsorción. Tratamiento: AINE, fisioterapia (≈28 % de fracasos), barbotaje ecoguiado (no indicado si es asintomática o mide ≤ 5 mm) y cirugía tras 6-12 meses de fracaso.","por_opcion":["❌ No hay incapacidad para iniciar la abducción.","❌ La calcificación está en el supraespinoso.","❌ No es una rigidez capsular.","✅ Calcificante + US-PICT."]},{"tema":"Hombro · Bíceps","pregunta":"Hombre de 74 años con dolor en la corredera bicipital y Yergason positivo. Tras un esfuerzo aparece un gran hematoma con «bola» en el brazo (deformidad de Popeye). Le preocupa poco la estética. Si se opera, ¿qué técnica encaja mejor con su perfil?","opciones":["Latarjet para estabilizar la porción larga.","Plicatura pancapsular abierta.","Tenotomía: alivio del dolor excelente; indicada en edad avanzada, cuando la estética importa poco.","Tenodesis subpectoral, obligatoria en todas las edades."],"correcta":2,"explicacion":"Tenotomía (cortar el tendón en su origen) en pacientes mayores; tenodesis (fijarlo en otro lugar) en jóvenes y activos, para los que la estética importa. La literatura no demuestra que una sea superior: decide el perfil del paciente.","por_opcion":["❌ Latarjet es para la inestabilidad con defecto glenoideo.","❌ La plicatura es para la inestabilidad multidireccional.","✅ Encaja con su perfil.","❌ La tenodesis se prefiere en jóvenes y no es obligatoria."]},{"tema":"Hombro · Capsulitis","pregunta":"Mujer de 56 años, diabética, con hombro muy doloroso y pérdida progresiva de la movilidad activa Y pasiva. Está en la fase dolorosa. ¿Qué haces?","opciones":["Estiramientos capsulares intensos desde el primer día para evitar la rigidez.","Acromioplastia artroscópica inmediata.","Reposo, analgesia/AINE, termoterapia e infiltración, sin forzar el movimiento; estirar la cápsula en la fase de rigidez.","Fortalecimiento excéntrico del manguito con carga máxima."],"correcta":2,"explicacion":"La capsulitis adhesiva afecta a mujeres de 50-60 años con diabetes o hipotiroidismo. En la fase dolorosa forzar el movimiento la agrava. La cinesiterapia de estiramiento capsular se hace en la fase de rigidez-resolución, y la liberación quirúrgica si no hay recuperación.","por_opcion":["❌ Forzar el movimiento en la fase dolorosa agrava el cuadro.","❌ No es un pinzamiento subacromial.","✅ Manejo de la fase dolorosa.","❌ No procede en esta fase."]},{"tema":"Hombro · Luxación anterior","pregunta":"Jugador de balonmano de 18 años con el hombro en charretera tras una caída con el brazo en ABD + RE. Se reduce con tracción en el eje. ¿Qué haces antes de empezar la rehabilitación y qué duración de cabestrillo le corresponde?","opciones":["Pedir un EMG del mediano; inmovilización 3 meses.","Comprobar el Yergason; cabestrillo 3-5 días.","Explorar la sensibilidad del muñón del hombro y el trofismo del deltoides (circunflejo); cabestrillo 3-4 semanas, sin forzar la RE.","Explorar el signo del surco; ninguna inmovilización."],"correcta":2,"explicacion":"La lesión del nervio circunflejo es la complicación nerviosa más frecuente: hay que explorar la sensibilidad del muñón y el trofismo del deltoides. En menores de 20 años: cabestrillo 3-4 semanas (más recidiva cuanto más joven). La RE reproduce el mecanismo: no se fuerza hasta la 5.ª semana.","por_opcion":["❌ El nervio de riesgo es el circunflejo, y 3 meses es el reposo deportivo, no la inmovilización.","❌ 3-5 días es la pauta para mayores de 40 años.","✅ Circunflejo + 3-4 semanas.","❌ Un joven necesita inmovilización."]},{"tema":"Hombro · Luxación posterior","pregunta":"Paciente epiléptico que, tras una crisis convulsiva, tiene dolor de hombro con el brazo en aducción y rotación interna. No hay deformidad evidente, pero no puede rotar externamente. ¿Qué sospechas?","opciones":["Contusión simple del deltoides sin lesión articular.","Luxación anterior subcoracoidea.","Capsulitis adhesiva aguda.","Luxación glenohumeral posterior (subacromial), que pasa desapercibida hasta en el 50 %."],"correcta":3,"explicacion":"Convulsiones o electrocución + brazo en aducción y RI + RE bloqueada = luxación posterior, aunque no haya deformidad llamativa. Se reduce con rotación interna en aducción, con el paciente sedado y relajado.","por_opcion":["❌ La RE bloqueada no se explica por una contusión.","❌ La anterior da charretera con el brazo en leve ABD y RE.","❌ La capsulitis no tiene inicio agudo tras una convulsión.","✅ Luxación posterior."]},{"tema":"Hombro · Inestabilidad crónica","pregunta":"Nadadora de 19 años, hiperlaxa, con episodios de subluxación en varias direcciones sin traumatismo previo. El signo del surco es positivo. ¿Cuál es el tratamiento de elección?","opciones":["Cirugía de Bankart artroscópica inmediata.","Técnica de Latarjet para crear un tope óseo.","Inmovilización con cabestrillo durante 3 meses.","Rehabilitación de los estabilizadores dinámicos, propiocepción y control neuromuscular durante al menos 3-6 meses."],"correcta":3,"explicacion":"Es una inestabilidad tipo AMBRI (atraumática, multidireccional, bilateral): el tratamiento es la rehabilitación durante al menos 3-6 meses. Solo si fracasa: shift capsular inferior / plicatura pancapsular con cierre del intervalo rotador. Bankart y Latarjet corresponden al TUBS o a los defectos óseos.","por_opcion":["❌ Bankart es para el TUBS (traumático).","❌ Latarjet es para los grandes defectos óseos glenoideos.","❌ La inmovilización no trata la inestabilidad multidireccional.","✅ AMBRI → rehabilitación."]}],"tipo":"grand-qcm","secciones":[],"asignatura":"Patología quirúrgica I","fecha":"2026-12-14"}</script>
+<div id="app"></div>
+<script>
+(function(){
+const F = JSON.parse(document.getElementById('datos').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => `<span class="md">${esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')}</span>`;
+const L = 'ABCD';
+const secs = F.secciones || [];
+const grande = F.tipo === 'grand-qcm';
+
+/* color de la asignatura */
+const asig = (F.asignatura||'').toLowerCase();
+const tono = /neuro/.test(asig)?285 : /biolog/.test(asig)?168 : /drenaje|linf/.test(asig)?205 : /quir|patolog/.test(asig)?350 : /ortes|prot/.test(asig)?32 : 248;
+document.documentElement.style.setProperty('--h', tono);
+const icono = /neuro/.test(asig)?'🧠':/biolog/.test(asig)?'🔬':/drenaje|linf/.test(asig)?'💧':/quir|patolog/.test(asig)?'🩺':/ortes|prot/.test(asig)?'🦿':'📘';
+const ICS = ['🧩','⚙️','🔎','🧪','📐','🧭','💡','🗂️','🫀','🦴'];
+
+function bloque(b){
+  switch(b.tipo){
+    case 'parrafo': return `<p>${md(b.texto)}</p>`;
+    case 'lista': return `<ul class="lista">${(b.items||[]).map(i=>`<li>${md(i)}</li>`).join('')}</ul>`;
+    case 'tabla': return `<div class="tw"><table>${b.titulo?`<caption>${md(b.titulo)}</caption>`:''}<thead><tr>${(b.columnas||[]).map(c=>`<th>${md(c)}</th>`).join('')}</tr></thead><tbody>${(b.filas||[]).map(f=>`<tr>${f.map(c=>`<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'tarjetas': return `<div class="cartas">${(b.items||[]).map(t=>`<div class="carta">${t.etiqueta?`<span class="et">${md(t.etiqueta)}</span>`:''}<h3>${md(t.titulo)}</h3>${md(t.texto)}</div>`).join('')}</div>`;
+    case 'definicion': return `<div class="nota n-def"><span class="t">${md(b.termino)}</span>${md(b.texto)}</div>`;
+    case 'perla': return `<div class="nota n-cli"><span class="t">Perla clínica</span>${md(b.texto)}</div>`;
+    case 'alerta': return `<div class="nota n-ojo"><span class="t">Ojo en el examen</span>${md(b.texto)}</div>`;
+    case 'dato': return `<div class="nota n-dato"><span class="t">Dato para memorizar</span>${b.valor?`<span class="v">${esc(b.valor)}</span>`:''}${md(b.texto)}</div>`;
+    case 'esquema': return b.mermaid ? `<figure class="esq"><div class="lienzo"><pre class="mermaid">${esc(b.mermaid)}</pre></div>${b.titulo||b.pie?`<figcaption>${b.titulo?`<b>${esc(b.titulo)}</b>${b.pie?' — ':''}`:''}${md(b.pie||'')}</figcaption>`:''}</figure>` : '';
+    case 'figura': return b.src ? `<figure><img src="${esc(b.src)}" alt="${esc(b.pie||'Figura del curso')}" loading="lazy">${b.pie?`<figcaption>${md(b.pie)}</figcaption>`:''}</figure>` : '';
+    default: return b.texto ? `<p>${md(b.texto)}</p>` : '';
+  }
+}
+
+const resumen = F.resumen || [];
+const preg = F.preguntate || [];
+const nav = [
+  resumen.length?'<a href="#resumen">En 30 s</a>':'',
+  ...secs.map(s=>`<a href="#${esc(s.id)}">${esc(s.titulo)}</a>`),
+  F.caso_clinico?'<a href="#caso">Caso clínico</a>':'',
+  preg.length?'<a href="#preguntate">Pregúntate</a>':'',
+  F.glosario?.length?'<a href="#glosario">Glosario</a>':'',
+  `<a class="fuerte" href="#qcm">QCM · ${(F.qcm||[]).length}</a>`].join('');
+
+document.getElementById('app').innerHTML = `
+<header class="portada">${F.tema!=null?`<div class="numero" aria-hidden="true">${esc(F.tema)}</div>`:''}<div class="env">
+  <div class="chips"><a class="chip" href="../index.html" style="text-decoration:none">← Mis fichas</a>${F.asignatura?`<span class="chip">${icono} ${esc(F.asignatura)}</span>`:''}${F.tema!=null?`<span class="chip">Tema ${esc(F.tema)}</span>`:''}${grande?'<span class="chip">🎯 Gran QCM</span>':''}</div>
+  <h1>${esc(F.titulo)}</h1>
+  ${F.subtitulo?`<p class="sub">${md(F.subtitulo)}</p>`:''}
+  <div class="cifras">${grande?`<div class="cifra"><b>${(F.fichas||[]).length}</b><span>temas</span></div>`:`<div class="cifra"><b>${secs.length}</b><span>secciones</span></div><div class="cifra"><b>${preg.length||(F.ideas_clave||[]).length}</b><span>${preg.length?'preguntas clave':'ideas clave'}</span></div>`}<div class="cifra"><b>${(F.qcm||[]).length}</b><span>preguntas QCM</span></div><div class="cifra" id="ultimo" hidden></div></div>
+  <div class="herram">${grande?'':`<button class="bot sec" onclick="window.print()">🖨️ Versión imprimible</button>`}<a class="bot" href="#qcm">✍️ Hacer el QCM</a></div>
+  ${grande?'':`<div class="leyenda"><span><i style="background:var(--def)"></i>Definición</span><span><i style="background:var(--cli)"></i>Clínica</span><span><i style="background:var(--ojo)"></i>Trampa de examen</span><span><i style="background:var(--dato)"></i>Dato a memorizar</span></div>`}
+</div></header>
+<nav class="indice" aria-label="Índice"><div class="env">${nav}</div></nav>
+<main class="env">
+  ${resumen.length?`<section id="resumen" style="padding-top:34px"><div class="flash"><h3>⚡ Todo el tema en 30 segundos</h3><ol>${resumen.map(r=>`<li>${md(r)}</li>`).join('')}</ol></div></section>`:''}
+  ${(F.objetivos||[]).length||(F.ideas_clave||[]).length?`<div class="duo">
+    ${(F.objetivos||[]).length?`<div class="tarjeta"><h3>🎯 Objetivos</h3><ul>${F.objetivos.map(o=>`<li>${md(o)}</li>`).join('')}</ul></div>`:''}
+    ${(F.ideas_clave||[]).length?`<div class="tarjeta"><h3>⭐ Lo que hay que saber</h3><ol class="claves">${F.ideas_clave.map(o=>`<li>${md(o)}</li>`).join('')}</ol></div>`:''}
+  </div>`:''}
+  ${grande&&(F.fichas||[]).length?`<div class="tarjeta" style="margin-top:34px"><h3>📚 Temas incluidos</h3><ul>${F.fichas.map(f=>`<li><a href="../fichas/${esc(f.slug)}.html">${esc(f.titulo)}</a></li>`).join('')}</ul></div>`:''}
+  ${secs.map((s,i)=>`<section id="${esc(s.id)}"><span class="kicker"><i>${ICS[i%ICS.length]}</i>Parte ${i+1}</span><h2>${md(s.titulo)}</h2>${(s.bloques||[]).map(bloque).join('')}</section>`).join('')}
+  ${F.caso_clinico?`<section id="caso"><div class="caso"><span class="kicker"><i>🧑‍⚕️</i>Caso clínico</span><h2>${md(F.caso_clinico.titulo)}</h2><p>${md(F.caso_clinico.presentacion)}</p>${(F.caso_clinico.preguntas||[]).map(q=>`<details><summary>${md(q.pregunta)}</summary><p>${md(q.respuesta)}</p></details>`).join('')}</div></section>`:''}
+  ${preg.length?`<section id="preguntate"><span class="kicker"><i>🧠</i>Recuerdo activo</span><div class="preg-cab"><h2 style="margin:0">Pregúntate</h2><span class="marcador" id="marc">Responde de memoria y destapa la respuesta</span></div>
+    <div class="pregs">${preg.map((p,i)=>`<div class="preg" data-i="${i}"><button class="q" aria-expanded="false"><span class="num">${i+1}</span><span>${md(p.pregunta)}</span><span class="ojo">Ver respuesta</span></button><div class="r">${md(p.respuesta)}<div class="auto"><button data-v="si">✓ Lo sabía</button><button data-v="no">✗ A repasar</button></div></div></div>`).join('')}</div></section>`:''}
+  ${F.glosario?.length?`<section id="glosario"><span class="kicker"><i>📖</i>Vocabulario</span><h2>Glosario</h2><dl class="glosario">${F.glosario.map(g=>`<div><dt>${md(g.termino)}</dt><dd>${md(g.definicion)}</dd></div>`).join('')}</dl></section>`:''}
+  <section id="qcm"><span class="kicker"><i>✍️</i>Autoevaluación</span><h2>QCM</h2><p>${(F.qcm||[]).length} preguntas de nivel examen. Responde sin mirar la ficha.</p><div class="marco" id="marco"></div></section>
+  ${F.fuentes?.length?`<section><h3>Fuentes</h3><ul class="lista fuentes">${F.fuentes.map(f=>`<li>${md(f)}</li>`).join('')}</ul></section>`:''}
+</main>
+<footer class="env">Ficha generada a partir del PDF del curso${F.fecha?` · ${esc(F.fecha)}`:''}. Verifica siempre con el material oficial.</footer>`;
+
+/* barra de lectura */
+const barraL=document.getElementById('lectura');
+addEventListener('scroll',()=>{const h=document.documentElement;barraL.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* pregúntate */
+const estado={};
+function marcador(){const v=Object.values(estado);const m=document.getElementById('marc');if(m&&v.length)m.innerHTML=`<b>${v.filter(x=>x==='si').length}</b> / ${preg.length} sabidas · ${v.filter(x=>x==='no').length} a repasar`}
+document.querySelectorAll('.preg').forEach(el=>{
+  const q=el.querySelector('.q');
+  q.onclick=()=>{const a=el.classList.toggle('abierta');q.setAttribute('aria-expanded',a)};
+  el.querySelectorAll('.auto button').forEach(b=>b.onclick=()=>{estado[el.dataset.i]=b.dataset.v;el.classList.remove('si','no');el.classList.add(b.dataset.v);marcador()});
+});
+
+/* esquemas */
+(async function(){
+  const els=[...document.querySelectorAll('pre.mermaid')];
+  if(!els.length||!window.mermaid) return;
+  const oscuro=matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',fontFamily:'Figtree, system-ui, sans-serif',
+    themeVariables:oscuro?{primaryColor:`hsl(${tono} 30% 24%)`,primaryBorderColor:`hsl(${tono} 70% 65%)`,primaryTextColor:'#ecebf2',lineColor:`hsl(${tono} 50% 70%)`,clusterBkg:'#1c1b24',clusterBorder:'#2c2a37',edgeLabelBackground:'#14131a'}
+      :{primaryColor:`hsl(${tono} 85% 95%)`,primaryBorderColor:`hsl(${tono} 60% 60%)`,primaryTextColor:'#1d1b26',lineColor:`hsl(${tono} 40% 55%)`,clusterBkg:'#fbfaf7',clusterBorder:'#ebe8f0',edgeLabelBackground:'#ffffff'},
+    flowchart:{htmlLabels:true,curve:'basis',padding:14}});
+  for(const el of els){ try{ await mermaid.parse(el.textContent); }catch(e){ el.closest('figure').remove(); } }
+  try{ await mermaid.run({querySelector:'pre.mermaid'}); }catch(e){}
+})();
+
+/* dernière fiche ouverte + carnet d'erreurs + envoi du score vers Notion */
+const slugPag = location.pathname.split('/').pop().replace(/\.html$/, '');
+const carpeta = grande ? 'qcm' : 'fichas';
+try{ localStorage.setItem('ultima', JSON.stringify({href:`${carpeta}/${slugPag}.html`, titulo:F.titulo, t:Date.now()})); }catch(e){}
+function errorGuardar(k, fallo){
+  try{
+    const E = JSON.parse(localStorage.getItem('errores')||'{}'), id = `${slugPag}#${k}`;
+    if(fallo){ const q = Q[k]; E[id] = {id, curso:F.asignatura, tema:(F.tema ?? q.tema ?? null), titulo:F.titulo, href:`${carpeta}/${slugPag}.html`, q:{pregunta:q.pregunta, opciones:q.opciones, correcta:q.correcta, explicacion:q.explicacion, por_opcion:q.por_opcion}, n:(E[id]?.n||0)+1, t:Date.now()}; }
+    else delete E[id];
+    localStorage.setItem('errores', JSON.stringify(E));
+  }catch(e){}
+}
+async function enviarScore(ok, n){
+  const el = document.getElementById('envio'); if(!el) return;
+  if(grande || !window.FICHAS_RELAY){ el.textContent = ''; return; }
+  el.textContent = 'Enregistrement dans Notion…';
+  try{
+    const r = await fetch(window.FICHAS_RELAY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:location.origin+location.pathname, score:ok, total:n})});
+    const j = await r.json();
+    el.textContent = j.ok ? '✓ Score enregistré dans Notion' + (j.proxima ? ` · prochaine révision : ${j.proxima}` : '') : 'Score non enregistré dans Notion (' + (j.error||'erreur') + ')';
+  }catch(e){ el.textContent = 'Score non enregistré dans Notion (hors ligne ?)'; }
+}
+
+/* QCM */
+const Q = F.qcm || [];
+const clave = 'qcm:' + location.pathname;
+let orden = Q.map((_,i)=>i), pos = 0, resp = {};
+function guardar(r){ try{ localStorage.setItem(clave, JSON.stringify({r, t:Date.now()})); }catch(e){} }
+function ultimo(){ try{ const u = JSON.parse(localStorage.getItem(clave)||'null'); if(u){ const el=document.getElementById('ultimo'); el.hidden=false; el.innerHTML = `<b>${u.r}/${Q.length}</b><span>último intento</span>`; } }catch(e){} }
+ultimo();
+const marco = document.getElementById('marco');
+function pintar(){
+  if(pos >= orden.length) return fin();
+  const k = orden[pos], q = Q[k], hecho = resp[k] != null;
+  marco.innerHTML = `
+    <div class="progreso"><span>${pos+1} / ${orden.length}</span><div class="barra"><i style="width:${pos/orden.length*100}%"></i></div><span id="okc">${Object.values(resp).filter(x=>x.ok).length} ✓</span></div>
+    ${q.tema?`<span class="tema-q">${esc(q.tema)}</span>`:''}<p class="pregunta">${md(q.pregunta)}</p>
+    <div class="opciones">${q.opciones.map((o,i)=>`<button class="op" data-i="${i}"><span class="l">${L[i]}</span><span>${md(o)}</span><span class="ex">${md(q.por_opcion?.[i]||'')}</span></button>`).join('')}</div>
+    <div class="explic">${md(q.explicacion)}</div>
+    <div class="acciones"><button class="bot sec" id="atras" ${pos===0?'disabled':''}>Anterior</button><button class="bot" id="sig" ${hecho?'':'disabled'}>${pos===orden.length-1?'Ver resultado':'Siguiente →'}</button></div>`;
+  marco.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>elegir(k,+b.dataset.i)));
+  marco.querySelector('#sig').onclick=()=>{pos++;pintar();marco.scrollIntoView({block:'start'});};
+  marco.querySelector('#atras').onclick=()=>{pos--;pintar();};
+  if(hecho) marcar(k);
+}
+function elegir(k,i){ if(resp[k]!=null) return; resp[k]={i,ok:i===Q[k].correcta}; errorGuardar(k, !resp[k].ok); marcar(k); marco.querySelector('#sig').disabled=false; }
+function marcar(k){
+  const q=Q[k], r=resp[k];
+  marco.querySelectorAll('.op').forEach(b=>{const i=+b.dataset.i;b.disabled=true;b.classList.add('visto');if(i===q.correcta)b.classList.add('bien');else if(i===r.i)b.classList.add('mal');});
+  marco.querySelector('.explic').classList.add('ver');
+  marco.querySelector('.barra i').style.width=((pos+1)/orden.length*100)+'%';
+  marco.querySelector('#okc').textContent=Object.values(resp).filter(x=>x.ok).length+' ✓';
+}
+function fin(){
+  const ok = orden.filter(k=>resp[k]?.ok).length, n = orden.length;
+  const completo = n===Q.length;
+  if(completo) { guardar(ok); ultimo(); }
+  const fallos = orden.filter(k=>!resp[k]?.ok);
+  const msg = ok/n>=.8?'🎉 ¡Dominado!':ok/n>=.6?'💪 Bien, pero repasa las preguntas falladas.':'📖 Vuelve a la ficha antes de repetir.';
+  marco.innerHTML = `<div class="resultado"><div class="gran">${ok}<small> / ${n}</small></div><p>${msg}</p><p id="envio" style="font-size:.9rem;color:var(--suave);margin:0 auto 14px"></p>
+    <div class="acciones" style="justify-content:center"><button class="bot" id="rep">Repetir todo</button>${fallos.length?'<button class="bot sec" id="falla">Repetir solo los fallos</button>':''}</div></div>
+    ${fallos.length?`<div class="repaso"><h3>Repaso de errores</h3>${fallos.map(k=>{const q=Q[k];return `<details><summary>${md(q.pregunta)}</summary><p><b>${L[q.correcta]}. ${md(q.opciones[q.correcta])}</b></p><p>${md(q.explicacion)}</p></details>`}).join('')}</div>`:''}`;
+  if(completo) enviarScore(ok, n);
+  marco.querySelector('#rep').onclick=()=>{orden=Q.map((_,i)=>i);resp={};pos=0;pintar();};
+  const f=marco.querySelector('#falla'); if(f) f.onclick=()=>{orden=fallos;fallos.forEach(k=>delete resp[k]);pos=0;pintar();};
+}
+pintar();
+})();
+</script>
+</body>
+</html>
