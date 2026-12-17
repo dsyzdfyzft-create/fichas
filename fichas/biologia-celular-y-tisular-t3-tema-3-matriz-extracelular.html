@@ -231,6 +231,7 @@ function bloque(b){
     case 'dato': return `<div class="nota n-dato"><span class="t">Dato para memorizar</span>${b.valor?`<span class="v">${esc(b.valor)}</span>`:''}${md(b.texto)}</div>`;
     case 'esquema': return b.mermaid ? `<figure class="esq"><div class="lienzo"><pre class="mermaid">${esc(b.mermaid)}</pre></div>${b.titulo||b.pie?`<figcaption>${b.titulo?`<b>${esc(b.titulo)}</b>${b.pie?' — ':''}`:''}${md(b.pie||'')}</figcaption>`:''}</figure>` : '';
     case 'figura': return b.src ? `<figure><img src="${esc(b.src)}" alt="${esc(b.pie||'Figura del curso')}" loading="lazy">${b.pie?`<figcaption>${md(b.pie)}</figcaption>`:''}</figure>` : '';
+    case 'video': return b.src ? `<figure><video controls preload="metadata" src="${esc(b.src)}" style="width:100%;border-radius:12px;background:#000"></video>${b.pie?`<figcaption>${md(b.pie)}</figcaption>`:''}</figure>` : '';
     default: return b.texto ? `<p>${md(b.texto)}</p>` : '';
   }
 }
