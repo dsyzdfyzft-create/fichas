@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tema 16. Principios básicos de radiología · Ficha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..900,100&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --h:262; /* tono de la asignatura, se ajusta por JS */
+  --papel:#fbfaf7; --hoja:#ffffff; --tinta:#1d1b26; --suave:#63606f; --linea:#ebe8f0;
+  --acento:hsl(var(--h) 62% 52%); --acento-2:hsl(calc(var(--h) + 40) 75% 60%);
+  --acento-suave:hsl(var(--h) 80% 96%); --acento-tinta:hsl(var(--h) 55% 34%);
+  --def:#2f6fed; --def-s:#eaf1ff; --cli:#1f9d61; --cli-s:#e5f6ec; --ojo:#e0453a; --ojo-s:#fdecea; --dato:#c7850f; --dato-s:#fdf3df;
+  --sombra:0 1px 2px rgba(29,27,38,.04),0 8px 24px -12px rgba(29,27,38,.12);
+  --display:"Fraunces",Georgia,serif; --texto:"Figtree",-apple-system,system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --papel:#14131a; --hoja:#1c1b24; --tinta:#ecebf2; --suave:#a3a0b2; --linea:#2c2a37;
+  --acento:hsl(var(--h) 75% 70%); --acento-2:hsl(calc(var(--h) + 40) 75% 66%); --acento-suave:hsl(var(--h) 30% 20%); --acento-tinta:hsl(var(--h) 80% 82%);
+  --def:#7aa6ff; --def-s:#1b2640; --cli:#5fd396; --cli-s:#16301f; --ojo:#ff8a80; --ojo-s:#3a1d1b; --dato:#f2bd55; --dato-s:#372a12;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}}
+:root[data-theme="dark"]{--papel:#14131a; --hoja:#1c1b24; --tinta:#ecebf2; --suave:#a3a0b2; --linea:#2c2a37;
+  --acento:hsl(var(--h) 75% 70%); --acento-2:hsl(calc(var(--h) + 40) 75% 66%); --acento-suave:hsl(var(--h) 30% 20%); --acento-tinta:hsl(var(--h) 80% 82%);
+  --def:#7aa6ff; --def-s:#1b2640; --cli:#5fd396; --cli-s:#16301f; --ojo:#ff8a80; --ojo-s:#3a1d1b; --dato:#f2bd55; --dato-s:#372a12;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17.5px/1.65 var(--texto);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;font-variation-settings:"SOFT" 100}
+a{color:var(--acento-tinta)}
+b,strong{font-weight:700}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.env{max-width:860px;margin:0 auto;padding:0 22px}
+#lectura{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acento),var(--acento-2));z-index:30}
+/* portada */
+.portada{position:relative;overflow:hidden;padding:72px 0 46px;background:radial-gradient(ellipse 60% 80% at 85% 0%,hsl(var(--h) 90% 88% / .9),transparent 70%),radial-gradient(ellipse 50% 70% at 0% 100%,hsl(calc(var(--h) + 40) 90% 88% / .7),transparent 70%),var(--papel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .portada{background:radial-gradient(ellipse 60% 80% at 85% 0%,hsl(var(--h) 60% 30% / .55),transparent 70%),radial-gradient(ellipse 50% 70% at 0% 100%,hsl(calc(var(--h) + 40) 60% 28% / .45),transparent 70%),var(--papel)}}
+.portada .numero{position:absolute;right:-10px;top:10px;font:900 clamp(9rem,28vw,17rem)/1 var(--display);color:hsl(var(--h) 70% 60% / .13);pointer-events:none;letter-spacing:-.05em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 .78rem/1 var(--texto);padding:8px 12px;border-radius:999px;background:var(--hoja);box-shadow:var(--sombra);color:var(--acento-tinta)}
+.portada h1{font-size:clamp(2.2rem,5.4vw,3.7rem);font-weight:800;letter-spacing:-.03em;max-width:20ch;position:relative}
+.portada .sub{font-size:1.2rem;color:var(--suave);margin:16px 0 0;max-width:58ch;position:relative}
+.cifras{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;position:relative}
+.cifra{background:var(--hoja);border-radius:14px;padding:10px 16px;box-shadow:var(--sombra);min-width:96px}
+.cifra b{display:block;font:800 1.6rem/1.1 var(--display)}
+.cifra span{font-size:.8rem;color:var(--suave)}
+.herram{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;position:relative}
+.bot{font:700 .9rem var(--texto);padding:10px 16px;border-radius:12px;border:0;cursor:pointer;background:var(--tinta);color:var(--papel);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.bot.sec{background:var(--hoja);color:var(--tinta);box-shadow:var(--sombra)}
+.bot[disabled]{opacity:.35;cursor:default}
+/* navegación */
+nav.indice{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papel) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:color-mix(in srgb,var(--papel) 85%,transparent);backdrop-filter:blur(14px)}
+nav.indice .env{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+nav.indice .env::-webkit-scrollbar{display:none}
+nav.indice a{white-space:nowrap;text-decoration:none;color:var(--suave);font:600 .86rem var(--texto);padding:7px 12px;border-radius:10px}
+nav.indice a:hover{background:var(--hoja);color:var(--tinta)}
+nav.indice a.fuerte{background:var(--acento);color:#fff}
+main section{padding:52px 0 6px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 .78rem var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--acento-tinta);margin-bottom:10px}
+.kicker i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--acento-suave);font-size:.95rem;letter-spacing:0}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+p{margin:0 0 16px;max-width:70ch}
+mark,.md b{background:linear-gradient(transparent 58%,hsl(var(--h) 90% 80% / .55) 58%);color:inherit;padding:0 1px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .md b{background:linear-gradient(transparent 58%,hsl(var(--h) 60% 45% / .45) 58%)}}
+/* código de colores */
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.82rem;color:var(--suave);margin:18px 0 0}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:3px;display:block}
+/* resumen 30 s */
+.flash{margin-top:34px;border-radius:22px;padding:24px 26px;background:linear-gradient(135deg,var(--acento),var(--acento-2));color:#fff;box-shadow:var(--sombra)}
+.flash h3{font-size:1.35rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.flash ol{margin:0;padding-left:1.3em}
+.flash li{margin:6px 0;font-weight:500}
+.flash .md b{text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:16px;margin-top:18px;align-items:start}
+.tarjeta{background:var(--hoja);border-radius:18px;padding:20px 22px;box-shadow:var(--sombra)}
+.tarjeta h3{font-size:1.15rem;margin-bottom:10px}
+.tarjeta ul{margin:0;padding-left:1.15em}
+.tarjeta li{margin:5px 0}
+.claves{list-style:none;padding:0!important;counter-reset:k}
+.claves li{counter-increment:k;padding-left:36px;position:relative;margin:9px 0}
+.claves li::before{content:counter(k);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:8px;background:var(--acento-suave);color:var(--acento-tinta);font:800 .8rem/25px var(--texto);text-align:center}
+/* bloques */
+ul.lista{padding-left:1.2em;margin:0 0 18px}
+ul.lista li{margin:6px 0}
+ul.lista li::marker{color:var(--acento)}
+.tw{overflow-x:auto;margin:6px 0 24px;border-radius:16px;background:var(--hoja);box-shadow:var(--sombra)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font:800 1rem var(--display);padding:16px 18px 6px}
+th,td{padding:11px 16px;text-align:left;vertical-align:top}
+thead th{background:var(--acento-suave);color:var(--acento-tinta);font:700 .8rem var(--texto);letter-spacing:.03em;text-transform:uppercase}
+tbody tr+tr td{border-top:1px solid var(--linea)}
+tbody td:first-child{font-weight:600}
+.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:6px 0 24px}
+.carta{background:var(--hoja);border-radius:16px;padding:16px 18px;box-shadow:var(--sombra);font-size:.95rem;line-height:1.5;border-top:4px solid var(--acento)}
+.carta:nth-child(3n+2){border-top-color:var(--acento-2)}
+.carta:nth-child(3n+3){border-top-color:hsl(calc(var(--h) - 40) 70% 60%)}
+.carta .et{font:700 .7rem var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);display:block;margin-bottom:4px}
+.carta h3{font-size:1.05rem;margin-bottom:6px}
+.nota{border-radius:16px;padding:14px 18px 14px 54px;margin:0 0 20px;position:relative;font-size:.97rem}
+.nota::before{position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:.95rem}
+.nota .t{font:800 .74rem var(--texto);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.nota .md b,.flash .md b{background:none}
+.n-def{background:var(--def-s)}.n-def::before{content:"📘";background:#fff8}.n-def .t{color:var(--def)}
+.n-cli{background:var(--cli-s)}.n-cli::before{content:"🩺";background:#fff8}.n-cli .t{color:var(--cli)}
+.n-ojo{background:var(--ojo-s)}.n-ojo::before{content:"⚠️";background:#fff8}.n-ojo .t{color:var(--ojo)}
+.n-dato{background:var(--dato-s)}.n-dato::before{content:"🔢";background:#fff8}.n-dato .t{color:var(--dato)}
+.n-dato .v{font:800 1.5rem/1.1 var(--display);color:var(--dato);display:block;margin:2px 0 4px}
+figure{margin:8px 0 26px;background:var(--hoja);border-radius:18px;overflow:hidden;box-shadow:var(--sombra)}
+figure img{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;background:#fff}
+figure.esq .lienzo{padding:22px 16px 10px;overflow-x:auto}
+figure.esq .lienzo svg{max-width:100%;height:auto;display:block;margin:0 auto}
+figure.esq pre.mermaid{margin:0;font-size:.8rem;color:var(--suave);white-space:pre-wrap}
+figcaption{padding:12px 18px 14px;font-size:.92rem;color:var(--suave);border-top:1px solid var(--linea)}
+figcaption b{color:var(--tinta)}
+/* pregúntate */
+.preg-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.marcador{font:700 .85rem var(--texto);color:var(--suave)}
+.marcador b{color:var(--cli)}
+.pregs{display:grid;gap:12px}
+.preg{background:var(--hoja);border-radius:16px;box-shadow:var(--sombra);overflow:hidden}
+.preg button.q{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;padding:16px 18px;cursor:pointer;font-weight:600;align-items:flex-start}
+.preg button.q:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+.preg .num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--acento-suave);color:var(--acento-tinta);font:800 .8rem/26px var(--texto);text-align:center}
+.preg .ojo{margin-left:auto;font-size:.8rem;color:var(--suave);white-space:nowrap;font-weight:500}
+.preg .r{display:none;padding:0 18px 16px 56px}
+.preg.abierta .r{display:block}
+.preg.abierta .ojo{display:none}
+.preg .auto{display:flex;gap:8px;margin-top:10px}
+.preg .auto button{border:0;border-radius:10px;padding:6px 12px;font:700 .8rem var(--texto);cursor:pointer;background:var(--papel);color:var(--tinta)}
+.preg.si{box-shadow:inset 4px 0 0 var(--cli),var(--sombra)}
+.preg.no{box-shadow:inset 4px 0 0 var(--ojo),var(--sombra)}
+/* caso clínico */
+.caso{border-radius:24px;padding:30px 30px 18px;background:linear-gradient(160deg,hsl(var(--h) 40% 22%),hsl(calc(var(--h) + 30) 45% 18%));color:#f4f2fa;box-shadow:var(--sombra)}
+.caso h2{color:#fff}
+.caso .kicker{color:hsl(var(--h) 90% 85%)}
+.caso .kicker i{background:rgba(255,255,255,.12)}
+.caso details{border-top:1px solid rgba(255,255,255,.14);padding:12px 0}
+.caso summary{cursor:pointer;font-weight:700}
+.caso details p{margin:10px 0 0;color:#e2deee}
+dl.glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0}
+dl.glosario div{background:var(--hoja);border-radius:14px;padding:12px 16px;box-shadow:var(--sombra)}
+dl.glosario dt{font:800 1rem var(--display);color:var(--def)}
+dl.glosario dd{margin:4px 0 0;font-size:.93rem}
+.fuentes{font-size:.88rem;color:var(--suave)}
+/* QCM */
+#qcm .marco{background:var(--hoja);border-radius:24px;padding:28px;box-shadow:var(--sombra)}
+.progreso{display:flex;align-items:center;gap:14px;margin-bottom:20px;font:700 .85rem var(--texto);color:var(--suave)}
+.barra{flex:1;height:10px;border-radius:5px;background:var(--linea);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acento),var(--acento-2));transition:width .35s}
+.tema-q{display:inline-block;margin-bottom:12px;font:700 .75rem var(--texto);padding:5px 10px;border-radius:999px;background:var(--dato-s);color:var(--dato)}
+.pregunta{font:700 1.3rem/1.35 var(--display);margin:0 0 20px}
+.opciones{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;text-align:left;width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--linea);background:var(--papel);color:var(--tinta);font:inherit;font-size:1rem;line-height:1.45;cursor:pointer;transition:border-color .15s,transform .15s}
+.op:hover:not([disabled]){border-color:var(--acento);transform:translateY(-1px)}
+.op .l{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 .9rem var(--texto);background:var(--hoja);box-shadow:var(--sombra)}
+.op[disabled]{cursor:default}
+.op.bien{border-color:var(--cli);background:var(--cli-s)}
+.op.bien .l{background:var(--cli);color:#fff}
+.op.mal{border-color:var(--ojo);background:var(--ojo-s)}
+.op.mal .l{background:var(--ojo);color:#fff}
+.op .ex{grid-column:2;font-size:.92rem;color:var(--suave);margin-top:6px;display:none}
+.op.visto .ex{display:block}
+.explic{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--acento-suave);font-size:.98rem;display:none}
+.explic.ver{display:block}
+.acciones{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
+.resultado{text-align:center;padding:10px 0}
+.resultado .gran{font:900 4.6rem/1 var(--display);background:linear-gradient(135deg,var(--acento),var(--acento-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.resultado .gran small{font-size:1.6rem}
+.repaso{text-align:left;margin-top:24px}
+.repaso details{border-top:1px solid var(--linea);padding:12px 0}
+.repaso summary{cursor:pointer;font-weight:700}
+footer{padding:60px 0 80px;color:var(--suave);font-size:.85rem}
+@media (max-width:720px){body{font-size:16.5px}.duo{grid-template-columns:1fr}.caso{padding:24px 20px 12px}#qcm .marco{padding:20px 16px}.portada{padding-top:52px}.preg .r{padding-left:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra i,.op{transition:none}}
+/* versión imprimible */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.45;color:#000}
+  nav.indice,#qcm,.herram,#lectura,.preg .ojo,.preg .auto,.preg-cab .bot,.portada .numero,.cifras{display:none!important}
+  .portada{padding:0 0 10px;background:none}.portada h1{font-size:22pt;max-width:none}
+  main section{padding:14px 0 0;break-inside:auto}
+  h2{font-size:15pt;margin-bottom:8px;break-after:avoid}
+  .tarjeta,.carta,.tw,figure,.preg,.nota,dl.glosario div{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .flash{background:none;color:#000;border:2px solid #000;box-shadow:none}
+  .preg .r{display:block!important;padding-left:56px}
+  .caso{background:none;color:#000;border:1px solid #999}.caso h2{color:#000}.caso details>*{display:block}.caso details p{color:#000}
+  details>summary{list-style:none}details{display:block}details>p{display:block!important}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="lectura"></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../config.js"></script>
+<script id="datos" type="application/json">{"titulo":"Tema 16. Principios básicos de radiología","subtitulo":"Cómo los rayos X, al atenuarse de forma diferente en cada tejido, construyen una imagen en 5 densidades, y cómo usarla con seguridad.","resumen":["Los **rayos X** son ondas electromagnéticas de muy alta energía y **radiación ionizante**, descubiertos por **Röntgen el 8 de noviembre de 1895** (Nobel de Física en **1901**).","La imagen radiográfica nace de la **absorción diferencial (atenuación)**: lo que atraviesa ennegrece la placa (**radiotransparente / lucidez = negro**) y lo que se absorbe la deja clara (**radiopaco / opacidad = blanco**).","Hay **5 densidades radiográficas** del negro al blanco: **aire, grasa, tejido blando/líquido, hueso/mineral y metal**; la atenuación depende de la **energía del haz, el número atómico y el grosor** del tejido.","La radiografía es **bidimensional** (superposición), por lo que en músculo-esquelético se exigen **siempre 2 proyecciones a 90º** (AP y lateral) y, en traumatismos, incluir la **articulación proximal y distal**.","La protección radiológica se basa en **justificación** (beneficio para el paciente) y **optimización** (dosis más baja posible); la gestante del **1.er trimestre** y los jóvenes son **contraindicación relativa**, y la alergia al contraste yodado o la perforación intestinal/insuficiencia renal con contraste, **absoluta**."],"objetivos":["Explicar cómo los rayos X crean una imagen de las estructuras internas a partir de su atenuación diferencial.","Nombrar y reconocer, de negro a blanco, las 5 densidades radiográficas básicas.","Comparar RX, ecografía, TC y RM en nitidez, disponibilidad, coste y radiación.","Aplicar las reglas de proyección (2 a 90º, articulaciones proximal y distal) y los principios de protección radiológica.","Identificar indicaciones y contraindicaciones relativas y absolutas de los estudios radiográficos."],"ideas_clave":["Rayos X = radiación electromagnética **ionizante** de muy alta energía; viajan a **300.000 km/s** en el vacío como todas las ondas electromagnéticas.","**Atenuación** = pérdida de energía del haz al atravesar el cuerpo; depende de la **energía del haz**, el **número atómico** y el **grosor** del tejido.","**Negro = radiotransparente (lucidez)**; **blanco = radiopaco (opacidad)**.","Las **5 densidades**: aire \u003c grasa \u003c tejido blando/líquido \u003c hueso/mineral \u003c metal (de negro a blanco).","La grasa se ve **más negra** que el resto de tejidos blandos, que comparten un mismo gris.","La proyección se nombra por la **trayectoria del haz**: **PA** (de atrás hacia delante) es la estándar de tórax; **AP**, de delante hacia atrás.","Músculo-esquelético: **siempre 2 proyecciones a 90º**; trauma: incluir **articulación proximal y distal**.","Protección radiológica: **justificación + optimización**."],"secciones":[{"id":"introduccion","titulo":"Introducción a las imágenes médicas","bloques":[{"tipo":"definicion","termino":"Radiología","texto":"Especialidad médica que utiliza tecnologías de imágenes médicas para **diagnosticar y tratar** a los pacientes."},{"tipo":"definicion","termino":"Diagnóstico por imagen","texto":"Conjunto de técnicas que permiten obtener imágenes de partes del organismo **no accesibles a la inspección visual**."},{"tipo":"tabla","titulo":"Comparación de las técnicas de imagen (según el temario)","columnas":["Criterio","RX","Ecografía","TC (TAC)","RM (RNM)"],"filas":[["Nitidez de imagen","++","+","+++","++++"],["Disponibilidad","++++","+++","++","+"],["Coste","++","+","+++","++++"],["Radiación","++","– (ninguna)","+++","– (ninguna)"]]},{"tipo":"alerta","texto":"La técnica que **más irradia** es la **TC**, no la radiografía simple. **Ecografía y RM no usan radiación ionizante**. La RM es la más nítida pero la **menos disponible y la más cara**; la RX es la **más disponible**."},{"tipo":"parrafo","texto":"Técnicas de diagnóstico por imagen citadas: radiografía simple, tomografía computarizada, resonancia magnética, imagen nuclear/PET, ultrasonido, mamografía, angiografía y fluoroscopia. Usan **radiación ionizante** la radiografía, la TC, la mamografía, la angiografía, la fluoroscopia y la imagen nuclear/PET (esta última por isótopos radiactivos); **no** la usan la ecografía ni la RM."},{"tipo":"parrafo","texto":"Hace unos 30 años la radiografía era el único medio de ver el interior del cuerpo; a veces se hacían «exploraciones» tras inyectar **isótopos radiactivos**. La **TC marcó el comienzo de la era actual**, y la búsqueda se orientó a métodos **menos peligrosos** para paciente e investigador. Aparte de la ecografía, la radiografía convencional sigue siendo una exploración muy común. La imagen es **una ayuda al diagnóstico**, y su interpretación exige conocer la **anatomía normal**."}]},{"id":"historia","titulo":"Inicios de la radiología: Röntgen","bloques":[{"tipo":"parrafo","texto":"**Wilhelm Conrad Röntgen**, físico alemán, observó que al pasar corriente por un **tubo de Crookes** se volvía fluorescente un papel tintado con **cianuro de bario** cercano, incluso si el tubo estaba cubierto con **cartón negro**. El **8 de noviembre de 1895** estableció que el fenómeno lo provocaba un **rayo invisible**, una onda electromagnética corta (el temario también recoge el 8 de agosto como fecha del descubrimiento «accidental»)."},{"tipo":"parrafo","texto":"Pidió a su esposa **Berta** que colocara la mano sobre la placa **15 minutos**: al revelar la placa de cristal se obtuvo la **primera radiografía del cuerpo humano**, los huesos de su mano. Recibió el **Premio Nobel de Física en 1901**. En su honor, los rayos X se llaman también **rayos Röntgen**."},{"tipo":"dato","valor":"1895 / 1901","texto":"Descubrimiento de los rayos X por Röntgen (1895) y Premio Nobel de Física (1901)."},{"tipo":"figura","pagina":9,"pie":"Primera radiografía: mano de Berta Röntgen en positivo y negativo. Fíjate en el anillo, totalmente blanco (metal), frente al gris del hueso.","src":"img/patologia-quirurgica-i-t16-tema-16-principios-basicos-de-radiologia-p9.jpg"}]},{"id":"fisica-rayos-x","titulo":"Física de los rayos X","bloques":[{"tipo":"parrafo","texto":"Los rayos X forman parte del **espectro electromagnético natural**. Todas las ondas electromagnéticas viajan a la misma velocidad (**300.000 km/s** en el vacío); una onda tiene **longitud de onda** y **frecuencia**, cuyo producto es igual a esa velocidad. Por eso, a mayor frecuencia, menor longitud de onda. La radiación también puede considerarse como **fotones** que viajan a la misma velocidad pero con **energías distintas**."},{"tipo":"parrafo","texto":"Más allá del ultravioleta (longitud de onda más corta, frecuencia más alta) están los **rayos X** y los **rayos gamma**, aún más potentes. Su alta energía les permite **atravesar materia sólida**, pero también **dañar gravemente las macromoléculas de la vida**."},{"tipo":"definicion","termino":"Radiación ionizante","texto":"Radiación que, al interactuar con la materia, **ioniza sus átomos**, es decir, origina partículas con carga (**iones**). Los rayos X lo son."},{"tipo":"dato","valor":"300.000 km/s","texto":"Velocidad de todas las ondas electromagnéticas en el vacío (longitud de onda × frecuencia)."},{"tipo":"figura","pagina":12,"pie":"Espectro electromagnético: de izquierda a derecha disminuye la longitud de onda y aumenta la energía; los rayos X y gamma están en el extremo de la radiación ionizante.","src":"img/patologia-quirurgica-i-t16-tema-16-principios-basicos-de-radiologia-p12.jpg"},{"tipo":"alerta","texto":"Trampa: **todas** las ondas electromagnéticas tienen la **misma velocidad**; lo que distingue a los rayos X es su **energía** (frecuencia alta, longitud de onda corta), no su velocidad."}]},{"id":"formacion-imagen","titulo":"Cómo se forma la imagen: atenuación","bloques":[{"tipo":"parrafo","texto":"Al atravesar el cuerpo, los rayos X pueden **atravesarlo**, **ser desviados** o **ser absorbidos**. A medida que avanzan pierden energía: esta pérdida se llama **atenuación** y depende de las características del tejido. La visibilidad de lo normal y de lo patológico depende de esta **absorción diferencial**."},{"tipo":"parrafo","texto":"Pregunta guía del temario: ¿dónde pasa la radiación en mayor grado en una radiografía de tórax? En los **campos pulmonares**, llenos de aire: por eso son la zona más negra. En cambio, el **mediastino** y la **columna** absorben más (tejido blando y hueso, además de mayor grosor) y aparecen más claros. En el tórax, las zonas que **absorben** (hombro, clavícula) contrastan con las que el haz **atraviesa** (pulmón)."},{"tipo":"figura","pagina":10,"pie":"Montaje básico: el tubo emite el haz, que atraviesa al paciente y llega al chasis (receptor) situado detrás.","src":"img/patologia-quirurgica-i-t16-tema-16-principios-basicos-de-radiologia-p10.jpg"},{"tipo":"tabla","titulo":"Qué determina que un rayo X atraviese el tejido","columnas":["Factor","Efecto","Consecuencia en la imagen"],"filas":[["Energía del haz","Más energía → mayor capacidad de atravesar","Imagen más oscura"],["Número atómico del tejido","Más alto → mayor absorción","Imagen más blanca (calcio, metal)"],["Grosor","Más grosor → más atenuación","Imagen más clara"],["Aire","Número atómico bajo → los rayos pasan","Negro"],["Metal","Número atómico alto → rayos bloqueados","Blanco"]]},{"tipo":"esquema","titulo":"Del haz a la imagen","mermaid":"flowchart TD\n  A[\"Tubo de rayos X emite el haz\"] --> B[\"Atraviesa el cuerpo\"]\n  B --> C[\"Atenuación según energía, número atómico y grosor\"]\n  C -->|\"Poca absorción\"| D[\"Llegan muchos rayos a la placa\"]\n  C -->|\"Mucha absorción\"| E[\"Llegan pocos o ningún rayo\"]\n  D --> F[\"Negro: radiotransparente, lucidez\"]\n  E --> G[\"Blanco: radiopaco, opacidad\"]","pie":"La imagen es un mapa de cuánta radiación ha sido absorbida en cada punto."},{"tipo":"tarjetas","items":[{"etiqueta":"Negro","titulo":"Radiotransparente","texto":"Los rayos X lo atraviesan fácilmente. La coloración negra se llama **lucidez**."},{"etiqueta":"Gris","titulo":"Radiotranslúcido","texto":"Parcialmente transparente: deja pasar parte del haz (tejidos blandos)."},{"etiqueta":"Blanco","titulo":"Radiopaco","texto":"Absorbe tanto que poca o ninguna radiación lo atraviesa. La coloración blanca se llama **opacidad**."}]},{"tipo":"alerta","texto":"No inviertas los términos: **opacidad = blanco** (absorbe) y **lucidez = negro** (atraviesa). Un material **totalmente opaco** absorbe todos los rayos X sin dejar pasar ninguno. Y recuerda: **el grosor también importa**, no solo la composición."}]},{"id":"densidades","titulo":"Las 5 densidades radiográficas","bloques":[{"tipo":"parrafo","texto":"En la radiografía convencional hay **cinco densidades**: aire, grasa, todos los demás tejidos blandos (y líquidos), calcificaciones/hueso y metal. El aire absorbe menos y produce el **mayor ennegrecimiento**; el calcio absorbe más, por lo que huesos y estructuras calcificadas se ven **prácticamente blancos**. Los tejidos blandos, salvo la grasa, tienen densidad similar y el **mismo tono de gris**; la grasa absorbe algo menos y aparece **más negra**."},{"tipo":"tabla","titulo":"Las 5 densidades, del negro al blanco brillante","columnas":["Orden","Densidad","Atenuación","Aspecto","Ejemplo"],"filas":[["1","Aire","Mínima","Negro","Pulmones, gas intestinal"],["2","Grasa","Baja","Gris muy oscuro","Grasa subcutánea"],["3","Tejido blando / líquido","Intermedia","Gris","Músculo, corazón, agua"],["4","Hueso / mineral (calcio)","Alta","Blanco","Cortical ósea, calcificaciones"],["5","Metal","Máxima","Blanco brillante","Prótesis, catéteres, cuerpos extraños"]]},{"tipo":"figura","pagina":33,"pie":"Escala de penetración/absorción: aire, grasa, agua, calcio y metal; arriba lo que más se penetra (negro) y abajo lo que más absorbe (blanco).","src":"img/patologia-quirurgica-i-t16-tema-16-principios-basicos-de-radiologia-p33.jpg"},{"tipo":"figura","pagina":56,"pie":"Radiografía de mano con tres densidades señaladas: tejido blando (gris), hueso medular (blanco) y metal (blanco brillante, más denso que el hueso).","src":"img/patologia-quirurgica-i-t16-tema-16-principios-basicos-de-radiologia-p56.jpg"},{"tipo":"perla","texto":"Para describir una radiografía, recorre sistemáticamente las 5 densidades: los **pulmones** son densidad **aire** (negros, porque los rayos atraviesan), el corazón es **tejido blando**, las costillas **hueso** y un catéter, grapa o prótesis, **metal**. Así detectas material extraño, como el **catéter venoso central roto migrado** a la arteria pulmonar que muestra el temario."},{"tipo":"alerta","texto":"El **agua/líquido** está en la **misma densidad que los tejidos blandos**, no es una densidad propia; y la **grasa** no es igual al músculo: se ve más oscura."}]},{"id":"proyecciones","titulo":"Proyecciones y lectura de la radiografía","bloques":[{"tipo":"parrafo","texto":"Las proyecciones se nombran por la **trayectoria del haz**. **PA (posteroanterior)**: el haz pasa de atrás hacia delante; es la **proyección estándar de tórax**. **AP (anteroposterior)**: de delante hacia atrás. La imagen es **bidimensional**: todas las estructuras del trayecto se proyectan en el mismo punto de la placa **superpuestas**, por lo que hacen falta al menos **dos vistas** para obtener información de la tercera dimensión."},{"tipo":"dato","valor":"2 proyecciones a 90º","texto":"Mínimo exigido SIEMPRE en radiología músculo-esquelética (en general AP y lateral)."},{"tipo":"esquema","titulo":"Solicitud de radiografía músculo-esquelética","mermaid":"flowchart TD\n  A[\"Sospecha clínica\"] --> B[\"2 proyecciones a 90 grados: AP y lateral\"]\n  B --> C{\"Lesión traumática\"}\n  C -->|\"Sí\"| D[\"Incluir articulación proximal y distal\"]\n  C -->|\"No\"| E[\"Valorar hallazgos\"]\n  D --> E\n  E --> F[\"Proyecciones adicionales si procede\"]\n  F --> G[\"Oblicuas, axiales, en carga, en estrés, telerradiografía\"]","pie":"Las proyecciones adicionales dependen de la estructura, la patología sospechada y lo visto en las dos estándar."},{"tipo":"parrafo","texto":"Además del traumatismo, la radiografía es **imprescindible** en la patología **reumática** y en las **anomalías congénitas**. Los sistemas actuales son **digitales**: la imagen se obtiene escaneando **placas fotoestimulables reutilizables**. Para una visualización óptima se necesita **fuente de luz dedicada**, **entorno oscuro** (como un cine) y **limitar las distracciones**."},{"tipo":"perla","texto":"Ante un paciente derivado tras una caída, comprueba que el estudio incluye **dos proyecciones ortogonales** y las **articulaciones por encima y por debajo** de la fractura: una fractura o luxación asociada a distancia puede pasar desapercibida con una sola vista, y condiciona tu tratamiento de fisioterapia."},{"tipo":"definicion","termino":"Tomografía","texto":"«Imagen de un corte»: enfocar el haz en un **plano específico** del cuerpo. Con métodos convencionales tiene aún más limitaciones; la resolución de la radiografía también es limitada."}]},{"id":"interpretacion","titulo":"Interpretación: anatomía radiológica y casos del temario","bloques":[{"tipo":"parrafo","texto":"El propósito principal de la imagen médica es **identificar condiciones patológicas**, lo que **requiere conocer la anatomía normal**. El temario entrena la lectura con casos prácticos: identificar la proyección (AP o lateral) y el lado de una **rodilla**, nombrar los huesos del pie, reconocer las partes de un hueso largo, nombrar las densidades señaladas en radiografías de tórax, abdomen y mano, y localizar material extraño."},{"tipo":"tabla","titulo":"Partes de un hueso largo en la radiografía","columnas":["Estructura","Localización","Aspecto radiográfico"],"filas":[["Epífisis","Extremo articular (proximal o distal)","Hueso esponjoso, blanco menos homogéneo"],["Metáfisis","Zona de transición entre epífisis y diáfisis","Ensanchamiento; en niños, junto al cartílago de crecimiento (más oscuro)"],["Diáfisis","Cuerpo del hueso","Tubo con paredes blancas"],["Corteza (cortical)","Pared externa de la diáfisis","Banda blanca densa (calcio)"],["Cavidad medular","Interior de la diáfisis","Menos densa que la cortical"]]},{"tipo":"tarjetas","items":[{"etiqueta":"Pie","titulo":"Huesos a reconocer","texto":"El temario pide nombrar el **cuboides**, el **navicular**, el **cuneiforme medial** y el **os navicular** (hueso accesorio), en un caso de un niño de **11 años con lesión del pie**."},{"etiqueta":"Rodilla","titulo":"AP y lateral","texto":"Con dos proyecciones a 90º se identifica qué rodilla es y se obtiene la tercera dimensión: en la lateral se ve la rótula de perfil, que en la AP queda superpuesta al fémur."},{"etiqueta":"Tórax","titulo":"Densidades","texto":"Pulmones = **aire**; corazón y mediastino = **tejido blando**; costillas y clavículas = **hueso**; cables, catéteres o suturas = **metal**."},{"etiqueta":"Abdomen","titulo":"Densidades","texto":"Gas intestinal = **aire**; vísceras = **tejido blando**; columna y pelvis = **hueso**; clips, prótesis o cuerpos extraños = **metal**."}]},{"tipo":"parrafo","texto":"Las últimas imágenes del tema muestran **cuerpos extraños metálicos** (perdigones en partes blandas, objetos ingeridos en el abdomen, instrumental como una pinza, un cuchillo en la pelvis): son el ejemplo extremo de la **5.ª densidad**, más blanca que cualquier hueso. También aparece un **catéter venoso central roto** que ha **migrado a la rama inferior derecha de la arteria pulmonar**: el metal o el material radiopaco delata su posición anómala."},{"tipo":"figura","pagina":50,"pie":"Partes de un hueso largo sobre una radiografía de mano: localiza epífisis, metáfisis, diáfisis, corteza y cavidad medular, de distal a proximal.","src":""},{"tipo":"perla","texto":"Antes de movilizar un segmento tras cirugía o traumatismo, revisa en la radiografía la presencia de **material de osteosíntesis** (metal) y su relación con las articulaciones: condiciona la carga, los rangos y la elección de agentes físicos (por ejemplo, precaución con técnicas que calientan el metal) (complemento)."},{"tipo":"alerta","texto":"Un **hueso accesorio** como el **os navicular** no es una fractura: es una variante anatómica. Por eso el temario insiste en que reconocer lo patológico exige **conocer la anatomía normal** y sus variantes."}]},{"id":"indicaciones-proteccion","titulo":"Indicaciones, contraindicaciones y protección radiológica","bloques":[{"tipo":"lista","items":["Estudio del **sistema esquelético**","Estudio del **aparato respiratorio**","**Gastrointestinal**","**Sistema urinario**","**Sistema cardiovascular**"]},{"tipo":"parrafo","texto":"Las contraindicaciones se centran en el **riesgo hipotético teratogénico y carcinogénico** de la radiación y en el **daño del material de contraste**."},{"tipo":"tabla","titulo":"Contraindicaciones de los estudios radiográficos","columnas":["Tipo","Situaciones"],"filas":[["Relativa (riesgo/beneficio)","Paciente **gestante (1.er trimestre)**; pacientes **pediátricos, adolescentes y jóvenes**"],["Absoluta","Contraste con sospecha de **perforación intestinal** o **insuficiencia renal**; **alergia al contraste (yodo)**"],["Absoluta en RM","**Marcapasos, desfibriladores, implantes ferromagnéticos**"]]},{"tipo":"esquema","titulo":"Principios de protección radiológica","mermaid":"flowchart LR\n  A[\"Exposición a radiación ionizante\"] --> B[\"Justificación\"]\n  A --> C[\"Optimización\"]\n  B --> D[\"Toda exposición debe suponer un beneficio para el paciente\"]\n  C --> E[\"Toda actividad con radiación a dosis bajas\"]","pie":"Los dos principios que recoge el temario."},{"tipo":"alerta","texto":"El **embarazo (1.er trimestre)** es una contraindicación **relativa**, no absoluta: se decide por riesgo/beneficio. Lo **absoluto** está ligado al **contraste** (alergia al yodo, perforación intestinal, insuficiencia renal) y, en RM, a dispositivos ferromagnéticos."},{"tipo":"perla","texto":"No pidas ni sugieras radiografías «por si acaso»: cada exposición debe estar **justificada** por un beneficio clínico, sobre todo en **niños y jóvenes**, más sensibles a la radiación."}]}],"caso_clinico":{"titulo":"Esguince de tobillo en una paciente de 24 años","presentacion":"Laura, 24 años, jugadora de baloncesto, sufre una inversión forzada del tobillo derecho. Llega a urgencias con dolor e inflamación en el pie y el tobillo. Refiere que podría estar embarazada de pocas semanas. El médico duda si solicitar una radiografía.","preguntas":[{"pregunta":"¿Puede realizarse la radiografía pese al posible embarazo?","respuesta":"La gestación en el **1.er trimestre** es una **contraindicación relativa**: se valora riesgo/beneficio. Si la sospecha de fractura justifica la prueba (**principio de justificación**), puede hacerse a la **dosis más baja posible** (optimización), y conviene confirmar antes el embarazo."},{"pregunta":"¿Qué proyecciones y qué extensión debe tener el estudio?","respuesta":"Al menos **dos proyecciones a 90º** (AP y lateral) y, al ser una lesión traumática, incluir la **articulación proximal y distal** a la zona sospechosa; según los hallazgos, oblicuas o en carga."},{"pregunta":"En la imagen, ¿cómo distinguirías la cortical ósea, el edema de partes blandas y una grapa de una cirugía previa?","respuesta":"La cortical (calcio, alto número atómico) se ve **blanca**; el edema es **tejido blando/líquido**, gris; la grapa es **metal**, blanco brillante, más denso que el hueso. La grasa periarticular se vería algo más oscura que el músculo."}]},"preguntate":[{"pregunta":"¿Por qué los rayos X son peligrosos?","respuesta":"Son radiación **ionizante** de muy alta energía: ionizan los átomos de la materia y pueden dañar las macromoléculas de la vida."},{"pregunta":"Define atenuación y sus tres factores.","respuesta":"Pérdida de energía del haz al atravesar el cuerpo; depende de la **energía** de los rayos, el **número atómico** del tejido y su **grosor**."},{"pregunta":"Ordena las 5 densidades del negro al blanco.","respuesta":"Aire, grasa, tejido blando/líquido, hueso/mineral y metal."},{"pregunta":"¿Qué significan opacidad y lucidez?","respuesta":"Opacidad = coloración **blanca** (radiopaco, absorbe); lucidez = coloración **negra** (radiotransparente, atraviesa)."},{"pregunta":"¿Por qué se necesitan dos proyecciones?","respuesta":"Porque la radiografía es **bidimensional** y superpone las estructuras del trayecto; dos vistas a **90º** aportan la tercera dimensión."},{"pregunta":"¿Qué diferencia una proyección PA de una AP?","respuesta":"La trayectoria del haz: **PA** de atrás hacia delante (estándar de tórax), **AP** de delante hacia atrás."},{"pregunta":"¿Qué debe incluir una radiografía por traumatismo?","respuesta":"Las **articulaciones proximal y distal** a la zona fracturada, además de las dos proyecciones a 90º."},{"pregunta":"Enuncia los dos principios de protección radiológica.","respuesta":"**Justificación**: toda exposición debe beneficiar al paciente. **Optimización**: dosis lo más bajas posible."},{"pregunta":"¿Qué técnicas de imagen no usan radiación ionizante y cuál irradia más?","respuesta":"Ecografía y RM no irradian; la **TC** es la que más radiación emite."},{"pregunta":"Cita contraindicaciones absolutas.","respuesta":"Contraste con sospecha de perforación intestinal o insuficiencia renal, alergia al contraste yodado y, en RM, marcapasos, desfibriladores o implantes ferromagnéticos."}],"glosario":[{"termino":"Rayos X (rayos Röntgen)","definicion":"Radiación electromagnética ionizante de muy alta energía capaz de atravesar la materia sólida."},{"termino":"Radiación ionizante","definicion":"Radiación que ioniza los átomos de la materia, originando partículas con carga."},{"termino":"Atenuación","definicion":"Pérdida de energía del haz al atravesar los tejidos."},{"termino":"Radiotransparente","definicion":"Tejido que los rayos X atraviesan fácilmente; se ve negro."},{"termino":"Radiopaco","definicion":"Tejido que absorbe los rayos X y deja pasar poca o ninguna radiación; se ve blanco."},{"termino":"Opacidad","definicion":"Coloración blanca en la radiografía."},{"termino":"Lucidez","definicion":"Coloración negra en la radiografía."},{"termino":"Proyección PA","definicion":"Haz de atrás hacia delante; estándar para el tórax."},{"termino":"Proyección AP","definicion":"Haz de delante hacia atrás."},{"termino":"Tomografía","definicion":"Imagen de un corte, enfocando el haz en un plano concreto del cuerpo."},{"termino":"Placa fotoestimulable","definicion":"Soporte reutilizable que se escanea para obtener la imagen radiológica digital."},{"termino":"Justificación / optimización","definicion":"Principios de protección radiológica: beneficio para el paciente y dosis mínimas."}],"fuentes":["Tema 16. Principios básicos de radiología. Patología Quirúrgica I (PQRI 2026-2027), Universidad Europea de Valencia."],"qcm":[{"pregunta":"Según la tabla comparativa del temario, ¿qué técnica combina la mayor nitidez de imagen con la ausencia de radiación?","opciones":["La ecografía","La resonancia magnética","La radiografía simple","La tomografía computarizada"],"correcta":1,"explicacion":"La RM tiene nitidez ++++ y no emite radiación ionizante. La TC es muy nítida (+++) pero es la que más irradia.","por_opcion":["❌ No irradia, pero su nitidez es la menor (+).","✅ Nitidez ++++ y radiación nula.","❌ Nitidez ++ y radiación ++.","❌ Nitidez +++ pero radiación +++, la mayor de todas."]},{"pregunta":"Un tejido aparece como el gris de los tejidos blandos pero algo más oscuro. ¿Qué densidad corresponde?","opciones":["Líquido","Grasa","Calcificación","Músculo"],"correcta":1,"explicacion":"La grasa absorbe algo menos de rayos X que el resto de tejidos blandos y se ve más negra que ellos.","por_opcion":["❌ El líquido comparte densidad con los tejidos blandos (mismo gris).","✅ Absorbe un poco menos y parece más negra que los demás tejidos blandos.","❌ El calcio absorbe mucho y aparece blanco.","❌ El músculo es tejido blando, gris homogéneo."]},{"pregunta":"¿Qué factor aumenta la capacidad de los rayos X para atravesar un tejido?","opciones":["Mayor contenido de calcio","Mayor energía del haz","Mayor grosor del segmento","Mayor número atómico del tejido"],"correcta":1,"explicacion":"A mayor energía de los rayos X, mayor capacidad para atravesar; el número atómico alto y el grosor aumentan la absorción.","por_opcion":["❌ El calcio tiene número atómico alto: absorbe más.","✅ Más energía, más penetración.","❌ El grosor aumenta la atenuación.","❌ Un número atómico alto aumenta la absorción."]},{"pregunta":"En la terminología radiológica, la coloración negra de la película se denomina:","opciones":["Lucidez","Atenuación","Radiodensidad","Opacidad"],"correcta":0,"explicacion":"La coloración negra es la lucidez (zona radiotransparente); la blanca es la opacidad.","por_opcion":["✅ Lucidez = negro.","❌ Atenuación es la pérdida de energía del haz, no un color.","❌ Término no usado en el temario para el negro; la densidad alta se ve blanca.","❌ Opacidad es la coloración blanca."]},{"pregunta":"En una proyección PA de tórax, el haz de rayos X:","opciones":["Incide con angulación craneal","Entra por el pecho y sale por la espalda","Entra por la espalda y sale por el pecho","Atraviesa el tórax de lado a lado"],"correcta":2,"explicacion":"Las proyecciones se nombran por la trayectoria del haz: PA, de atrás hacia delante, es la proyección estándar de tórax.","por_opcion":["❌ Describe una proyección axial, no la PA.","❌ Esa es la AP.","✅ Posteroanterior: de atrás hacia delante.","❌ Corresponde a una lateral."]},{"pregunta":"En radiología músculo-esquelética, el número mínimo de proyecciones exigido es:","opciones":["Dos, con 90º de diferencia","Tres, incluyendo una oblicua","Una, si la clínica es clara","Dos, con 45º de diferencia"],"correcta":0,"explicacion":"Se requieren SIEMPRE al menos 2 proyecciones a 90º (en general AP y lateral); las oblicuas y otras son adicionales.","por_opcion":["✅ Dos proyecciones ortogonales.","❌ Las oblicuas se añaden según el caso, no son obligatorias.","❌ Nunca basta una: la imagen es bidimensional.","❌ El temario fija 90º, no 45º."]},{"pregunta":"En una fractura diafisaria de tibia, ¿qué debe incluir obligatoriamente el estudio?","opciones":["La rodilla y el tobillo","Solo la diáfisis con dos proyecciones","Una proyección en carga","La tibia contralateral"],"correcta":0,"explicacion":"En lesiones traumáticas se debe incluir la articulación proximal y distal a la zona fracturada.","por_opcion":["✅ Articulación proximal (rodilla) y distal (tobillo).","❌ Omite las articulaciones adyacentes.","❌ La carga es opcional según el caso.","❌ La comparación contralateral no es una regla del temario."]},{"pregunta":"¿Cuál es una contraindicación RELATIVA de los estudios radiográficos?","opciones":["Alergia al contraste yodado","Paciente portador de marcapasos en RM","Insuficiencia renal con contraste","Gestante en el primer trimestre"],"correcta":3,"explicacion":"La gestante del 1.er trimestre y los pacientes jóvenes son contraindicaciones relativas (riesgo/beneficio); las demás son absolutas.","por_opcion":["❌ Absoluta.","❌ Absoluta en RM.","❌ Absoluta (contraste).","✅ Relativa: se valora riesgo/beneficio."]},{"pregunta":"El principio de protección radiológica que exige que toda exposición suponga un beneficio para el paciente es:","opciones":["Justificación","Limitación","Precaución","Optimización"],"correcta":0,"explicacion":"Justificación: toda exposición debe ser un beneficio para el paciente. Optimización: dosis bajas.","por_opcion":["✅ Definición exacta de justificación.","❌ No es uno de los dos principios del temario.","❌ No es uno de los principios citados.","❌ Optimización se refiere a usar dosis bajas."]},{"pregunta":"Los rayos X son radiación ionizante porque:","opciones":["Tienen longitud de onda mayor que el ultravioleta","Solo los absorben los tejidos calcificados","Al interactuar con la materia originan partículas con carga","Viajan más rápido que la luz visible"],"correcta":2,"explicacion":"Ionizan los átomos de la materia, originando iones. Todas las ondas electromagnéticas viajan a la misma velocidad.","por_opcion":["❌ Su longitud de onda es más corta que el UV.","❌ Todos los tejidos los atenúan en distinto grado.","✅ Producen ionización de los átomos.","❌ Todas las ondas electromagnéticas tienen la misma velocidad."]},{"pregunta":"En una radiografía de tórax, los pulmones aparecen oscuros porque:","opciones":["Su densidad es aire y los rayos los atraviesan","El tejido pulmonar es grasa","Contienen líquido intersticial","Están más alejados del chasis"],"correcta":0,"explicacion":"Los pulmones tienen densidad aire: bajo número atómico, mínima atenuación, mayor ennegrecimiento.","por_opcion":["✅ Aire: mínima atenuación, negro.","❌ No son densidad grasa.","❌ El líquido se vería gris (tejido blando).","❌ La distancia no explica el color en el temario."]},{"pregunta":"Röntgen comprobó que el papel de cianuro de bario se volvía fluorescente aunque el tubo estuviera cubierto. ¿Con qué?","opciones":["Una placa de cristal","Una lámina de plomo","Papel de aluminio","Cartón negro"],"correcta":3,"explicacion":"El fenómeno se repetía al recubrir todo el tubo de Crookes con cartón negro: un rayo invisible lo atravesaba.","por_opcion":["❌ La placa de cristal se usó para la radiografía de la mano.","❌ El plomo lo habría bloqueado; no es lo descrito.","❌ No es el material citado.","✅ Cartón negro."]},{"pregunta":"Una prótesis de cadera y la cortical del fémur aparecen en blanco. ¿Qué permite diferenciarlas?","opciones":["Ambas tienen idéntica densidad","El metal aparece gris como el tejido blando","El hueso es más blanco que el metal","El metal es aún más blanco que el hueso"],"correcta":3,"explicacion":"El metal es la densidad máxima (blanco brillante), por encima del hueso/mineral en la escala de 5 densidades.","por_opcion":["❌ Son densidades distintas (4.ª y 5.ª).","❌ El metal bloquea los rayos: blanco.","❌ Orden invertido.","✅ Metal = 5.ª densidad, la más blanca."]},{"pregunta":"¿Por qué la radiografía superpone estructuras?","opciones":["Porque el haz se desvía en los tejidos","Porque usa placas fotoestimulables","Porque la dosis es baja","Porque la imagen es bidimensional"],"correcta":3,"explicacion":"Todas las estructuras a lo largo de la trayectoria del haz se proyectan en la misma parte de la película: la imagen es bidimensional.","por_opcion":["❌ La desviación existe pero no es la causa citada.","❌ El soporte digital no causa la superposición.","❌ La dosis no influye en la superposición.","✅ Proyección 2D de un volumen 3D."]},{"pregunta":"¿Qué condiciones recomienda el temario para una visualización óptima de la imagen?","opciones":["Imagen impresa a gran tamaño en papel","Luz ambiente intensa y pantalla brillante","Fuente de luz dedicada, entorno oscuro y pocas distracciones","Varios observadores comentando a la vez"],"correcta":2,"explicacion":"Visualización óptima: fuente de luz dedicada, entorno oscuro como un cine y limitación de la distracción.","por_opcion":["❌ No es lo que indica el temario.","❌ Se recomienda entorno oscuro.","✅ Las tres condiciones del temario.","❌ Se pide limitar las distracciones."]}],"asignatura":"Patología quirúrgica I","tema":16,"fecha":"2026-12-18"}</script>
+<div id="app"></div>
+<script>
+(function(){
+const F = JSON.parse(document.getElementById('datos').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => `<span class="md">${esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')}</span>`;
+const L = 'ABCD';
+const secs = F.secciones || [];
+const grande = F.tipo === 'grand-qcm';
+
+/* color de la asignatura */
+const asig = (F.asignatura||'').toLowerCase();
+const tono = /neuro/.test(asig)?285 : /biolog/.test(asig)?168 : /drenaje|linf/.test(asig)?205 : /quir|patolog/.test(asig)?350 : /ortes|prot/.test(asig)?32 : 248;
+document.documentElement.style.setProperty('--h', tono);
+const icono = /neuro/.test(asig)?'🧠':/biolog/.test(asig)?'🔬':/drenaje|linf/.test(asig)?'💧':/quir|patolog/.test(asig)?'🩺':/ortes|prot/.test(asig)?'🦿':'📘';
+const ICS = ['🧩','⚙️','🔎','🧪','📐','🧭','💡','🗂️','🫀','🦴'];
+
+function bloque(b){
+  switch(b.tipo){
+    case 'parrafo': return `<p>${md(b.texto)}</p>`;
+    case 'lista': return `<ul class="lista">${(b.items||[]).map(i=>`<li>${md(i)}</li>`).join('')}</ul>`;
+    case 'tabla': return `<div class="tw"><table>${b.titulo?`<caption>${md(b.titulo)}</caption>`:''}<thead><tr>${(b.columnas||[]).map(c=>`<th>${md(c)}</th>`).join('')}</tr></thead><tbody>${(b.filas||[]).map(f=>`<tr>${f.map(c=>`<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'tarjetas': return `<div class="cartas">${(b.items||[]).map(t=>`<div class="carta">${t.etiqueta?`<span class="et">${md(t.etiqueta)}</span>`:''}<h3>${md(t.titulo)}</h3>${md(t.texto)}</div>`).join('')}</div>`;
+    case 'definicion': return `<div class="nota n-def"><span class="t">${md(b.termino)}</span>${md(b.texto)}</div>`;
+    case 'perla': return `<div class="nota n-cli"><span class="t">Perla clínica</span>${md(b.texto)}</div>`;
+    case 'alerta': return `<div class="nota n-ojo"><span class="t">Ojo en el examen</span>${md(b.texto)}</div>`;
+    case 'dato': return `<div class="nota n-dato"><span class="t">Dato para memorizar</span>${b.valor?`<span class="v">${esc(b.valor)}</span>`:''}${md(b.texto)}</div>`;
+    case 'esquema': return b.mermaid ? `<figure class="esq"><div class="lienzo"><pre class="mermaid">${esc(b.mermaid)}</pre></div>${b.titulo||b.pie?`<figcaption>${b.titulo?`<b>${esc(b.titulo)}</b>${b.pie?' — ':''}`:''}${md(b.pie||'')}</figcaption>`:''}</figure>` : '';
+    case 'figura': return b.src ? `<figure><img src="${esc(b.src)}" alt="${esc(b.pie||'Figura del curso')}" loading="lazy">${b.pie?`<figcaption>${md(b.pie)}</figcaption>`:''}</figure>` : '';
+    case 'video': return b.src ? `<figure><video controls preload="metadata" src="${esc(b.src)}" style="width:100%;border-radius:12px;background:#000"></video>${b.pie?`<figcaption>${md(b.pie)}</figcaption>`:''}</figure>` : '';
+    default: return b.texto ? `<p>${md(b.texto)}</p>` : '';
+  }
+}
+
+const resumen = F.resumen || [];
+const preg = F.preguntate || [];
+const nav = [
+  resumen.length?'<a href="#resumen">En 30 s</a>':'',
+  ...secs.map(s=>`<a href="#${esc(s.id)}">${esc(s.titulo)}</a>`),
+  F.caso_clinico?'<a href="#caso">Caso clínico</a>':'',
+  preg.length?'<a href="#preguntate">Pregúntate</a>':'',
+  F.glosario?.length?'<a href="#glosario">Glosario</a>':'',
+  `<a class="fuerte" href="#qcm">QCM · ${(F.qcm||[]).length}</a>`].join('');
+
+document.getElementById('app').innerHTML = `
+<header class="portada">${F.tema!=null?`<div class="numero" aria-hidden="true">${esc(F.tema)}</div>`:''}<div class="env">
+  <div class="chips"><a class="chip" href="../index.html" style="text-decoration:none">← Mis fichas</a>${F.asignatura?`<span class="chip">${icono} ${esc(F.asignatura)}</span>`:''}${F.tema!=null?`<span class="chip">Tema ${esc(F.tema)}</span>`:''}${grande?'<span class="chip">🎯 Gran QCM</span>':''}</div>
+  <h1>${esc(F.titulo)}</h1>
+  ${F.subtitulo?`<p class="sub">${md(F.subtitulo)}</p>`:''}
+  <div class="cifras">${grande?`<div class="cifra"><b>${(F.fichas||[]).length}</b><span>temas</span></div>`:`<div class="cifra"><b>${secs.length}</b><span>secciones</span></div><div class="cifra"><b>${preg.length||(F.ideas_clave||[]).length}</b><span>${preg.length?'preguntas clave':'ideas clave'}</span></div>`}<div class="cifra"><b>${(F.qcm||[]).length}</b><span>preguntas QCM</span></div><div class="cifra" id="ultimo" hidden></div></div>
+  <div class="herram">${grande?'':`<button class="bot sec" onclick="window.print()">🖨️ Versión imprimible</button>`}<a class="bot" href="#qcm">✍️ Hacer el QCM</a></div>
+  ${grande?'':`<div class="leyenda"><span><i style="background:var(--def)"></i>Definición</span><span><i style="background:var(--cli)"></i>Clínica</span><span><i style="background:var(--ojo)"></i>Trampa de examen</span><span><i style="background:var(--dato)"></i>Dato a memorizar</span></div>`}
+</div></header>
+<nav class="indice" aria-label="Índice"><div class="env">${nav}</div></nav>
+<main class="env">
+  ${resumen.length?`<section id="resumen" style="padding-top:34px"><div class="flash"><h3>⚡ Todo el tema en 30 segundos</h3><ol>${resumen.map(r=>`<li>${md(r)}</li>`).join('')}</ol></div></section>`:''}
+  ${(F.objetivos||[]).length||(F.ideas_clave||[]).length?`<div class="duo">
+    ${(F.objetivos||[]).length?`<div class="tarjeta"><h3>🎯 Objetivos</h3><ul>${F.objetivos.map(o=>`<li>${md(o)}</li>`).join('')}</ul></div>`:''}
+    ${(F.ideas_clave||[]).length?`<div class="tarjeta"><h3>⭐ Lo que hay que saber</h3><ol class="claves">${F.ideas_clave.map(o=>`<li>${md(o)}</li>`).join('')}</ol></div>`:''}
+  </div>`:''}
+  ${grande&&(F.fichas||[]).length?`<div class="tarjeta" style="margin-top:34px"><h3>📚 Temas incluidos</h3><ul>${F.fichas.map(f=>`<li><a href="../fichas/${esc(f.slug)}.html">${esc(f.titulo)}</a></li>`).join('')}</ul></div>`:''}
+  ${secs.map((s,i)=>`<section id="${esc(s.id)}"><span class="kicker"><i>${ICS[i%ICS.length]}</i>Parte ${i+1}</span><h2>${md(s.titulo)}</h2>${(s.bloques||[]).map(bloque).join('')}</section>`).join('')}
+  ${F.caso_clinico?`<section id="caso"><div class="caso"><span class="kicker"><i>🧑‍⚕️</i>Caso clínico</span><h2>${md(F.caso_clinico.titulo)}</h2><p>${md(F.caso_clinico.presentacion)}</p>${(F.caso_clinico.preguntas||[]).map(q=>`<details><summary>${md(q.pregunta)}</summary><p>${md(q.respuesta)}</p></details>`).join('')}</div></section>`:''}
+  ${preg.length?`<section id="preguntate"><span class="kicker"><i>🧠</i>Recuerdo activo</span><div class="preg-cab"><h2 style="margin:0">Pregúntate</h2><span class="marcador" id="marc">Responde de memoria y destapa la respuesta</span></div>
+    <div class="pregs">${preg.map((p,i)=>`<div class="preg" data-i="${i}"><button class="q" aria-expanded="false"><span class="num">${i+1}</span><span>${md(p.pregunta)}</span><span class="ojo">Ver respuesta</span></button><div class="r">${md(p.respuesta)}<div class="auto"><button data-v="si">✓ Lo sabía</button><button data-v="no">✗ A repasar</button></div></div></div>`).join('')}</div></section>`:''}
+  ${F.glosario?.length?`<section id="glosario"><span class="kicker"><i>📖</i>Vocabulario</span><h2>Glosario</h2><dl class="glosario">${F.glosario.map(g=>`<div><dt>${md(g.termino)}</dt><dd>${md(g.definicion)}</dd></div>`).join('')}</dl></section>`:''}
+  <section id="qcm"><span class="kicker"><i>✍️</i>Autoevaluación</span><h2>QCM</h2><p>${(F.qcm||[]).length} preguntas de nivel examen. Responde sin mirar la ficha.</p><div class="marco" id="marco"></div></section>
+  ${F.fuentes?.length?`<section><h3>Fuentes</h3><ul class="lista fuentes">${F.fuentes.map(f=>`<li>${md(f)}</li>`).join('')}</ul></section>`:''}
+</main>
+<footer class="env">Ficha generada a partir del PDF del curso${F.fecha?` · ${esc(F.fecha)}`:''}. Verifica siempre con el material oficial.</footer>`;
+
+/* barra de lectura */
+const barraL=document.getElementById('lectura');
+addEventListener('scroll',()=>{const h=document.documentElement;barraL.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* pregúntate */
+const estado={};
+function marcador(){const v=Object.values(estado);const m=document.getElementById('marc');if(m&&v.length)m.innerHTML=`<b>${v.filter(x=>x==='si').length}</b> / ${preg.length} sabidas · ${v.filter(x=>x==='no').length} a repasar`}
+document.querySelectorAll('.preg').forEach(el=>{
+  const q=el.querySelector('.q');
+  q.onclick=()=>{const a=el.classList.toggle('abierta');q.setAttribute('aria-expanded',a)};
+  el.querySelectorAll('.auto button').forEach(b=>b.onclick=()=>{estado[el.dataset.i]=b.dataset.v;el.classList.remove('si','no');el.classList.add(b.dataset.v);marcador()});
+});
+
+/* esquemas */
+(async function(){
+  const els=[...document.querySelectorAll('pre.mermaid')];
+  if(!els.length||!window.mermaid) return;
+  const oscuro=matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',fontFamily:'Figtree, system-ui, sans-serif',
+    themeVariables:oscuro?{primaryColor:`hsl(${tono} 30% 24%)`,primaryBorderColor:`hsl(${tono} 70% 65%)`,primaryTextColor:'#ecebf2',lineColor:`hsl(${tono} 50% 70%)`,clusterBkg:'#1c1b24',clusterBorder:'#2c2a37',edgeLabelBackground:'#14131a'}
+      :{primaryColor:`hsl(${tono} 85% 95%)`,primaryBorderColor:`hsl(${tono} 60% 60%)`,primaryTextColor:'#1d1b26',lineColor:`hsl(${tono} 40% 55%)`,clusterBkg:'#fbfaf7',clusterBorder:'#ebe8f0',edgeLabelBackground:'#ffffff'},
+    flowchart:{htmlLabels:true,curve:'basis',padding:14}});
+  for(const el of els){ try{ await mermaid.parse(el.textContent); }catch(e){ el.closest('figure').remove(); } }
+  try{ await mermaid.run({querySelector:'pre.mermaid'}); }catch(e){}
+})();
+
+/* dernière fiche ouverte + carnet d'erreurs + envoi du score vers Notion */
+const slugPag = location.pathname.split('/').pop().replace(/\.html$/, '');
+const carpeta = grande ? 'qcm' : 'fichas';
+try{ localStorage.setItem('ultima', JSON.stringify({href:`${carpeta}/${slugPag}.html`, titulo:F.titulo, t:Date.now()})); }catch(e){}
+function errorGuardar(k, fallo){
+  try{
+    const E = JSON.parse(localStorage.getItem('errores')||'{}'), id = `${slugPag}#${k}`;
+    if(fallo){ const q = Q[k]; E[id] = {id, curso:F.asignatura, tema:(F.tema ?? q.tema ?? null), titulo:F.titulo, href:`${carpeta}/${slugPag}.html`, q:{pregunta:q.pregunta, opciones:q.opciones, correcta:q.correcta, explicacion:q.explicacion, por_opcion:q.por_opcion}, n:(E[id]?.n||0)+1, t:Date.now()}; }
+    else delete E[id];
+    localStorage.setItem('errores', JSON.stringify(E));
+  }catch(e){}
+}
+async function enviarScore(ok, n){
+  const el = document.getElementById('envio'); if(!el) return;
+  if(grande || !window.FICHAS_RELAY){ el.textContent = ''; return; }
+  el.textContent = 'Enregistrement dans Notion…';
+  try{
+    const r = await fetch(window.FICHAS_RELAY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:location.origin+location.pathname, score:ok, total:n})});
+    const j = await r.json();
+    el.textContent = j.ok ? '✓ Score enregistré dans Notion' + (j.proxima ? ` · prochaine révision : ${j.proxima}` : '') : 'Score non enregistré dans Notion (' + (j.error||'erreur') + ')';
+  }catch(e){ el.textContent = 'Score non enregistré dans Notion (hors ligne ?)'; }
+}
+
+/* QCM */
+const Q = F.qcm || [];
+const clave = 'qcm:' + location.pathname;
+let orden = Q.map((_,i)=>i), pos = 0, resp = {};
+function guardar(r){ try{ localStorage.setItem(clave, JSON.stringify({r, t:Date.now()})); }catch(e){} }
+function ultimo(){ try{ const u = JSON.parse(localStorage.getItem(clave)||'null'); if(u){ const el=document.getElementById('ultimo'); el.hidden=false; el.innerHTML = `<b>${u.r}/${Q.length}</b><span>último intento</span>`; } }catch(e){} }
+ultimo();
+const marco = document.getElementById('marco');
+function pintar(){
+  if(pos >= orden.length) return fin();
+  const k = orden[pos], q = Q[k], hecho = resp[k] != null;
+  marco.innerHTML = `
+    <div class="progreso"><span>${pos+1} / ${orden.length}</span><div class="barra"><i style="width:${pos/orden.length*100}%"></i></div><span id="okc">${Object.values(resp).filter(x=>x.ok).length} ✓</span></div>
+    ${q.tema?`<span class="tema-q">${esc(q.tema)}</span>`:''}<p class="pregunta">${md(q.pregunta)}</p>
+    <div class="opciones">${q.opciones.map((o,i)=>`<button class="op" data-i="${i}"><span class="l">${L[i]}</span><span>${md(o)}</span><span class="ex">${md(q.por_opcion?.[i]||'')}</span></button>`).join('')}</div>
+    <div class="explic">${md(q.explicacion)}</div>
+    <div class="acciones"><button class="bot sec" id="atras" ${pos===0?'disabled':''}>Anterior</button><button class="bot" id="sig" ${hecho?'':'disabled'}>${pos===orden.length-1?'Ver resultado':'Siguiente →'}</button></div>`;
+  marco.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>elegir(k,+b.dataset.i)));
+  marco.querySelector('#sig').onclick=()=>{pos++;pintar();marco.scrollIntoView({block:'start'});};
+  marco.querySelector('#atras').onclick=()=>{pos--;pintar();};
+  if(hecho) marcar(k);
+}
+function elegir(k,i){ if(resp[k]!=null) return; resp[k]={i,ok:i===Q[k].correcta}; errorGuardar(k, !resp[k].ok); marcar(k); marco.querySelector('#sig').disabled=false; }
+function marcar(k){
+  const q=Q[k], r=resp[k];
+  marco.querySelectorAll('.op').forEach(b=>{const i=+b.dataset.i;b.disabled=true;b.classList.add('visto');if(i===q.correcta)b.classList.add('bien');else if(i===r.i)b.classList.add('mal');});
+  marco.querySelector('.explic').classList.add('ver');
+  marco.querySelector('.barra i').style.width=((pos+1)/orden.length*100)+'%';
+  marco.querySelector('#okc').textContent=Object.values(resp).filter(x=>x.ok).length+' ✓';
+}
+function fin(){
+  const ok = orden.filter(k=>resp[k]?.ok).length, n = orden.length;
+  const completo = n===Q.length;
+  if(completo) { guardar(ok); ultimo(); }
+  const fallos = orden.filter(k=>!resp[k]?.ok);
+  const msg = ok/n>=.8?'🎉 ¡Dominado!':ok/n>=.6?'💪 Bien, pero repasa las preguntas falladas.':'📖 Vuelve a la ficha antes de repetir.';
+  marco.innerHTML = `<div class="resultado"><div class="gran">${ok}<small> / ${n}</small></div><p>${msg}</p><p id="envio" style="font-size:.9rem;color:var(--suave);margin:0 auto 14px"></p>
+    <div class="acciones" style="justify-content:center"><button class="bot" id="rep">Repetir todo</button>${fallos.length?'<button class="bot sec" id="falla">Repetir solo los fallos</button>':''}</div></div>
+    ${fallos.length?`<div class="repaso"><h3>Repaso de errores</h3>${fallos.map(k=>{const q=Q[k];return `<details><summary>${md(q.pregunta)}</summary><p><b>${L[q.correcta]}. ${md(q.opciones[q.correcta])}</b></p><p>${md(q.explicacion)}</p></details>`}).join('')}</div>`:''}`;
+  if(completo) enviarScore(ok, n);
+  marco.querySelector('#rep').onclick=()=>{orden=Q.map((_,i)=>i);resp={};pos=0;pintar();};
+  const f=marco.querySelector('#falla'); if(f) f.onclick=()=>{orden=fallos;fallos.forEach(k=>delete resp[k]);pos=0;pintar();};
+}
+pintar();
+})();
+</script>
+</body>
+</html>

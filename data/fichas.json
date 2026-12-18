@@ -764,5 +764,35 @@
     "fecha": "2026-11-29",
     "preguntas": 15,
     "secciones": 6
+  },
+  {
+    "slug": "patologia-quirurgica-i-t16-tema-16-principios-basicos-de-radiologia",
+    "titulo": "Tema 16. Principios básicos de radiología",
+    "subtitulo": "Cómo los rayos X, al atenuarse de forma diferente en cada tejido, construyen una imagen en 5 densidades, y cómo usarla con seguridad.",
+    "curso": "Patología quirúrgica I",
+    "tema": 16,
+    "fecha": "2026-12-18",
+    "preguntas": 15,
+    "secciones": 8
+  },
+  {
+    "slug": "patologia-quirurgica-i-t17-tema-17-tc-y-rmn",
+    "titulo": "Tema 17. TC y RMN",
+    "subtitulo": "La tomografía computarizada reconstruye cortes a partir de la atenuación de los rayos X; la resonancia magnética, a partir de la señal de los protones de hidrógeno, sin radiación ionizante.",
+    "curso": "Patología quirúrgica I",
+    "tema": 17,
+    "fecha": "2026-12-18",
+    "preguntas": 15,
+    "secciones": 7
+  },
+  {
+    "slug": "patologia-quirurgica-i-t18-tema-18-introduccion-a-la-ecografia",
+    "titulo": "Tema 18. Introducción a la ecografía",
+    "subtitulo": "La ecografía musculoesquelética: cómo funciona la sonda, qué artefactos hay que conocer y qué valorar en cada región de miembro superior e inferior.",
+    "curso": "Patología quirúrgica I",
+    "tema": 18,
+    "fecha": "2026-12-18",
+    "preguntas": 15,
+    "secciones": 7
   }
 ]
