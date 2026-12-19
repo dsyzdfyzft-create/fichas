@@ -319,7 +319,10 @@ async function enviarScore(ok, n){
     const r = await fetch(window.FICHAS_RELAY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:location.origin+location.pathname, score:ok, total:n})});
     const j = await r.json();
     el.textContent = j.ok ? '✓ Score enregistré dans Notion' + (j.proxima ? ` · prochaine révision : ${j.proxima}` : '') : 'Score non enregistré dans Notion (' + (j.error||'erreur') + ')';
-  }catch(e){ el.textContent = 'Score non enregistré dans Notion (hors ligne ?)'; }
+  }catch(e){
+    if(window.FICHAS_COLA){ FICHAS_COLA.poner({url:location.origin+location.pathname, score:ok, total:n}); el.textContent = '📴 Hors ligne : score gardé sur l’appareil, envoyé à Notion dès le retour du réseau'; }
+    else el.textContent = 'Score non enregistré dans Notion (hors ligne ?)';
+  }
 }
 
 /* QCM */
