@@ -1,12 +1,12 @@
 // Service worker : le site reste lisible hors ligne.
 // Pages du site : réseau d'abord (nouveautés), sinon copie en cache. CDN / polices / images : cache d'abord.
-const CACHE = 'fichas-v1';
+const CACHE = 'fichas-v2';
 const BASE = new URL('./', self.location).href;
 const CDN = ['https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js'];
 
 async function precargar(soloNuevas = false) {
   const c = await caches.open(CACHE);
-  const urls = ['', 'index.html', 'examen.html', 'errores.html', 'config.js', 'assets/comun.js', 'assets/estilo.css', 'data/fichas.json', 'data/qcm.json'].map(u => BASE + u);
+  const urls = ['', 'index.html', 'examen.html', 'errores.html', 'config.js', 'assets/comun.js', 'assets/estilo.css', 'manifest.webmanifest', 'assets/icono-180.png', 'assets/icono-512.png', 'data/fichas.json', 'data/qcm.json'].map(u => BASE + u);
   const [f, q] = await Promise.all(['data/fichas.json', 'data/qcm.json'].map(u => fetch(BASE + u).then(r => r.json()).catch(() => [])));
   urls.push(...f.map(x => `${BASE}fichas/${x.slug}.html`), ...q.map(x => `${BASE}qcm/${x.slug}.html`));
   // Une à une : une page manquante ne doit pas bloquer les autres. Les images (lourdes) se mettent en cache à la lecture.
