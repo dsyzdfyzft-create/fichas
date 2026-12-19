@@ -5,7 +5,16 @@ window.FICHAS_RELAY = "https://fichas.valentinvaissie.workers.dev";
 // Hors ligne : enregistre le service worker (sw.js à la racine, quel que soit le dossier de la page).
 (function () {
   const racine = new URL('.', document.currentScript.src).href;
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register(racine + 'sw.js').catch(() => { });
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register(racine + 'sw.js').catch(() => { });
+    // Récupère les fiches publiées depuis la dernière visite ; tout rafraîchir au plus une fois par jour.
+    if (navigator.onLine) navigator.serviceWorker.ready.then(reg => {
+      let ultima = 0; try { ultima = +localStorage.getItem('sw-todo') || 0; } catch (e) { }
+      const todo = Date.now() - ultima > 864e5;
+      if (todo) try { localStorage.setItem('sw-todo', Date.now()); } catch (e) { }
+      reg.active && reg.active.postMessage({ tipo: 'precargar', todo });
+    }).catch(() => { });
+  }
 
   // File d'attente des scores non envoyés (hors ligne) : renvoyés dès le retour du réseau.
   const K = 'cola-scores';

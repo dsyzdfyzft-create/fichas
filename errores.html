@@ -21,7 +21,7 @@
   <div class="barre-cmd"><select id="curso" aria-label="Matière"></select><button class="bot" id="go">Retenter mes erreurs</button><button class="bot sec" id="vider">Vider le carnet</button></div>
   <div id="zona"></div>
 </main>
-<footer class="env">Le carnet est enregistré dans ce navigateur.</footer>
+<footer class="env">Le carnet et tes scores sont enregistrés dans ce navigateur (Safari et l’app du Dock ont chacun les leurs). Pour les passer de l’un à l’autre : <button class="bot sec" id="exporter">Exporter mes données</button> puis, de l’autre côté, <button class="bot sec" id="importer">Importer</button><input type="file" id="fichier" accept=".json,application/json" hidden></footer>
 <script src="config.js"></script>
 <script src="assets/comun.js"></script>
 <script>
@@ -46,6 +46,29 @@
       alTerminar:res=>{const ok=res.filter(x=>x.ok).length;document.getElementById('marco').innerHTML=`<div class="resultado"><div class="gran">${ok}<small> / ${res.length}</small></div><p>${ok===res.length?'🎉 Toutes corrigées : elles sortent du carnet.':`${ok} question(s) corrigée(s) et retirée(s) du carnet. Les autres y restent.`}</p><div class="acciones" style="justify-content:center"><button class="bot" onclick="location.reload()">Revenir au carnet</button></div></div>`;}});
   };
   document.getElementById('vider').onclick=()=>{if(confirm('Vider tout le carnet d’erreurs ?')){errores.vaciar();resume()}};
+  // Transfert Safari ⇄ app du Dock : carnet d'erreurs, scores des QCM, dernière fiche, scores en attente.
+  const garder=k=>k==='errores'||k==='ultima'||k==='cola-scores'||k.startsWith('qcm:');
+  const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+  document.getElementById('exporter').onclick=()=>{
+    const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(garder(k))d[k]=lire(k)}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));
+    a.download=`fichas-donnees-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();
+  };
+  document.getElementById('importer').onclick=()=>document.getElementById('fichier').click();
+  document.getElementById('fichier').onchange=async ev=>{
+    const f=ev.target.files[0];if(!f)return;
+    let d;try{d=JSON.parse(await f.text())}catch(e){alert('Fichier illisible.');return}
+    if(!d||typeof d!=='object'){alert('Fichier illisible.');return}
+    let n=0;
+    for(const[k,v]of Object.entries(d)){
+      if(!garder(k)||v==null)continue;const ici=lire(k);let res=v;
+      if(k==='errores'){res={...(ici||{})};for(const[id,e]of Object.entries(v)){const a=res[id];res[id]=!a?e:{...e,n:Math.max(a.n||0,e.n||0),t:Math.max(a.t||0,e.t||0)}}}
+      else if(k==='cola-scores'){const vus=new Set((ici||[]).map(x=>x.t));res=[...(ici||[]),...(Array.isArray(v)?v:[]).filter(x=>!vus.has(x.t))]}
+      else if(ici&&(ici.t||0)>=(v.t||0))continue; // qcm:* et ultima : on garde le plus récent
+      localStorage.setItem(k,JSON.stringify(res));n++;
+    }
+    alert(`${n} élément(s) importé(s).`);if(window.FICHAS_COLA)FICHAS_COLA.vaciar();resume();ev.target.value='';
+  };
   resume();
 })();
 </script>

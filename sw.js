@@ -4,14 +4,19 @@ const CACHE = 'fichas-v1';
 const BASE = new URL('./', self.location).href;
 const CDN = ['https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js'];
 
-async function precargar() {
+async function precargar(soloNuevas = false) {
   const c = await caches.open(CACHE);
   const urls = ['', 'index.html', 'examen.html', 'errores.html', 'config.js', 'assets/comun.js', 'assets/estilo.css', 'data/fichas.json', 'data/qcm.json'].map(u => BASE + u);
   const [f, q] = await Promise.all(['data/fichas.json', 'data/qcm.json'].map(u => fetch(BASE + u).then(r => r.json()).catch(() => [])));
   urls.push(...f.map(x => `${BASE}fichas/${x.slug}.html`), ...q.map(x => `${BASE}qcm/${x.slug}.html`));
   // Une à une : une page manquante ne doit pas bloquer les autres. Les images (lourdes) se mettent en cache à la lecture.
-  await Promise.all([...urls, ...CDN].map(u => fetch(u, { cache: 'reload' }).then(r => r.ok && c.put(u, r)).catch(() => { })));
+  const enCache = soloNuevas ? new Set((await c.keys()).map(r => r.url)) : new Set();
+  const falta = [...urls, ...CDN].filter(u => u.includes('/data/') || !enCache.has(u));
+  await Promise.all(falta.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok && c.put(u, r)).catch(() => { })));
 }
+
+// Demandé par config.js à chaque ouverture en ligne : nouvelles fiches (et tout rafraîchir une fois par jour).
+self.addEventListener('message', e => { if (e.data && e.data.tipo === 'precargar') e.waitUntil(precargar(!e.data.todo)); });
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(precargar()); });
 self.addEventListener('activate', e => e.waitUntil(
