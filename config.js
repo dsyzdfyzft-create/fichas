@@ -38,3 +38,28 @@ window.FICHAS_RELAY = "https://fichas.valentinvaissie.workers.dev";
   addEventListener('online', vaciar);
   vaciar();
 })();
+
+// Plein écran (comme le Cockpit) : la page couvre tout l'écran, sans barre. Bouton en bas à droite.
+// shortcut: changer de page fait sortir du plein écran (règle du navigateur) ; on y revient au premier clic sur la nouvelle page.
+(function () {
+  const d = document, el = d.documentElement;
+  const entrer = el.requestFullscreen ? () => el.requestFullscreen() : el.webkitRequestFullscreen ? () => el.webkitRequestFullscreen() : null;
+  if (!entrer) return;
+  const actif = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+  const sortir = () => (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+  const voulu = v => { try { if (v === undefined) return localStorage.getItem('plein-ecran') === '1'; localStorage.setItem('plein-ecran', v ? '1' : '0'); } catch (e) { } };
+  const b = d.createElement('button');
+  b.type = 'button';
+  b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:50;font:600 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--linea,#ddd);background:var(--hoja,#fff);color:var(--tinta,#222);box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer;opacity:.85';
+  const maj = () => { b.textContent = actif() ? '⤡ Quitter le plein écran' : '⛶ Plein écran'; b.setAttribute('aria-pressed', actif()); };
+  b.onclick = e => { e.stopPropagation(); if (actif()) { voulu(false); sortir(); } else { voulu(true); entrer().catch(() => { }); } };
+  d.addEventListener('fullscreenchange', maj); d.addEventListener('webkitfullscreenchange', maj);
+  // Revenir en plein écran au premier clic après un changement de page (sauf sur un lien, qui changerait encore de page).
+  d.addEventListener('click', e => { if (voulu() && !actif() && !e.target.closest('a')) entrer().catch(() => { }); }, true);
+  // Sortie par Échap ou par le bouton vert : on ne relance plus. Sortie due au changement de page : on garde le choix.
+  let partant = false; addEventListener('beforeunload', () => { partant = true; }); addEventListener('pagehide', () => { partant = true; });
+  const surSortie = () => { if (!actif() && !partant) voulu(false); };
+  d.addEventListener('fullscreenchange', surSortie); d.addEventListener('webkitfullscreenchange', surSortie);
+  const poser = () => { maj(); d.body.appendChild(b); };
+  d.body ? poser() : d.addEventListener('DOMContentLoaded', poser);
+})();

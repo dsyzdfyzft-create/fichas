@@ -1,6 +1,6 @@
 // Service worker : le site reste lisible hors ligne.
 // Pages du site : réseau d'abord (nouveautés), sinon copie en cache. CDN / polices / images : cache d'abord.
-const CACHE = 'fichas-v3';
+const CACHE = 'fichas-v4';
 const BASE = new URL('./', self.location).href;
 const CDN = ['https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js'];
 
