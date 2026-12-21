@@ -40,6 +40,7 @@ Formato de texto dentro de los campos: solo `**negrita**` y `*cursiva*`. Nada de
 - `por_opcion`: una explicación por opción, en el mismo orden que `opciones`, empezando por "✅ " para la correcta y "❌ " para las incorrectas, diciendo por qué es falsa o a qué concepto corresponde realmente.
 - Cubre todo el tema (no concentres las preguntas en una sola sección).
 - Varía la posición de la respuesta correcta (el script la reequilibra después, pero no la pongas siempre en la misma letra).
+- **Solo Fisioterapia neurológica**: unas 5 de las 15 preguntas imitan el estilo de la profesora (su Kahoot de repaso): enunciado corto y directo; distractores sacados **de la misma lista** que la correcta (otros pares craneales, otras raíces, otros grados ASIA, otras formas evolutivas); **cifras vecinas** (60/40 frente a 50/50 o 70/30); «¿qué diferencia X de Y?» con un distractor que **invierte** los rasgos; **orden de fases** con permutaciones como distractores; pregunta **en negativo** («¿qué NO…?», con el NO en mayúsculas); mini-caso **síntomas → sospecha + conducta** en la misma opción. La regla de oro sigue valiendo (nada de «todas las anteriores»).
 
 # Salida
 Devuelve **solo** un objeto JSON válido (sin texto antes ni después, sin ```), con exactamente esta forma:
